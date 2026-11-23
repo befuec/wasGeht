@@ -5278,7 +5278,7 @@ document.addEventListener("change",e=>{const t=e.target;
     const r=new FileReader();r.onload=()=>{try{localStorage.setItem("hwk-celegif",r.result);HCGIF=r.result;LS.set("hwk-cele",Object.assign(hCele(),{fig:"gif",lvl:"party"}));renderCeleSet();hBurst(5,true)}catch(_){toast("Konnte das GIF nicht speichern (Speicher voll?).")}};r.readAsDataURL(f)}});
 function renderHomeAll(){HCACHE=null;try{vSync()}catch(_){}if(M2==="zuhause")renderHome();if(M2==="plan"&&typeof renderPlan==="function")renderPlan();if(document.body.classList.contains("kidsmode"))renderKidTasks()}
 /* Zeile einer Aufgabe */
-let HEXP=new Set(),HCTAB=LS.get("hwk-hctab","all"),HCQ="",HMGR={},HCATOPEN=null,HSEC=LS.get("hwk-hsec",{}),HF=Object.assign({who:"all",done:false},LS.get("hwk-hf",{})),HJOPEN=new Set(),HMEOPEN=false,HPSEL=null,HSWX=0;
+let HEXP=new Set(),HCTAB=LS.get("hwk-hctab","all"),HCQ="",HMGR={},HCATOPEN=null,HSEC=LS.get("hwk-hsec",{}),HF=Object.assign({who:"all",done:false,kids:false},LS.get("hwk-hf",{})),HJOPEN=new Set(),HMEOPEN=false,HPSEL=null,HSWX=0;
 const HPACKS=[["🧹","Haushalt-Basis",["h_einkauf","h_essen","h_waesche","h_falten","h_bad","h_kueche","h_saugen","h_muell","h_spuel"]],
  ["👶","Familie mit Kita-Kind",["k_bringen","k_abholen","k_baden","k_bett","k_kita","k_brotdose","g_u","g_zahnk","k_kleidung"]],
  ["🎒","Schulkind",["k_hausaufg","k_brotdose","k_mails","k_elternabend","ki_ranzen","ki_hausaufg","ki_zimmer","ki_tisch"]],
@@ -5386,7 +5386,9 @@ function hReview(){const n=new Date(),dw=n.getDay();let w=null;if(dw===0||(dw===
     <div class="hrvl"><span>✅ ${D.length} ${D.length===1?"Aufgabe":"Aufgaben"} erledigt</span>${CL.length?`<span>🏁 ${won.length} von ${CL.length} Challenges${bon?` · +${bon} Familienpunkte`:""}</span>`:""}${T?`<span>${T.lvl<=0?"⚖️ Zeit gut verteilt":`⚖️ ${esc(T.top.n)} hat ${T.lvl===1?"etwas":"deutlich"} mehr getragen`}</span>`:""}${kn?`<span>🧒 Kinder haben ${kn}× geholfen</span>`:""}</div></div>`}
 /* Hauptansicht */
 function renderHome(){const v=$("homeView");if(!v)return;hEnsureMe();HCACHE=null;const me=hMe(),P=hPeople(),meP=hPer(me);
-  const fOk=i=>HF.who==="me"?hMineC(i,me):HF.who==="open"?!i.who:true,vis=i=>HF.done||!i.dn;
+  const KS=new Set(hKids().map(k=>k.id)),isKid=i=>i.who?KS.has(i.who):!!(i.c.kid||i.c.cat==="kids"),kOk=i=>HF.kids||KS.has(me)||!isKid(i);
+  const fOk0=i=>HF.who==="me"?hMineC(i,me):HF.who==="open"?!i.who:true,vis=i=>HF.done||!i.dn;
+  const nKidHid=HF.kids||KS.has(me)?0:new Set(hOverdue().concat(hItems(T0,addD(T0,hLeadMax()))).filter(i=>fOk0(i)&&!i.dn&&isKid(i)).map(i=>i.c.cid)).size,fOk=i=>fOk0(i)&&kOk(i);
   const od=hOverdue().filter(fOk),today=hItems(T0,T0).filter(fOk),wkAll=hItems(addD(T0,1),addD(T0,hLeadMax())).filter(i=>!hDaily(i.c)&&i.disp<=addD(T0,hLeadDays(i.c))).filter(fOk).sort((a,b)=>a.disp.localeCompare(b.disp));
   const later=today.filter(i=>!i.dn&&!hTodOk(i.c,i.disp)),now0=HLATER?today:today.filter(i=>i.dn||hTodOk(i.c,i.disp));
   const td=now0.filter(i=>!hDaily(i.c)),dly=now0.filter(i=>hDaily(i.c)),nTot=today.length,nDn=today.filter(i=>i.dn).length;
@@ -5399,7 +5401,7 @@ function renderHome(){const v=$("homeView");if(!v)return;hEnsureMe();HCACHE=null
   const head=`<div class="hhead2"><h2 class="mtitle">🏠 Zuhause</h2><button type="button" class="hmeav" data-hmeopen aria-expanded="${HMEOPEN}" style="--pc:${meP?meP.c:"#888"}" title="Abhaken als ${meP?esc(meP.n):""} – antippen zum Wechseln">${meP?meP.e:"👤"}<small>${meP?esc(meP.n):""}</small></button></div>
     ${HMEOPEN?`<div class="hmepop"><span>Abhaken als:</span>${P.map(p=>`<button type="button" data-hme="${p.id}" aria-pressed="${p.id===me}" style="--pc:${p.c}">${p.e} ${esc(p.n)}</button>`).join("")}</div>`:""}`;
   const ringRow=`<div class="hringrow">${hRing(nDn,nTot)}<div class="hringt"><b>${nTot?(nDn===nTot?"Heute alles geschafft 🎉":`Heute ${nDn} von ${nTot} erledigt`):"Heute nichts fällig"}</b>${nb?`<small>🏠 Zuhause-Block ${esc(fmtDate(nb))}, ${esc(B.from)}–${esc(B.to)}</small>`:""}</div>
-    <div class="hringf"><span class="hseg">${[["all","Alle"],["me","Meine"],["open","🙋"]].map(([k,l])=>`<button type="button" data-hfwho="${k}" aria-pressed="${HF.who===k}" title="${k==="open"?"Nur offene":k==="me"?"Nur meine":"Alle"}">${l}</button>`).join("")}</span><button type="button" class="hdone${HF.done?" on":""}" data-hfdone2 aria-pressed="${HF.done}" title="Erledigte ${HF.done?"ausblenden":"zeigen"}">✓${nDoneAll?" "+nDoneAll:""}</button></div></div>`;
+    <div class="hringf"><span class="hseg">${[["all","Alle"],["me","Meine"],["open","🙋"]].map(([k,l])=>`<button type="button" data-hfwho="${k}" aria-pressed="${HF.who===k}" title="${k==="open"?"Nur offene":k==="me"?"Nur meine":"Alle"}">${l}</button>`).join("")}</span>${KS.size&&!KS.has(me)?`<button type="button" class="hdone hkidt${HF.kids?" on":""}" data-hfkids aria-pressed="${HF.kids}" title="Kinderaufgaben ${HF.kids?"ausblenden":"zeigen"}">🧒${!HF.kids&&nKidHid?" "+nKidHid:""}</button>`:""}<button type="button" class="hdone${HF.done?" on":""}" data-hfdone2 aria-pressed="${HF.done}" title="Erledigte ${HF.done?"ausblenden":"zeigen"}">✓${nDoneAll?" "+nDoneAll:""}</button></div></div>`;
   const odv=od;
   const odBar=odv.length?`<details class="hodbar" data-hsec="od"${HSEC.od?" open":""}><summary>⚠️ ${odv.length} überfällig <span class="hflc" aria-hidden="true"></span></summary>${odv.map(i=>hRow(i,"od")).join("")}</details>`:"";
   const tdv=td.filter(vis),dlv=dly.filter(vis),nxo=HSEC.next!=null?HSEC.next:true,Q=hQuiet(),tip=hTipOn();
@@ -5736,6 +5738,7 @@ document.addEventListener("click",e=>{const t=e.target;
   if(t.closest("[data-hminisave]")){hMiniSave();return}
   const ctb=t.closest("[data-hctab]");if(ctb){HCTAB=ctb.dataset.hctab;LS.set("hwk-hctab",HCTAB);renderHome();return}
   const fw=t.closest("[data-hfw]");if(fw){HFW=fw.dataset.hfw;renderHome();return}
+  if(t.closest("[data-hfkids]")){HF.kids=!HF.kids;LS.set("hwk-hf",HF);renderHome();toast(HF.kids?"🧒 Kinderaufgaben werden angezeigt":"Kinderaufgaben ausgeblendet");return}
   const fwho=t.closest("[data-hfwho]");if(fwho){HF.who=fwho.dataset.hfwho;LS.set("hwk-hf",HF);renderHome();return}
   const hm=t.closest("[data-hme]");if(hm){LS.set("hwk-hme",hm.dataset.hme);HMEOPEN=false;renderHome();return}
   const dnp=t.closest("[data-hdnp]");if(dnp){HDNP=dnp.dataset.hdnp;renderHome();return}
