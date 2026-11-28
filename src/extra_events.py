@@ -1,9 +1,10 @@
-# Ergänzte Termine an Zielen aus den Listen (Stand 24.10.2026)
+# Ergänzte Termine an Zielen aus den Listen (Stand 28.11.2026)
 # ADD[Ort] = [(Datum, Beginn, Ende, Titel, Hinweis, URL)]; REPL = Orte, deren alte Termine ersetzt werden
 L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
 SZ = "SpielZeit mit Eltern (0–5 J.)"
 SZN = "kostenlos, ohne Anmeldung"
 def sz(d, code): return (d, "15:00", "18:00", SZ, SZN, L + code)
+def sz2(d): return (d, "15:00", "18:00", "SpielZeit – Bewegen, Bauen, Ausprobieren (bis 5 J.)", SZN, L + "spielzeit-bewegen-bauen-ausprobieren-fuer-alle-kinder-bis-5-" + d)
 REPL = {"LIFE HAMBURG Campus"}
 ADD = {
 "LIFE HAMBURG Campus": [
@@ -41,23 +42,23 @@ ADD = {
  ("2026-11-24","16:00","18:00","Schnibbeldisko – Kinderkochkurs","Anmeldung",L+"schnibbeldisko-kinderkochkurs-mit-thomas-von-hobenkoeoek-2026-11-24"),
  ("2026-11-25","16:00","18:00","Heimisches Wildobst – Kochworkshop (Familie)","Anmeldung",L+"heimisches-wildobst-lade-die-farben-in-deine-ernaehrung-ein-2026-11-25"),
  sz("2026-11-26","f527-s028-t1046"),
- ("2026-11-28","10:30","13:00","Stromkreise bauen und zum Leuchten bringen (5–10 J.)","Anmeldung",L+"viertel-leuchttuerme-stromkreise-bauen-und-zum-leuchten-2026-11-28"),
- ("2026-11-28","13:30","16:00","Trickfilm mit Stop-Motion-App (10–15 J.)","Anmeldung",L+"trickfilm-mit-stop-motion-app-entwickeln-10-15-jahre-2026-11-28"),
- ("2026-11-30","11:15","12:00","Yoga für Eltern mit Baby","Anmeldung",L+"yoga-fuer-eltern-mit-baby-mit-stapelstein-2026-11-30"),
- ("2026-12-01","15:30","18:00","Oma Liebe Backstube – Omas backen mit Kindern (6–12 J.)","Anmeldung",L+"oma-liebe-backstube-omas-backen-mit-kindern-2026-12-01"),
- sz("2026-12-03","f527-s030-t1052"),
- ("2026-12-05","10:30","13:00","Robotics & 3D-Druck Workshop für Kinder","Anmeldung",L+"robotics-3d-druck-workshop-fuer-kinder-2026-12-05"),
- ("2026-12-05","11:00","14:00","X-Mas Kitchen Club – Adventskochkurs (6–14 J.)","Anmeldung",L+"x-mas-kitchen-club-adventskochkurs-fuer-kids-2026-12-05"),
- ("2026-12-05","13:30","16:00","Textilplotten und 3D-Druck (10–15 J.)","Anmeldung",L+"textilplotten-und-3d-druck-fuer-jugendliche-10-15-jahre-2026-12-05"),
- ("2026-12-07","11:15","12:00","Yoga für Eltern mit Baby","Anmeldung",L+"yoga-fuer-eltern-mit-baby-mit-stapelstein-2026-12-07"),
- sz("2026-12-07","f527-s031-t1055"),
- ("2026-12-10","15:30","17:30","LED-Leuchtkarten basteln (8–12 J.)","kostenlos, Anmeldung, Warteliste",L+"led-leuchtkarten-basteln-2026-12-10"),
- ("2026-12-12","10:30","13:00","Programmieren mit Ozobots (5–10 J.)","Anmeldung",L+"spielerischer-einstieg-ins-programmieren-fuer-kinder-mit-2026-12-12"),
+ sz2("2027-01-05"), sz2("2027-01-07"), sz2("2027-01-12"), sz2("2027-01-14"), sz2("2027-01-19"), sz2("2027-01-21"), sz2("2027-01-26"), sz2("2027-01-28"),
+ ("2026-11-28","10:30","13:00","VIERTEL Leuchttürme – Stromkreise bauen und zum Leuchten bringen (5–10 J.)","Anmeldung",L+"viertel-leuchttuerme-stromkreise-bauen-und-zum-leuchten-2026-11-28"),
+ ("2026-11-28","13:30","16:00","Trickfilm mit Stop-Motion-App entwickeln (10–15 J.)","20 €, Anmeldung",L+"trickfilm-mit-stop-motion-app-entwickeln-10-15-jahre-2026-11-28"),
+ ("2026-11-30","14:00","17:00","Offene Schnupper-Werkstatt im TüftelLab (11–99 J.)","5 €, Anmeldung",L+"offene-schnupper-werkstatt-im-tueftellab-hamburg-11-99-jahre-2026-11-30"),
+ ("2026-12-01","15:30","18:00","Oma Liebe Backstube – Omas backen mit Kindern (6–12 J.)","15–25 € (zahl was du kannst), Anmeldung",L+"oma-liebe-backstube-omas-backen-mit-kindern-2026-12-01"),
+ ("2026-12-04","17:30","20:00","Ready to unfold – Stärken, Werte und Zukunft gestalten (Kl. 9–10)","kostenlos, Anmeldung",L+"ready-to-unfold-staerken-werte-und-zukunft-gestalten-2026-12-04"),
+ ("2026-12-05","10:30","13:00","Robotics & 3D-Druck Workshop für Kinder (5–10 J.)","20 €, Anmeldung",L+"robotics-3d-druck-workshop-fuer-kinder-2026-12-05"),
+ ("2026-12-05","11:00","14:00","X-Mas Kitchen Club – Adventskochkurs für Kids (6–14 J.)","37,45 €, Anmeldung, Warteliste",L+"x-mas-kitchen-club-adventskochkurs-fuer-kids-2026-12-05"),
+ ("2026-12-05","13:30","16:00","Textilplotten und 3D-Druck für Jugendliche (10–15 J.)","20 €, Anmeldung",L+"textilplotten-und-3d-druck-fuer-jugendliche-10-15-jahre-2026-12-05"),
+ ("2026-12-07","14:00","17:00","Offene Schnupper-Werkstatt im TüftelLab (11–99 J.)","5 €, Anmeldung",L+"offene-schnupper-werkstatt-im-tueftellab-hamburg-11-99-jahre-2026-12-07"),
+ ("2026-12-10","15:30","17:30","LED-Leuchtkarten basteln – Tüfteln und Forschen (8–12 J.)","kostenlos, Anmeldung, Warteliste",L+"led-leuchtkarten-basteln-2026-12-10"),
+ ("2026-12-12","10:30","13:00","Programmieren mit Ozobots (5–10 J.)","20 €, Anmeldung",L+"spielerischer-einstieg-ins-programmieren-fuer-kinder-mit-2026-12-12"),
  ("2026-12-12","13:30","16:00","Einstieg in die Spieleentwicklung (10–15 J.)","Anmeldung",L+"einstieg-in-die-spieleentwicklung-workshop-fuer-jugendliche-2026-12-12"),
- ("2026-12-14","11:15","12:00","Yoga für Eltern mit Baby","Anmeldung",L+"yoga-fuer-eltern-mit-baby-mit-stapelstein-2026-12-14"),
- ("2026-12-14","16:30","19:30","CookAttack – gemeinsam kochen (ab 11 J.)","Anmeldung",L+"cookattack-simple-gerichte-gemeinsam-kochen-mit-2026-12-14"),
- ("2026-12-18","09:30","11:30","Basteln mit Josefin (Kita-Alter)","kostenlos, Anmeldung",L+"basteln-mit-josefin-2026-12-18"),
- ("2027-01-09","10:00","12:30","Schnibbeldisko – Kinderkochkurs","Anmeldung",L+"schnibbeldisko-kinderkochkurs-mit-thomas-von-hobenkoeoek-2027-01-09"),
+ ("2026-12-18","09:30","11:30","Basteln mit Josefin (3 J. bis Schuleintritt)","kostenlos, Anmeldung",L+"basteln-mit-josefin-2026-12-18"),
+ ("2026-12-18","15:00","18:00","Community Kino für Kinder & Familien","kostenlos, Anmeldung",L+"community-kino-2026-12-18"),
+ ("2026-12-18","17:30","20:30","Play. Connect. Grow – Basketball & Empowerment für Mädchen (ca. 12–18 J.)","kostenlos, Anmeldung",L+"play-connect-grow-basketball-empowerment-fuer-maedchen-2026-12-18"),
+ ("2027-01-09","10:00","12:30","Schnibbeldisko – Kinderkochkurs (8–12 J.)","25 €, Anmeldung",L+"schnibbeldisko-kinderkochkurs-mit-thomas-von-hobenkoeoek-2027-01-09"),
  ("2027-01-14","15:00","17:30","Vogelfutterzapfen basteln (Familie, ab 3 J.)","Anmeldung",L+"vogelfutterzapfen-fuer-unsere-wintervoegel-bastelaktion-2026-10-09"),
  ("2027-01-22","16:00","18:00","Lass uns würzen! Gewürze entdecken (ab 8 J.)","Anmeldung",L+"lass-uns-wuerzen-gewuerz-workshop-fuer-kids-ab-8-jahren-2026-10-16"),
  ("2027-01-23","11:00","15:30","Familien-Schauspielworkshop „Gemeinsam Bühne erleben“ (8–88 J.)","Anmeldung",L+"familien-schauspielworkshop-gemeinsam-buehne-erleben-mit-2027-01-23"),
@@ -76,10 +77,16 @@ ADD = {
 "Kindertheater Wackelzahn": [
  (d,t,e,"Der gestiefelte Kater (3–99 J.)","Tickets 9 €, Reservierung 040 29812139","https://www.kindaling.de/kindertheater-shows/der-gestiefelte-kater-hoftheater-ottensen/hamburg-altona")
  for d,t,e in [("2026-10-24","13:30","14:30"),("2026-10-24","15:30","16:30"),("2026-10-25","13:30","14:30"),("2026-10-25","15:30","16:30"),
-               ("2026-10-30","16:00","17:00"),("2026-10-31","13:30","14:30"),("2026-10-31","15:30","16:30"),("2026-11-01","13:30","14:30"),("2026-11-01","15:30","16:30")]],
+               ("2026-10-30","16:00","17:00"),("2026-10-31","13:30","14:30"),("2026-10-31","15:30","16:30"),("2026-11-01","13:30","14:30"),("2026-11-01","15:30","16:30")]] + [
+ (d,"16:00","17:00","Unser Weihnachtsmärchen „Frau Holle“ (3–99 J.)","Tickets 9 €, Reservierung 040 29812139; Sa/So und 21.12.–3.1. täglich weitere Vorstellungen (Zeiten auf der Website)","https://www.kindaling.de/kindertheater-shows/unser-weihnachtsmaerchen-frau-holle/hamburg-altona")
+ for d in ["2026-12-04","2026-12-11","2026-12-18"]],
 "Allee Theater – Theater für Kinder": [
  (d,t,e,"Die Entführung aus dem Serail (Kinderoper, ab 5 J.)","Tickets Kinder 19,90 €, Erw. bis 34,90 €","https://www.kindaling.de/kindertheater-shows/die-entfuehrung-aus-dem-serail-allee-theater-theater-fuer-kinder/hamburg-altona")
- for d,t,e in [("2026-10-24","14:30","16:00"),("2026-10-25","14:00","15:30"),("2026-10-31","14:30","16:00"),("2026-11-07","14:30","16:00"),("2026-11-08","14:00","15:30")]],
+ for d,t,e in [("2026-10-24","14:30","16:00"),("2026-10-25","14:00","15:30"),("2026-10-31","14:30","16:00"),("2026-11-07","14:30","16:00"),("2026-11-08","14:00","15:30")]] + [
+ (d,t,"","Die Schöne und das Biest (ab 5 J.)","Tickets 19,90–29,90 €","https://www.kindaling.de/kindertheater-shows/die-schoene-und-das-biest-allee-theater-theater-fuer-kinder/hamburg-altona")
+ for d,t in [("2026-11-28","14:30"),("2026-11-29","11:00"),("2026-11-29","14:00"),("2026-12-05","14:30"),("2026-12-06","11:00"),("2026-12-06","14:00"),("2026-12-06","17:00"),
+             ("2026-12-12","14:30"),("2026-12-13","11:00"),("2026-12-13","14:00"),("2026-12-19","14:30"),("2026-12-20","11:00"),("2026-12-20","14:00"),("2026-12-26","14:00"),
+             ("2026-12-27","14:30"),("2027-01-16","14:30"),("2027-01-23","14:30"),("2027-01-24","14:00"),("2027-01-31","14:00")]],
 "Museumsdorf Volksdorf": [
  ("2026-11-07","14:30","","Brotverkauf im Krämerladen","","https://www.museumsdorf-volksdorf.de/Museumsdorf-erleben/Veranstaltungskalender/"),
  ("2026-11-14","15:00","","Laternenumzug ab Museumsdorf","kostenlos","https://www.kulturmeile-volksdorf.de/"),
@@ -95,7 +102,7 @@ ADD = {
  ("2026-10-25","10:00","20:00","Herbstfest mit Illumination und Kinderaktionen","Erw. 10 €, Kinder bis 16 frei","https://www.kindaling.de/feste/herbstfest-mit-illumination/ellerhoop")],
 }
 
-# Ziele für Erwachsene (erwachsene.py) – Termine laut hamburg-tourism.de / hamburg-travel.com, Stand 28.10.2026
+# Ziele für Erwachsene (erwachsene.py) – Termine laut hamburg-tourism.de / hamburg-travel.com, Stand 28.11.2026
 _HT = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
 _VO = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/"
 _TK = "Tickets online"
@@ -150,28 +157,140 @@ ADD["Reeperbahn Comedy Club"] = [
  ("2026-10-30","20:00","","Reeperbahn Comedy Club","Stand-up-Comedy; "+_TK,"https://www.hamburg-travel.com/see-explore/events/events-calendar/reeperbahn-comedy-club/"),
 ]
 
+# Neue Termine an Erwachsenen-Zielen, Stand 28.11.2026 (hamburg-tourism.de, elbphilharmonie.de, songkick, prinz.de)
+_K = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
+_EP = "https://www.elbphilharmonie.de/de/programm/"
+_SK = "https://www.songkick.com/de/venues/47525-mojo-club"
+_RC = "https://prinz.de/hamburg/events/reeperbahn-comedy-club/2026-12-19/"
+_SN = _K+"schnack-stand-up-comedy-im-birdland-jazzclub/"
+ADD_NEW = {
+"Kampnagel": [
+ ("2026-11-28","18:00","","Junge Symphoniker Hamburg / Jan Dvorak / Matthias von Hartz: Orchesterkaraoke","Theater/Musik; Tickets online",_K+"junge-symphoniker-hamburg-jan-dvorak-matthias-von-hartz-orchesterkaraoke/"),
+ ("2027-01-21","19:30","","Klub Katarakt 21: Eröffnung","Neue Musik/Festival; Tickets online",_K+"klub-katarakt-21-eroeffnung/"),
+ ("2027-01-22","18:00","","Klub Katarakt 21: Freitag","Neue Musik/Festival; Tickets online",_K+"klub-katarakt-21-freitag/"),
+ ("2027-01-23","19:30","","Klub Katarakt 21: Samstag","Neue Musik/Festival; Tickets online",_K+"kub-katarakt-21-samstag/"),
+],
+"Centralkomitee": [
+ ("2026-12-08","20:00","","Stand Up Komitee","Comedy; Tickets online",_K+"stand-up-komitee-1-1/"),
+ ("2026-12-16","20:00","","Dem Pöbel zur Freude","Kabarett; Tickets online",_K+"dem-poebel-zur-freude-1/"),
+ ("2027-01-08","20:00","","Best of PowerPoint Karaoke","Comedy/Impro; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/centralkomitee/"),
+ ("2027-01-15","20:00","","Pit Hartling wirkt Wunder","Zauberkunst; Tickets online",_K+"pit-hartling-pit-hartling-wirkt-wunder/"),
+],
+"Mojo Club": [
+ ("2026-11-28","","","frytz","Konzert; Tickets online",_SK),
+ ("2026-11-29","","","Ryan Leslie","Konzert R&B/Hip-Hop; Tickets online",_SK),
+ ("2026-11-30","20:00","","Shantel & Bucovina Club Soundsystem","Konzert Balkan/Electro; Tickets online",_K+"shantel-bucovina-club-soundsystem/"),
+ ("2026-12-01","","","okvsho","Konzert; Tickets online",_SK),
+ ("2026-12-07","","","Viko63","Konzert Hip-Hop; Tickets online",_SK),
+],
+"Laeiszhalle": [
+ ("2026-12-02","19:30","","Neil Young – Comes a Song (Kleiner Saal)","Tribute-Konzert; Tickets online","https://www.elbphilharmonie.de/en/whats-on/neil-young-comes-a-song/28774"),
+ ("2026-12-08","20:00","","Anna Depenbusch (Großer Saal)","Pop/Chanson; Tickets online","https://www.elbphilharmonie.de/en/whats-on/anna-depenbusch/29057"),
+ ("2026-12-18","20:00","","Fortuna Ehrenfeld (Kleiner Saal)","Pop; Tickets online","https://www.elbphilharmonie.de/en/whats-on/fortuna-ehrenfeld/28279"),
+ ("2026-12-25","18:00","","Weihnachtskonzert: Symphoniker Hamburg / Adrian Iliescu (Großer Saal)","Klassik; Tickets online","https://www.elbphilharmonie.de/en/whats-on/christmas-concert-with-the-symphoniker-hamburg-adrian-iliescu/28073"),
+ ("2026-12-30","20:00","","Neue Philharmonie Hamburg (Großer Saal)","Klassik; Tickets online","https://www.elbphilharmonie.de/en/whats-on/neue-philharmonie-hamburg/29102"),
+ ("2026-12-31","20:00","","KlassikPhilharmonie Hamburg – Silvesterkonzert (Großer Saal)","Klassik; Tickets online","https://www.elbphilharmonie.de/en/whats-on/klassikphilharmonie-hamburg/27749"),
+ ("2027-01-03","20:30","","Phil – In the Air Tonight (Großer Saal)","Tribute-Konzert; Tickets online","https://www.elbphilharmonie.de/en/whats-on/phil-in-the-air-tonight/29291"),
+ ("2027-01-14","18:00","","Declan Sheehy-Moss (Studio E)","Jazz; Tickets online",_K+"declan-sheehy-moss/"),
+ ("2027-01-15","20:00","","Die Nacht der 5 Tenöre (Großer Saal)","Klassik/Crossover; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/laeiszhalle-studio-e/"),
+ ("2027-01-16","20:00","","Glenn Miller Orchestra „Swing Forever“ (Großer Saal)","Swing; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/laeiszhalle-studio-e/"),
+ ("2027-01-17","18:00","","Angelika Milster (Kleiner Saal)","Musical/Chanson; Tickets online","https://www.elbphilharmonie.de/en/whats-on/angelika-milster/28797"),
+ ("2027-01-21","18:00","","Simon Chmel Quartet (Studio E)","Jazz; Tickets online",_K+"simon-chmel-quartet/"),
+],
+"Elbphilharmonie Hamburg": [
+ ("2026-12-06","19:30","","Helene Blum & Harald Haugaard (Kleiner Saal)","Folk; Tickets online (nur noch wenige)","https://www.elbphilharmonie.de/en/whats-on/helene-blum-harald-haugaard/28936"),
+ ("2026-12-14","20:00","","Voices for Children (Großer Saal)","Benefizkonzert; Tickets online","https://www.elbphilharmonie.de/en/whats-on/voices-for-children/29296"),
+ ("2026-12-16","19:30","","Rebekka Bakken (Kleiner Saal)","Jazz/Pop; Tickets derzeit nicht verfügbar","https://www.elbphilharmonie.de/en/whats-on/rebekka-bakken/28915"),
+ ("2026-12-17","20:00","","Deutsche Kammerphilharmonie Bremen / Truls Mørk / Paavo Järvi (Großer Saal)","Klassik; Tickets online","https://www.elbphilharmonie.de/en/whats-on/the-deutsche-kammerphilharmonie-bremen-truls-mrk-paavo-jarvi/28392"),
+ ("2026-12-20","20:00","","„Mein erstes Mal … beim NDR EO“ (Großer Saal)","Klassik; Tickets online (nur noch wenige)","https://www.elbphilharmonie.de/en/whats-on/mein-erstes-mal-beim-ndr-eo/29275"),
+ ("2026-12-21","20:00","","Philharmonisches Staatsorchester / Christian Tetzlaff / Omer Meir Wellber (Großer Saal)","Klassik; Tickets online","https://www.elbphilharmonie.de/en/whats-on/hamburg-philharmonic-state-orchestra-christian-tetzlaff-omer-meir-wellber/27791"),
+ ("2026-12-22","20:00","","Tristan Brusch (Kleiner Saal)","Pop; ausverkauft","https://www.elbphilharmonie.de/en/whats-on/tristan-brusch/28386"),
+ ("2026-12-22","21:00","","Philipp Poisel (Großer Saal)","Pop; Tickets derzeit nicht verfügbar","https://www.elbphilharmonie.de/en/whats-on/philipp-poisel/27694"),
+ ("2026-12-31","11:00","","Silvesterkonzert: Philharmonisches Staatsorchester / Omer Meir Wellber (Großer Saal)","Klassik; Tickets derzeit nicht verfügbar","https://www.elbphilharmonie.de/en/whats-on/hamburg-philharmonic-state-orchestra-omer-meir-wellber/27808"),
+ ("2027-01-05","20:00","","St. Pauli Theater meets Elbphilharmonie (Großer Saal)","Musik/Theater; Tickets online","https://www.elbphilharmonie.de/en/whats-on/st-pauli-theater-meets-elbphilharmonie/29248"),
+ ("2027-01-11","20:00","","Geburtstagskonzert: NDR Elbphilharmonie Orchester / Alan Gilbert / Meute (Großer Saal)","Klassik; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/elbphilharmonie-1/"),
+ ("2027-01-15","20:00","","Chicago Symphony Orchestra / Klaus Mäkelä: Sibelius / Schostakowitsch (Großer Saal)","Klassik; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/elbphilharmonie-1/"),
+ ("2027-01-16","20:00","","Chicago Symphony Orchestra / Klaus Mäkelä: Mahler (Großer Saal)","Klassik; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/elbphilharmonie-1/"),
+ ("2027-01-22","20:00","","Punch Brothers (Großer Saal)","Bluegrass/Folk; ausverkauft","https://www.elbphilharmonie.de/en/whats-on/punch-brothers/28173"),
+],
+"Barclays Arena": [
+ ("2026-11-29","16:00","","Ehrlich Brothers","Magie-Show; Tickets online","https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/barclays-arena-hamburg/"),
+ ("2026-12-02","20:00","","Die Besten Comedians Deutschlands Live (TV-Aufzeichnung)","Comedy; Tickets online",_K+"die-besten-comedians-deutschlands-live/"),
+ ("2026-12-04","19:30","","Let's Dance – Die Live-Tour","Show; Tickets online",_K+"lets-dance/"),
+ ("2026-12-06","19:00","","PUR 2026","Konzert; Tickets online",_K+"pur-2026/"),
+ ("2026-12-07","20:00","","Michael Tsokos: Phänomen Forensik","Vortrag; Tickets online",_K+"michael-tsokos-phaenomen-forensik-faszination-rechtsmedizin-20/"),
+ ("2026-12-13","19:30","","Hamburg Singt – Das Hamburger Weihnachtssingen","Mitsingkonzert; Tickets online",_K+"hamburg-singt-das-hamburger-weihnachtssingen/"),
+ ("2026-12-18","19:00","","Bonez MC & RAF Camora","Konzert Hip-Hop; Tickets online",_K+"bonez-mc-raf-camora/"),
+ ("2027-01-13","20:00","","Die Fantastischen Vier","Konzert; Tickets online",_K+"die-fantastischen-vier-3/"),
+ ("2027-01-14","20:00","","Die Fantastischen Vier","Konzert; Tickets online",_K+"die-fantastischen-vier-3/"),
+],
+"Nochtspeicher": [
+ ("2026-11-28","20:00","","The Last Internationale","Konzert Rock; Tickets online",_K+"the-last-internationale/"),
+ ("2026-12-01","19:30","","Alex Henry Foster – Defying Gravity Tour","Konzert Post-Rock; Tickets online",_K+"alex-henry-foster-defying-gravity-tour/"),
+ ("2026-12-02","20:30","","ELL – der rocknroll ist tot","Konzert; Tickets online",_K+"ell-der-rocknroll-ist-tot/"),
+ ("2026-12-04","20:30","","LOVESICK","Konzert; Tickets online",_K+"lovesick-1/"),
+ ("2026-12-06","20:00","","Maustetytöt","Konzert Indie-Pop; Tickets online",_K+"maustetytoet-2/"),
+ ("2026-12-11","20:00","","Knappe – Allein mit euch – Unplugged Tour","Konzert; Tickets online",_K+"knappe-allein-mit-euch-unplugged-tour/"),
+ ("2026-12-19","20:00","","hanniou – one night only","Konzert; Tickets online",_K+"hanniou-one-night-only/"),
+ ("2026-12-21","19:30","","LAUTSTARK – Benefizkonzert für Dunkelziffer e.V.","Benefizkonzert; Tickets online",_K+"lautstark-by-diego-federico-friends-benefizkonzert-fuer-dunkelziffer-ev/"),
+],
+"FABRIK Hamburg": [
+ ("2026-11-28","19:00","","LE FLY – Club Tour 2026","Konzert; Tickets online",_K+"le-fly-club-tour-2026-1/"),
+ ("2026-11-30","20:00","","Scala & Kolacny Brothers – Scala 30","Chor/Pop; Tickets online",_K+"scala-kolacny-brothers-scala-30/"),
+ ("2026-12-01","20:00","","Steve 'n' Seagulls – The Dark Side of the Moo Part II","Konzert; Tickets online",_K+"steve-n-seagulls-the-dark-side-of-the-moo-part-ii/"),
+ ("2026-12-03","20:00","","Wladimir Kaminer – Müttertage","Lesung; Tickets online",_K+"wladimir-kaminer-muettertage-3/"),
+ ("2026-12-05","20:00","","A Night for George Harrison – Stefanie Hempel & The Silver Spoons","Konzert; Tickets online",_K+"a-night-for-george-harrison/"),
+ ("2026-12-07","19:00","","Geoff Tate – Operation: Mindcrime – Final Chapter","Konzert Metal; Tickets online",_K+"geoff-tate-operation-mindcrime-final-chapter/"),
+ ("2026-12-12","20:00","","The New Roses – Down & Dirty Tour 2026","Konzert Rock; Tickets online",_K+"the-new-roses-down-dirty-tour-2026-special-guest-massive-wagons-1/"),
+ ("2026-12-13","18:30","","Death Angel + Vio-Lence","Konzert Metal; Tickets online",_K+"death-angel-support-vio-lence/"),
+ ("2026-12-15","","","Tingvall Trio – Hamburg Special 2026","Jazz; Tickets online","https://songkick.com/concerts/43150245-tingvall-trio-at-fabrik"),
+ ("2026-12-17","","","Erdmöbel – Weihnachtstour 2026","Konzert Pop; Tickets online",_K+"erdmoebel-weihnachtstour-2026-1/"),
+],
+"Kulturwerk am See": [
+ ("2026-12-01","19:30","","Die Zimtschnecken: Swingelingeling","Musik-Kabarett; Tickets online",_K+"der-tatortreiniger-7/"),
+ ("2026-12-03","20:00","","Irish Christmas – Bob Bales & Friends","Konzert Folk; Tickets online",_K+"irish-christmas-bob-bales-friends-6/"),
+],
+"Körber-Stiftung": [
+ ("2026-12-01","19:00","","Ich und die Anderen: Wie verteidigt man den Frieden?","Diskussion; Tickets online",_K+"ich-und-die-anderen-wie-verteidigt-man-den-frieden/"),
+ ("2026-12-02","19:00","","Zwischen Fame und Verantwortung: Cindy Klink","Gespräch; Tickets online",_K+"zwischen-fame-und-verantwortung-cindy-klink/"),
+ ("2026-12-07","19:00","","Jüdisch sein heute: Von Zugehörigkeit und Ausgrenzung","Diskussion; Tickets online",_K+"juedisch-sein-heute-von-zugehoerigkeit-und-ausgrenzung/"),
+ ("2026-12-08","19:00","","2 hören: Keine Angst vor Betsy Jolas","Gesprächskonzert; Tickets online",_K+"2-hoeren-keine-angst-vor-betsy-jolas/"),
+],
+"Reeperbahn Comedy Club": [(d,t,"","Reeperbahn Comedy Club","Stand-up-Comedy; Tickets online; während des Umbaus teils im St. Pauli Comedy Club (Hein-Hoyer-Str. 76)",_RC)
+ for d,t in [("2026-11-28","19:00"),("2026-12-04","20:00"),("2026-12-05","20:00"),("2026-12-11","20:00"),("2026-12-12","20:00"),("2026-12-18","20:00"),("2026-12-19","20:00")]],
+"SCHNACK Stand-Up Comedy Club": [(d,"20:00","","SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub","Stand-up-Comedy; Tickets online; auch dienstags",_SN)
+ for d in ["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2026-12-28","2027-01-04","2027-01-11","2027-01-18"]],
+}
+for _k, _v in ADD_NEW.items(): ADD.setdefault(_k, []).extend(_v)
+
 # Schmetterball: jeden Mittwoch (laut Partyportalen; aktuelle Infos auf Instagram)
 import datetime as _dtm
 _d=_dtm.date(2026,10,28); ADD["Schmetterball Techno Tischtennis"]=[]
-while _d<=_dtm.date(2026,12,16):
+while _d<=_dtm.date(2027,1,27):
     ADD["Schmetterball Techno Tischtennis"].append((_d.isoformat(),"19:00","24:00","Schmetterball – Techno-Tischtennis","Abendkasse; ob es stattfindet, vorher auf Instagram prüfen","https://www.instagram.com/schmetter.ball/")); _d+=_dtm.timedelta(7)
 
-# Heimspiele (Stand 28.10.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
+# Heimspiele (Stand 28.11.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
 _O="noch nicht genau terminiert – Anstoß vorher prüfen"
 ADD["Volksparkstadion"] = [
  ("2026-11-06","20:30","","HSV – Borussia Mönchengladbach","Bundesliga, 9. Spieltag; Tickets bei hsv.de","https://www.hsv.de/"),
  ("2026-11-28","15:30","","HSV – FC Bayern München","Bundesliga, 11. Spieltag; Tickets bei hsv.de","https://www.hsv.de/"),
  ("2026-12-06","15:30","17:00","HSV-Weihnachtssingen im Volksparkstadion","Mit Rolf Zuckowski & Chor, Dick Brave, Michael Schulte, NDR-Band u. a.; ca. 90 Min.; Tickets 10–25 €, unter 18 J. 50 % Rabatt; Glühwein, Punsch, Dino Hermann","https://www.ticket-onlineshop.com/ols/hsv-heimspiele/de/Weihnachten/channel/shop/index"),
- ("2026-12-12","","","HSV – FC Schalke 04","Bundesliga, 13. Spieltag, Wochenende 11.–13.12.; "+_O,"https://www.hsv.de/"),
+ ("2026-12-11","20:30","","HSV – FC Schalke 04","Bundesliga, 13. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-10","17:30","","HSV – Bayer 04 Leverkusen","Bundesliga, 15. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-16","15:30","","HSV – FC Augsburg","Bundesliga, 17. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-23","18:30","","HSV – Borussia Dortmund","Bundesliga, 18. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
  ("2026-10-31","13:00","","HSV-Frauen – 1. FC Union Berlin","DFB-Pokal Achtelfinale; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-11-13","18:30","","HSV-Frauen – 1. FSV Mainz 05","Frauen-Bundesliga, 10. Spieltag; Spielort laut HSV-Spielplan prüfen","https://www.hsv.de/teams/frauen/spielplan"),
- ("2026-12-20","","","HSV-Frauen – FC Bayern München","Frauen-Bundesliga, 13. Spieltag; "+_O+"; Spielort prüfen","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2026-12-20","16:00","","HSV-Frauen – FC Bayern München","Frauen-Bundesliga, 13. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2027-01-24","16:00","","HSV-Frauen – VfB Stuttgart","Frauen-Bundesliga, 15. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
 ]
 ADD["Millerntor-Stadion"] = [
- ("2026-10-31","","","FC St. Pauli – 1. FC Nürnberg","Bundesliga, 10. Spieltag (30.10.–1.11.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
- ("2026-11-21","","","FC St. Pauli – VfL Bochum","Bundesliga, 12. Spieltag (20.–22.11.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
- ("2026-12-05","","","FC St. Pauli – 1. FC Heidenheim","Bundesliga, 14. Spieltag (4.–6.12.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
- ("2026-12-19","","","FC St. Pauli – Hertha BSC","Bundesliga, 16. Spieltag (18.–20.12.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
+ ("2026-10-31","","","FC St. Pauli – 1. FC Nürnberg","2. Bundesliga, 10. Spieltag (30.10.–1.11.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
+ ("2026-11-21","","","FC St. Pauli – VfL Bochum","2. Bundesliga, 12. Spieltag (20.–22.11.); "+_O,"https://www.fcstpauli.com/news/spielplan-2627"),
+ ("2026-12-06","13:30","","FC St. Pauli – 1. FC Heidenheim","2. Bundesliga, 14. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2026-12-19","13:00","","FC St. Pauli – Hertha BSC","2. Bundesliga, 16. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-01-09","15:30","","FC St. Pauli – FC Luzern","Testspiel; Tickets bei fcstpauli.com","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-01-30","","","FC St. Pauli – Holstein Kiel","2. Bundesliga, 19. Spieltag (29.1.–1.2.); "+_O,"https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
 ]
 ADD["Handball Club Hamburg"] = [
  ("2026-10-30","20:00","","Handball Club Hamburg – Rhein-Neckar Löwen","HBL-Heimspiel in der Sporthalle Hamburg (Krochmannstraße 55); Tickets online","https://hamburg-handball.de/spielplan/"),
@@ -179,21 +298,24 @@ ADD["Handball Club Hamburg"] = [
  ("2026-12-06","15:00","","Handball Club Hamburg – ThSV Eisenach","HBL-Heimspiel in der Sporthalle Hamburg (Krochmannstraße 55); Tickets online","https://hamburg-handball.de/spielplan/"),
  ("2026-12-19","20:00","","Handball Club Hamburg – VfL Gummersbach","HBL-Heimspiel in der Barclays Arena; Tickets online","https://hamburg-handball.de/spielplan/"),
  ("2026-12-22","19:00","","Handball Club Hamburg – TSV Hannover-Burgdorf","HBL-Heimspiel in der Barclays Arena; Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2027-02-20","19:00","","Handball Club Hamburg – Füchse Berlin","HBL-Heimspiel in der Barclays Arena; Tickets online (im Januar WM-Pause)","https://hamburg-handball.de/spielplan/"),
 ]
 ADD["Hamburg Towers"] = [
  ("2026-11-01","16:30","","Hamburg Towers – Mitteldeutscher BC","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
  ("2026-11-14","20:00","","Hamburg Towers – Würzburg Baskets","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
  ("2026-11-22","16:30","","Hamburg Towers – Phoenix Hagen","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
- ("2026-12-18","20:00","","Hamburg Towers – MHP Riesen Ludwigsburg","Basketball-Bundesliga; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2026-12-18","20:00","","Hamburg Towers – MHP Riesen Ludwigsburg","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2027-01-02","18:30","","Hamburg Towers – Bamberg Baskets","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2027-01-18","20:00","","Hamburg Towers – ratiopharm ulm","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
  ("2026-12-27","15:00","","Hamburg Towers – ALBA BERLIN","Basketball-Bundesliga in der Barclays Arena; Tickets online","https://www.hamburgtowers.de/news/das-wird-gross-spielplan-26-27-vorlaeufig-terminiert/"),
 ]
 
-ADD["Amplifire Festival"] = [("2027-08-06","","","Amplifire Festival 2027 (Tag 1)","Punkrock, Post-Punk, Singer-Songwriter; Line-up noch offen; Tickets bei infield.live","https://www.openairguide.net/festivals/deutschland/amplifire-festival"),
+ADD["Amplifire Festival"] = [("2027-08-06","","","Amplifire Festival 2027 (Tag 1)","Punkrock, Post-Punk, Singer-Songwriter, Alte Schleuse Wilhelmsburg; noch keine Bands bestätigt (Stand 28.11.); Tickets bei infield.live","https://www.openairguide.net/festivals/deutschland/amplifire-festival"),
  ("2027-08-07","","","Amplifire Festival 2027 (Tag 2)","Tickets bei infield.live","https://www.openairguide.net/festivals/deutschland/amplifire-festival")]
 ADD["Habitat Festival"] = [("2027-07-31","","","Habitat Festival 2027 (Tag 1)","House & Techno Open Air; Line-up noch offen; Tickets online","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
  ("2027-08-01","","","Habitat Festival 2027 (Tag 2)","Tickets online","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027")]
 
-# Erwachsenen-Angebote an Familien-Zielen (in der App nur unter „Erwachsene“ bzw. „Alle“) – LIFE HAMBURG, Stand 28.10.2026
+# Erwachsenen-Angebote an Familien-Zielen (in der App nur unter „Erwachsene“ bzw. „Alle“) – LIFE HAMBURG, Stand 28.11.2026
 ADULT_EV = set()
 def adult(place, items):
     ADD.setdefault(place, []).extend(items)
@@ -235,5 +357,48 @@ adult("LIFE HAMBURG Campus", [
  ("2026-11-24","17:30","20:00","Community Kino","kostenlos, "+_A,_LV+"community-kino-2026-11-24"),
  ("2026-11-24","18:00","20:00","MakerKurs mit Fab City: Origami – Falten, Gestalten, Abschalten",_A,_LV+"makerkurs-mit-fab-city-hamburg-origami-falten-gestalten-2026-11-24"),
  ("2026-11-25","18:30","20:30","AI @ Work – KI produktiv im Design Thinking einsetzen",_A,_LV+"ai-work-ki-produktiv-im-design-thinking-einsetzen-2026-11-25"),
- ("2026-11-28","","","Make your own Dumplings – Workshop mit Mulann",_A,_LV+"make-your-own-dumplings-workshop-mit-mulann-2-durchfuehrung-2026-11-28"),
+ ('2026-11-28','10:00','13:00','All I want for Christmas is … Ruhe!','19 €, Anmeldung',_LV+'all-i-want-for-christmas-is-ruhe-2026-11-28'),
+ ('2026-11-28','10:00','17:30','VHS-Kurs: Einstieg ins Theater – Wochenendworkshop','Anmeldung',_LV+'vhs-kurs-einstieg-inst-theater-wochenendworkshop-2026-11-28'),
+ ('2026-11-28','11:00','13:00','Make your own Dumplings – Workshop mit Mulann','65,45 €, Anmeldung',_LV+'make-your-own-dumplings-workshop-mit-mulann-1-durchfuehrung-2026-11-28'),
+ ('2026-11-28','13:30','16:00','ZeichnenZeichnenZeichnen Teil 1','10,70 €, Anmeldung',_LV+'zeichnenzeichnenzeichnen-teil-1-2026-11-28'),
+ ('2026-11-28','14:00','14:45','LIFE HAMBURG entdecken – Führung durch 1. & 2. OG','kostenlos, Anmeldung, Warteliste',_LV+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2026-11-28'),
+ ('2026-11-28','14:00','18:00','Haltung! Populistischen Parolen souverän begegnen','kostenlos, Anmeldung',_LV+'haltung-populistischen-parolen-souveraen-begegnen-2026-11-28'),
+ ('2026-11-30','16:00','18:00','Upcycling- und Sammel-Aktion mit Der Hafen Hilft!','kostenlos, ohne Anmeldung',_LV+'upcycling-und-sammel-aktion-mit-der-hafen-hilft-2026-11-30'),
+ ('2026-11-30','18:00','19:15','Geschichtenrunde: Ehrliche Momente','kostenlos, ohne Anmeldung',_LV+'f747-s004-t5630'),
+ ('2026-12-01','14:00','16:00','Knit for Fun: Stricken in geselliger Runde','kostenlos, ohne Anmeldung',_LV+'knit-for-fun-stricken-in-geselliger-runde-2026-12-01'),
+ ('2026-12-03','15:00','17:00','IT & Technik RepairCafé','kostenlos, ohne Anmeldung',_LV+'it-technik-repaircaf-2026-12-03'),
+ ('2026-12-04','15:00','17:00','Wildes Pesto unterm Weihnachtsbaum – Kochworkshop mit Wildkräutern','Anmeldung',_LV+'wildes-pesto-unterm-weihnachtsbaum-ein-kochworkshop-mit-2026-12-04'),
+ ('2026-12-05','11:00','13:00','LIFE tanzt. Community Dance Workshop (ab 16 J.)','kostenlos, Anmeldung',_LV+'life-tanzt-community-dance-workshop-2026-12-05'),
+ ('2026-12-05','13:30','16:00','ZeichnenZeichnenZeichnen Teil 2','10,70 €, Anmeldung',_LV+'zeichnenzeichnenzeichnen-teil-2-2026-12-05'),
+ ('2026-12-05','14:00','14:45','LIFE HAMBURG entdecken – Führung durch 1. & 2. OG','kostenlos, Anmeldung',_LV+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2026-12-05'),
+ ('2026-12-07','18:00','19:30','Frauenrunde: „Hey Ladies, lasst uns reden!“','kostenlos, ohne Anmeldung',_LV+'f748-s007-t5666'),
+ ('2026-12-08','17:30','19:00','Limetten-Curry selbst herstellen – Gewürz-Workshop','26,75 €, Anmeldung',_LV+'stelle-dein-eigenes-limetten-curry-her-ein-gewuerz-workshop-2026-12-08'),
+ ('2026-12-10','17:30','19:30','LIFE singt. Community Singing','5 €, Anmeldung, Warteliste',_LV+'f523-s006-t780'),
+ ('2026-12-10','18:00','21:00','Nähen, Upcycling, Umgestalten: Aus Alt mach Neu!','77,04 €, Anmeldung',_LV+'naehen-upcycling-umgestalten-aus-alt-mach-neu-2026-12-10'),
+ ('2026-12-11','18:00','21:00','Erlebnisdinner „Zukunft aufgetischt“','59 €, Anmeldung',_LV+'erlebnisdinner-zukunft-aufgetischt-2026-12-11'),
+ ('2026-12-11','18:30','19:30','Feierabend-Flow am Freitag','5,35 €, Anmeldung, Warteliste',_LV+'feierabend-flow-am-freitag-2026-12-11'),
+ ('2026-12-12','10:00','12:00','Gartengruppe – Gemeinsam gärtnern auf dem Campus','kostenlos, Anmeldung',_LV+'gartengruppe-gemeinsam-gaertnern-auf-dem-campus-2026-12-12'),
+ ('2026-12-12','11:00','13:00','LIFE tanzt. Community Dance Workshop (ab 16 J.)','kostenlos, Anmeldung',_LV+'life-tanzt-community-dance-workshop-2026-12-12'),
+ ('2026-12-12','14:00','14:45','LIFE HAMBURG entdecken – Führung durch 1. & 2. OG','kostenlos, Anmeldung',_LV+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2026-12-12'),
+ ('2026-12-15','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €, Anmeldung',_LV+'bewegte-mittagspause-muskeln-faszien-mobilisation-2026-12-15'),
+ ('2026-12-15','14:00','16:00','Knit for Fun: Stricken in geselliger Runde','kostenlos, ohne Anmeldung',_LV+'knit-for-fun-stricken-in-geselliger-runde-2026-12-15'),
+ ('2026-12-15','18:00','21:00','Kochkurs: Koreanische Küche – Kimchi, Bibimbap & mehr','52,43 €, Anmeldung, Warteliste',_LV+'kochkurs-koreanische-kueche-kimchi-bibimbap-mehr-2026-12-15'),
+ ('2026-12-17','17:00','18:30','Bramfelder Treff: Schnacken, Zuhören, Neues erfahren','kostenlos, ohne Anmeldung',_LV+'f718-s004-t4983'),
+ ('2026-12-17','19:00','21:00','Social Fitness After Work','15 €, Anmeldung',_LV+'social-fitness-after-work-begegnen-verbinden-wachsen-2026-12-17'),
+ ('2027-01-04','18:30','20:00','Frauenrunde: „Hey Ladies, lasst uns reden!“','kostenlos, ohne Anmeldung',_LV+'frauenrunde-hey-ladies-lasst-uns-reden-2027-01-04'),
+ ('2027-01-05','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €, Anmeldung',_LV+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-01-05'),
+ ('2027-01-07','17:30','19:30','LIFE singt. Community Singing','5 €, Anmeldung, Warteliste',_LV+'f523-s007-t783'),
+ ('2027-01-08','16:00','19:00','Überraschungsküche – Gemeinsam kochen mit dem, was da ist','Anmeldung',_LV+'ueberraschungskueche-gemeinsam-kochen-mit-dem-was-da-ist-2026-11-06'),
+ ('2027-01-12','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €, Anmeldung',_LV+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-01-12'),
+ ('2027-01-13','18:00','21:00','Korean Streetfood – Kimbap, Tteokbokki & Kimchi','69 €, Anmeldung',_LV+'korean-streetfood-kimbap-tteokbokki-kimchi-2027-01-13'),
+ ('2027-01-14','10:00','14:00',"What's Next? – Dein berufliches Zukünftelabor",'59 €, Anmeldung',_LV+'what-s-next-dein-berufliches-zukuenftelabor-2027-01-14'),
+ ('2027-01-16','10:00','13:00','Gartengruppe – Gemeinsam gärtnern auf dem Campus','kostenlos, Anmeldung',_LV+'gartengruppe-gemeinsam-gaertnern-auf-dem-campus-2027-01-16'),
+ ('2027-01-18','18:30','20:00','Frauenrunde: „Hey Ladies, lasst uns reden!“','kostenlos, ohne Anmeldung',_LV+'frauenrunde-hey-ladies-lasst-uns-reden-2027-01-18'),
+ ('2027-01-19','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €, Anmeldung',_LV+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-01-19'),
+ ('2027-01-21','17:00','18:30','Bramfelder Treff: Schnacken, Zuhören, Neues erfahren','',_LV+'bramfelder-treff-schnacken-zuhoeren-neues-erfahren-2027-01-21'),
+ ('2027-01-21','19:00','21:00','Social Fitness After Work','15 €, Anmeldung',_LV+'social-fitness-after-work-begegnen-verbinden-wachsen-2027-01-21'),
+ ('2027-01-26','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €, Anmeldung',_LV+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-01-26'),
+ ('2027-01-28','10:00','14:00',"What's Next? – Dein berufliches Zukünftelabor",'59 €, Anmeldung',_LV+'what-s-next-dein-berufliches-zukuenftelabor-2027-01-28'),
+ ('2027-01-28','17:00','18:00','Nachhaltiges Bauen erleben – Führung über den Campus','kostenlos, Anmeldung',_LV+'nachhaltiges-bauen-erleben-fuehrung-ueber-den-campus-life-2027-01-28'),
+ ('2027-01-28','17:30','19:30','LIFE singt. Community Singing','5 €, Anmeldung',_LV+'f523-s008-t786'),
 ])

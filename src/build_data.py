@@ -313,7 +313,7 @@ for (_n,_a,_la,_ln,_c,_io,_wx,_s,_de,_h,_pt,_ptx,_cons,_st,_w) in ERW:
     STAY[_n]=_st; WEB[_n]=_w
 CLOSE.update(ERW_CLOSE)
 PM["urban apes Norderstedt"]=dict(PM["urban apes Hamburg Ost"]); PR["urban apes Norderstedt"]=("ueber15",False,"wie urban apes Ost: Erw. 16,90 €, Kinder 9,90 €, Familie 34,90 € (vor Ort prüfen)")
-# Planetarium Hamburg (neu in beiden Listen, 24.10.2026)
+# Planetarium Hamburg (neu in beiden Listen, 24.10.2026; Termine Stand 28.11.2026)
 _N="Planetarium Hamburg"
 P.append((_N,"Linnering 1, 22299 Hamburg",53.59734,10.00907,"museum","drinnen","egal","FSHW","Sternenshows unter der riesigen Kuppel im alten Wasserturm im Stadtpark, mit eigenen Kindershows und Aussichtsplattform",None))
 H[_N]="Di 9-19; Mi 9-18; Do-Fr 9-21; Sa 11-22:30; So 10-19"
@@ -333,23 +333,25 @@ _S={"Der kleine Tag":("der-kleine-tag","Sternenmusical, ab 6 J., ca. 70 Min."),
  "Sterntaler":("sterntaler-vom-universum-belohnt","Märchen-Musical, ab 4 J., ca. 40 Min."),
  "Mit Juri durchs Sonnensystem":("mit-juri-durchs-sonnensystem","ab 5 J., ca. 45 Min."),
  "Die Himmelskinder-Weihnacht":("himmelskinder-weihnacht","Weihnachtsmusical, ab 5 J., ca. 55 Min."),
- "Die Sternenfee und der Mondritter":("die-sternenfee-und-der-mondritter","Mitmach-Show, ab 3 J., ca. 40 Min.")}
-_T={"Der kleine Tag":["10-25 13:45","10-29 11:00","11-08 11:00","11-26 09:30","12-11 09:30","12-28 11:00"],
- "Kleiner Stern im großen All":["10-29 15:00","10-31 13:15","11-05 16:00","11-08 12:45","11-20 10:45","11-21 16:00","12-02 09:30"],
- "Das Geheimnis der Papierrakete":["10-25 12:30","10-30 12:15","11-27 15:00","12-04 15:00","12-28 12:30"],
- "Eddie will ins All":["10-28 11:00","10-30 16:15","11-05 15:00"],
- "Polaris und das Rätsel der Polarnacht":["10-29 16:15","10-30 15:00","11-04 15:00","11-10 10:45"],
- "Wasser überall":["10-26 12:00","10-31 11:00","11-01 14:00"],
- "Meine Heimat – Unser blauer Planet":["10-24 12:00","10-31 12:00","11-05 09:30","11-20 09:30","11-29 11:00","12-04 09:30","12-30 11:00"],
- "Sterntaler":["10-26 11:00","11-04 09:30","11-24 09:30","12-05 12:00","12-17 09:30","12-24 11:45"],
- "Mit Juri durchs Sonnensystem":["11-03 09:30","11-06 09:30","11-13 09:30","11-17 09:30"],
- "Die Himmelskinder-Weihnacht":["11-27 09:30","11-28 15:00","11-29 15:15","12-01 09:30","12-01 16:00","12-02 10:45","12-03 09:30"],
- "Die Sternenfee und der Mondritter":["12-08 10:00","12-08 11:00","12-13 11:00","12-13 12:00","12-15 10:00","12-15 11:00"]}
+ "Die Sternenfee und der Mondritter":("die-sternenfee-und-der-mondritter","Mitmach-Show, ab 3 J., ca. 40 Min."),
+ "Die Olchis – Aliens im Anflug!":(None,"neue Kindershow")}
+_T={'Der kleine Tag':['2026-10-25 13:45', '2026-10-29 11:00', '2026-11-08 11:00', '2026-11-26 09:30', '2026-12-11 09:30', '2026-12-28 11:00', '2027-01-05 09:30', '2027-01-31 11:00'],
+ 'Kleiner Stern im großen All':['2026-10-29 15:00', '2026-10-31 13:15', '2026-11-05 16:00', '2026-11-08 12:45', '2026-11-20 10:45', '2026-11-21 16:00', '2026-12-02 09:30', '2026-12-29 12:30', '2027-01-05 11:00', '2027-01-17 11:00', '2027-01-27 16:15'],
+ 'Das Geheimnis der Papierrakete':['2026-10-25 12:30', '2026-10-30 12:15', '2026-11-27 15:00', '2026-12-04 15:00', '2026-12-28 12:30', '2027-01-06 10:45', '2027-01-19 16:00'],
+ 'Eddie will ins All':['2026-10-28 11:00', '2026-10-30 16:15', '2026-11-05 15:00', '2026-12-01 11:00', '2026-12-09 15:00', '2026-12-16 16:15', '2026-12-21 12:30'],
+ 'Polaris und das Rätsel der Polarnacht':['2026-10-29 16:15', '2026-10-30 15:00', '2026-11-04 15:00', '2026-11-10 10:45', '2026-12-10 16:00', '2026-12-18 16:15'],
+ 'Wasser überall':['2026-10-26 12:00', '2026-10-31 11:00', '2026-11-01 14:00', '2026-11-28 16:15', '2026-12-10 15:00', '2026-12-18 10:45', '2026-12-27 15:15'],
+ 'Meine Heimat – Unser blauer Planet':['2026-10-24 12:00', '2026-10-31 12:00', '2026-11-05 09:30', '2026-11-20 09:30', '2026-11-29 11:00', '2026-12-04 09:30'],
+ 'Sterntaler':['2026-10-26 11:00', '2026-11-04 09:30', '2026-11-24 09:30', '2026-12-05 12:00', '2026-12-17 09:30', '2026-12-24 11:45', '2027-01-03 11:00'],
+ 'Mit Juri durchs Sonnensystem':['2026-11-03 09:30', '2026-11-06 09:30', '2026-11-13 09:30', '2026-11-17 09:30'],
+ 'Die Himmelskinder-Weihnacht':['2026-11-27 09:30', '2026-11-28 15:00', '2026-11-29 15:15', '2026-12-01 09:30', '2026-12-01 16:00', '2026-12-02 10:45', '2026-12-03 09:30', '2026-12-03 16:30', '2026-12-04 10:45', '2026-12-05 14:30', '2026-12-06 11:00', '2026-12-06 15:30', '2026-12-08 16:00', '2026-12-09 10:45', '2026-12-10 09:30', '2026-12-11 11:15', '2026-12-11 15:00', '2026-12-12 13:30', '2026-12-12 16:30', '2026-12-15 16:00', '2026-12-16 09:30', '2026-12-17 10:45', '2026-12-17 16:15', '2026-12-18 09:30', '2026-12-18 15:00', '2026-12-21 11:00', '2026-12-21 15:30', '2026-12-22 11:00', '2026-12-22 15:30', '2026-12-23 14:00', '2026-12-23 15:15', '2026-12-24 10:30', '2026-12-24 12:45', '2026-12-24 14:00', '2026-12-26 11:00', '2026-12-27 13:45'],
+ 'Die Sternenfee und der Mondritter':['2026-12-08 10:00', '2026-12-08 11:00', '2026-12-13 11:00', '2026-12-13 12:00', '2026-12-15 10:00', '2026-12-15 11:00'],
+ 'Die Olchis – Aliens im Anflug!':['2026-12-03 11:00', '2026-12-09 09:30', '2026-12-16 11:00', '2026-12-19 12:00', '2026-12-22 12:15', '2026-12-26 15:00']}
 EV[_N]=[]
 for _k,_ds in _T.items():
     for _d in _ds:
-        _dt,_tm=_d.split(); EV[_N].append(("2026-"+_dt,_tm,_k,_S[_k][1]+"; Tickets online"))
-        EVURL.append((_N,"2026-"+_dt,_tm,_B+_S[_k][0]))
+        _dt,_tm=_d.split(); EV[_N].append((_dt,_tm,_k,_S[_k][1]+"; Tickets online"))
+        EVURL.append((_N,_dt,_tm,(_B+_S[_k][0]) if _S[_k][0] else WEB[_N]))
 for _tm in ["13:00","15:00","17:00"]:
     EV[_N].append(("2026-12-20",_tm,"Die Himmelskinder-Weihnacht – live","Live-Aufführung, ab 5 J.; Tickets Erw. 19 €, ermäßigt 14 €"))
     EVURL.append((_N,"2026-12-20",_tm,_B+"himmelskinder-weihnacht"))
