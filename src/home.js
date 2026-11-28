@@ -690,7 +690,7 @@ function hCheck(cid,d,opt){opt=opt||{};const me=opt.by||hMe();
   const c=SETS["hc:"+cid];if(!c)return;const k="hd:"+cid+":"+d;
   if(SETS[k]){const old=SETS[k];hset(k,null);const sp=hNxUndo(old);renderHomeAll();undoToast("Haken entfernt",()=>{hset(k,old);if(sp)hset(sp[0],sp[1]);renderHomeAll()});return}
   if(c.priv){hset(k,{by:me,pts:0,min:+c.dur||0,cat:c.cat,at:Date.now(),priv:1});const nxs=hNxSpawn(cid,d);renderHomeAll();undoToast(`✓ ${c.ti} – erledigt 🔒${nxs?` · ↪️ Folgeaufgabe am ${fmtDate(nxs.dates[0])}`:""}`,()=>{const r=SETS[k];hset(k,null);hNxUndo(r);renderHomeAll()});return}
-  const ov=SETS["ho:"+cid+":"+d]||{},disp=ov.to||d,who=ov.who||hWho(c,d),late=disp<T0,ckW=!opt.by&&!opt.grp&&hCkPeople(c).length?hCkWeights(c,who&&!hIsGrp(who)?who:me):null,ckK=ckW?Object.keys(ckW):[],useCk=ckK.length>1||(ckK.length===1&&ckK[0]!==me),gx=opt.grp&&hIsGrp(opt.grp)?opt.grp:null,team=gx?hTeam(gx):useCk?ckK:hIsGrp(who)&&!opt.by?hTeam(who):null,tk=!!(who&&!team&&!hMine(who,me)&&late),vol=!who;const base=hPts(c);const pts=Math.round(base*(tk?1.5:1));
+  const ov=SETS["ho:"+cid+":"+d]||{},disp=ov.to||d,who=ov.who||hWho(c,d),late=disp<T0,ckW=!opt.by&&!opt.grp&&hCkPeople(c).length?hCkWeights(c,who&&!hIsGrp(who)?who:me):null,ckK=ckW?Object.keys(ckW):[],useCk=ckK.length>1||(ckK.length===1&&ckK[0]!==me),gx=opt.grp&&hIsGrp(opt.grp)?opt.grp:null,team=gx?hTeam(gx):useCk?ckK:hIsGrp(who)&&!opt.by?hTeam(who):null,tk=!!(who&&!team&&!hMine(who,me)&&late&&!opt.nt),vol=!who;const base=hPts(c);const pts=Math.round(base*(tk?1.5:1));
   const lvBefore=hLev(hEarned(me)).L;const rec={by:me,pts,min:+c.dur||0,cat:c.cat,at:Date.now(),late:late?1:0,tk:tk?1:0,vol:vol?1:0};if(team&&team.length){rec.team=team;if(gx)rec.grp=gx;else if(useCk){rec.w=ckW;if(team.length>1)rec.grp="@c"}else rec.grp=who}hset(k,rec);const nxs=hNxSpawn(cid,d);
   const ex=team&&team.length?hExpand(Object.assign({},rec)):null,sh=ex?(ex.find(y=>y.by===me)||ex[0]).pts:pts;hBurst(sh,tk);const lv=hLev(hEarned(me)).L;
   renderHomeAll();undoToast(`✓ ${c.ti} – ${ex?`Punkte: ${ex.map(y=>`${(hPer(y.by)||{}).n||""} +${y.pts}`).join(", ")}`:`+${pts} Punkte für ${hPer(me)?hPer(me).n:"dich"}`}${tk?" (Übernahme-Bonus +50 %)":""}${lv!==lvBefore?` · 🎉 Neues Level: ${lv[1]} ${lv[2]}`:""}${nxs?` · ↪️ ${nxs.ids.length===1?"Folgeaufgabe am "+fmtDate(nxs.dates[0]):nxs.ids.length+" Folgeaufgaben ab "+fmtDate(nxs.dates.slice().sort()[0])}`:""}`,()=>{const r=SETS[k];hset(k,null);hNxUndo(r);renderHomeAll()})}
@@ -821,6 +821,39 @@ function hDoneHtml(){const H=hDoneHist(),from=addD(T0,-29);if(!H.length)return `
   let last="",out="";H.filter(flt).forEach(x=>{if(x.d!==last){last=x.d;out+=`<h5 class="hdday">${x.d===T0?"Heute":x.d===addD(T0,-1)?"Gestern":esc(fmtDate(x.d))}</h5>`}
     out+=`<div class="hdrow${x.priv?" priv":""}"><span>${x.ic}</span><b>${esc(x.ti)}</b><small>${who(x.r)}${x.priv?" 🔒":` · ${+x.r.pts||0} P.`}${x.r.min?` · ${fmH(+x.r.min)}`:""}</small></div>`});
   return `${tab}${chips}<div class="hdlist">${out||`<p class="pvsub">Keine Einträge für diese Person.</p>`}</div>`}
+
+/* Verpasste Aufgaben nachtragen */
+let HMSD=14;
+function hMissed(){const KS=new Set(hKids().map(k=>k.id)),me=hMe(),isKid=i=>i.who?KS.has(i.who):!!(i.c.kid||i.c.cat==="kids");
+  return hItems(addD(T0,-HMSD),addD(T0,-1)).filter(i=>!i.dn&&!String(i.c.cid).startsWith("j:")&&(HF.kids||KS.has(me)||!isKid(i))).sort((a,b)=>b.d.localeCompare(a.d)||(a.c.ti||"").localeCompare(b.c.ti||""))}
+function hMissDraw(){const d=$("hmissdlg");if(!d)return;const L=hMissed(),P=hPeople(),me=hMe();let last="",rows="";
+  L.forEach(i=>{if(i.d!==last){last=i.d;rows+=`<h5 class="hdday">${i.d===addD(T0,-1)?"Gestern":esc(fmtDate(i.d))}</h5>`}
+    const w=i.who,wp=w&&!hIsGrp(w)?hPer(w):null,ic=i.c.ic||(HCAT[i.c.cat]||["","📌"])[1];
+    const who=hIsGrp(w)?[[w,HGRP[w][0],HGRP[w][1]]]:[];
+    rows+=`<div class="hmrow"><div class="hmt"><span>${ic}</span><b>${esc(i.c.ti)}</b><small>${wp?wp.e+" "+esc(wp.n):hIsGrp(w)?HGRP[w][0]+" "+HGRP[w][1]:"offen"}</small></div>
+      <div class="hmb"><span class="hmq">Wer hat's gemacht?</span>${who.map(([g,e,n])=>`<button type="button" class="hmp sug" data-hmck="${esc(i.c.cid)}" data-d="${i.d}" data-grp="${g}" title="${esc(n)}">${e}</button>`).join("")}${P.map(p=>`<button type="button" class="hmp${(w===p.id||(!w&&p.id===me))&&!hIsGrp(w)?" sug":""}" data-hmck="${esc(i.c.cid)}" data-d="${i.d}" data-by="${p.id}" title="${esc(p.n)}" style="--pc:${p.c}">${p.e}</button>`).join("")}<button type="button" class="hmx" data-hmskip="${esc(i.c.cid)}" data-d="${i.d}" title="Fiel aus / war nicht nötig">Fiel aus</button></div></div>`});
+  d.innerHTML=`<div class="dlghead"><h3 id="hmH">↩️ Verpasste Aufgaben nachtragen</h3><button type="button" class="mbx" data-hmclose aria-label="Schließen">✕</button></div>
+    <p class="pvsub">Nicht abgehakte Aufgaben der letzten Tage. Person antippen = von ihr erledigt (Punkte zählen für den ursprünglichen Tag). „Fiel aus“ entfernt die Aufgabe ohne Punkte.</p>
+    <div class="hseg hmsd" role="group" aria-label="Zeitraum">${[[7,"7 Tage"],[14,"14 Tage"],[30,"30 Tage"],[60,"60 Tage"]].map(([n,l])=>`<button type="button" data-hmsd="${n}" aria-pressed="${HMSD===n}">${l}</button>`).join("")}</div>
+    <div class="hmlist">${rows||`<p class="pvsub">🎉 Nichts verpasst in diesem Zeitraum.</p>`}</div>`}
+function hMissOpen(){let d=$("hmissdlg");if(!d){d=document.createElement("dialog");d.id="hmissdlg";d.className="hdlg";d.setAttribute("aria-labelledby","hmH");document.body.appendChild(d)}hMissDraw();d.open||(d.showModal?d.showModal():d.setAttribute("open",""))}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest("[data-hmopen]")){hMissOpen();return}
+  if(!t.closest("#hmissdlg"))return;
+  if(t.closest("[data-hmclose]")){$("hmissdlg").close();return}
+  const sd=t.closest("[data-hmsd]");if(sd){HMSD=+sd.dataset.hmsd;hMissDraw();return}
+  const ck=t.closest("[data-hmck]");if(ck){const o={nt:1};if(ck.dataset.grp)o.grp=ck.dataset.grp;else o.by=ck.dataset.by;hCheck(ck.dataset.hmck,ck.dataset.d,o);hMissDraw();return}
+  const sk=t.closest("[data-hmskip]");if(sk){const k="ho:"+sk.dataset.hmskip+":"+sk.dataset.d,old=SETS[k]||null;hset(k,Object.assign({},old||{},{skip:1}));renderHomeAll();hMissDraw();undoToast("Als „fiel aus“ markiert",()=>{hset(k,old);renderHomeAll();hMissDraw()});return}});
+/* Monatsübersicht der erledigten Aufgaben */
+function hMonthHtml(){const P=hPeople(),ms=[];const d0=pdate(T0);for(let i=5;i>=0;i--){const d=new Date(d0.getFullYear(),d0.getMonth()-i,1);ms.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"))}
+  const A=hDoneAll(),R=ms.map(m=>{const D=A.filter(x=>x.d&&x.d.slice(0,7)===m),tasks=new Set(),per={};let n=0,min=0,pts=0;
+    D.forEach(x=>{const c=x.sum?(+x.n||1):1;if(x.sum)n+=c;else if(!tasks.has(x.cid+"|"+x.d)){tasks.add(x.cid+"|"+x.d);n++}per[x.by]=(per[x.by]||0)+c;min+=hMinOf(x);pts+=+x.pts||0});return {m,n,min,pts,per}});
+  while(R.length>1&&!R[0].n)R.shift();
+  const mx=Math.max(1,...R.map(r=>r.n)),PP=P.filter(p=>R.some(r=>r.per[p.id]));
+  const mn=m=>{const [y,mm]=m.split("-");return ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"][+mm-1]+(y!==T0.slice(0,4)?" "+y.slice(2):"")};
+  if(!R.some(r=>r.n))return `<p class="pvsub">In den letzten 6 Monaten wurde noch nichts abgehakt.</p>`;
+  return `<div class="hdtw"><table class="hdt hmon"><thead><tr><th>Monat</th><th>Aufgaben</th><th>Zeit</th><th>Punkte</th>${PP.map(p=>`<th title="${esc(p.n)}">${p.e}</th>`).join("")}</tr></thead><tbody>${R.slice().reverse().map(r=>`<tr${r.m===T0.slice(0,7)?' class="cur"':""}><td>${mn(r.m)}${r.m===T0.slice(0,7)?" <small>(läuft)</small>":""}</td><td><span class="hmbar" style="--w:${Math.round(r.n/mx*100)}%"></span>${r.n}</td><td>${r.min?fmH(r.min):"–"}</td><td>${r.pts||"–"}</td>${PP.map(p=>`<td>${r.per[p.id]||"–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <small class="hhint">Personen-Spalten = Anzahl erledigter Aufgaben (gemeinsame zählen bei jedem Beteiligten).</small>`}
 /* Ruhige Ansicht */
 const hQuiet=()=>LS.get("hwk-quiet",true)!==false;
 /* Erklärtexte nur an den ersten 3 Tagen zeigen */
@@ -871,7 +904,8 @@ function renderHome(){const v=$("homeView");if(!v)return;hEnsureMe();HCACHE=null
   v.innerHTML=`${head}${vTripAt(T0)?`<p class="hvacn">🏝️ <b>Urlaub:</b> Zuhause-Aufgaben pausieren und werden nicht überfällig. Kinder- und Urlaubsaufgaben laufen weiter.</p>`:vPlanning(vActive())?`<p class="hvacn">🏝️ <b>Planung:</b> Hier siehst du nur Urlaubs- und Kinderaufgaben. Die Alltagsaufgaben laufen im Hintergrund weiter (auch die Erinnerungen) – „Zurück nach Hause“ zeigt sie wieder.</p>`:""}<div class="hsrchw">${hSrchHtml()}</div>${hAbkHtml()}${hReview()}${Q?"":hFairLine()}
     <section class="pvsec hnow">${ringRow}${now}</section>${Q?hFairMini():""}
     ${Q&&!nProjAll?"":`<section class="pvsec">${sec("proj","🛠️ Projekte & Vorhaben"+(nProj?` <span class="pvn">${nProj}</span>`:""),hProjHtml(),true)}</section>`}
-    <section class="pvsec">${sec("done","✅ Erledigt – letzte 30 Tage"+(()=>{const n=hDoneHist().length;return n?` <span class="pvn">${n}</span>`:""})(),hDoneHtml(),false)}</section>
+    <section class="pvsec">${sec("done","✅ Erledigt – letzte 30 Tage"+(()=>{const n=hDoneHist().length;return n?` <span class="pvn">${n}</span>`:""})(),`<button type="button" class="pmini hmopenb" data-hmopen>↩️ Verpasste Aufgaben nachtragen${(()=>{const n=hMissed().length;return n?` (${n})`:""})()}</button>`+hDoneHtml(),false)}</section>
+    <section class="pvsec">${sec("months","📊 Erledigt – letzte Monate",hMonthHtml(),false)}</section>
     <section class="pvsec">${sec("pts","🏆 Punkte & Belohnungen"+(openR?` <span class="pvn" title="eingelöst, noch nicht genossen">${openR}</span>`:""),hPtsHtml(),true)}</section>
     <button type="button" class="hfab" data-hcatopen aria-label="Aufgaben & Katalog öffnen" title="Aufgaben & Katalog">➕<small>${ch.length?ch.length:""}</small></button>`;
   if(sf){const n=$("hsQ");if(n){n.focus();try{n.setSelectionRange(sp,sp)}catch(_){}}}
