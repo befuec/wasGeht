@@ -12,6 +12,7 @@
 .hmsd{margin:6px 0 4px}.hmrow{padding:8px 0;border-bottom:1px solid var(--line)}.hmt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hmt b{flex:1;min-width:0}.hmt small{color:var(--muted)}
 .hmb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}.hmq{font-size:12px;color:var(--muted);margin-right:2px}.hmp{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card,#fff);font-size:19px;cursor:pointer;padding:0}.hmp.sug{border-color:var(--pc,#0f6e63);box-shadow:0 0 0 2px var(--pc,#0f6e63) inset}.hmx{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted)}
 .hmopenb{margin:2px 0 10px}.hmon td:nth-child(2){position:relative}.hmbar{display:inline-block;height:8px;width:calc(var(--w) * .5);max-width:50px;background:#0f6e63;opacity:.35;border-radius:4px;margin-right:6px;vertical-align:middle}.hmon td,.hmon th{white-space:nowrap}.hmon tr.cur td{font-weight:600}.hmon small{font-weight:400;color:var(--muted)}
+.fdisp{padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}.fdisp .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.fdrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fdrow .sortbox{margin:0}
 .evfdate{margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}#zielH,#termH{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.zbar .zq{display:none!important}
 .owntag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:#ede7ff;color:#4b2fa8;vertical-align:middle}
 .uevl{display:flex;flex-direction:column;gap:6px;margin-top:6px}.uevr{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--card,#fff);font:inherit;cursor:pointer}.uevr small{opacity:.75}.uevr[aria-current=true]{border-color:#7a5af5;background:#f5f1ff}
@@ -1773,6 +1774,16 @@ form.nofill{display:contents}
       <summary><span><span class="ftag">📍 Ziele</span>Filter <span class="cnt" id="activeCnt"></span></span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
       <div class="fbody">
+        <div class="fdisp"><span class="lbl">Darstellung &amp; Sortierung</span><div class="fdrow"><div class="viewtog" role="group" aria-label="Darstellung der Ziele"><button type="button" data-view="cards" aria-pressed="true">▦ Kacheln</button><button type="button" data-view="list" aria-pressed="false">☰ Liste</button></div>
+        <label class="sortbox" for="sort"><span class="sr">Sortieren</span>
+          <select id="sort" title="Sortieren">
+            <option value="km">nach Fahrzeit</option>
+            <option value="ev">nach Termin</option>
+            <option value="price">nach Preis</option>
+            <option value="dur">nach Dauer</option>
+            <option value="name">nach Name</option>
+          </select>
+        </label></div></div>
         <div class="fsecctl"><button type="button" id="secOpen">Alle aufklappen</button><button type="button" id="secClose">Alle zuklappen</button></div>
         <details class="fsec" data-k="agefit" open>
           <summary><span class="ft">Alter der Kinder</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
@@ -1835,6 +1846,8 @@ form.nofill{display:contents}
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
       <div class="fbody">
         <p class="evfnote">Wetter, Jahreszeit, Öffnungszeiten, Dauer, Eintrittspreise und Kategorien der Ziele gelten nur für Ziele. „Drinnen / draußen“ richtet sich nach Termin und Ort. Die Suche oben gilt für beides.</p>
+        <div class="evfsec"><span class="lbl">Darstellung &amp; Sortierung</span><div class="fdrow"><div class="evvt" role="group" aria-label="Darstellung der Veranstaltungen"><button type="button" data-evv="cards">▦ Kacheln</button><button type="button" data-evv="list">☰ Liste</button></div>
+        <label class="sortbox" for="evSort"><span class="sr">Sortieren</span><select id="evSort" title="Sortieren"><option value="date">nach Datum</option><option value="km">nach Fahrzeit</option><option value="price">nach Preis</option><option value="name">nach Name</option></select></label></div></div>
         <div class="evfsec"><span class="lbl">Zeitraum</span><div class="dquick" id="perQ" role="group" aria-label="Zeitraum"><button type="button" data-q="0">Heute</button><button type="button" data-q="1">Morgen</button><button type="button" data-q="we">Wochenende</button></div><div class="evfdate"><button type="button" class="dbtn" id="evDateBtn" aria-label="Datum wählen">📅 Datum</button><span class="dpick" id="dPick"><button type="button" class="dnav" id="dPrev" aria-label="Vorheriger Tag mit Terminen">‹</button><input type="date" id="evDate" aria-label="Datum wählen"><button type="button" class="dnav" id="dNext" aria-label="Nächster Tag mit Terminen">›</button></span></div></div>
         <div class="evfsec"><span class="lbl">Zugang</span><div class="dquick accq" id="accQ" role="group" aria-label="Zugang: offen, mit Anmeldung oder Tickets"></div></div>
         <div class="evfsec"><span class="lbl">Monat</span><div class="dquick" id="evMon" role="group" aria-label="Monat wählen"></div></div>
@@ -1902,16 +1915,7 @@ form.nofill{display:contents}
       <div class="evchips" id="zChips"></div>
       <div class="rhead">
         <div class="rcnt" hidden><div class="n" id="count"></div><div class="famsum" id="famsum"></div></div>
-        <div class="viewtog" role="group" aria-label="Darstellung der Ziele"><button type="button" data-view="cards" aria-pressed="true">▦ Kacheln</button><button type="button" data-view="list" aria-pressed="false">☰ Liste</button></div>
-        <label class="sortbox" for="sort"><span class="sr">Sortieren</span>
-          <select id="sort" title="Sortieren">
-            <option value="km">nach Fahrzeit</option>
-            <option value="ev">nach Termin</option>
-            <option value="price">nach Preis</option>
-            <option value="dur">nach Dauer</option>
-            <option value="name">nach Name</option>
-          </select>
-        </label>
+        
       </div>
       <div class="grid" id="grid"></div>
       <div class="more" id="zMore" hidden></div>
@@ -1930,8 +1934,7 @@ form.nofill{display:contents}
           
           <button type="button" class="uevbtn" data-uevnew title="Eigene Veranstaltung eintragen">➕ Eigene</button><button type="button" class="evfbtn" data-evfopen><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Filter <span class="evfn"></span></button>
         </div>
-        <div class="evvrow"><div class="evvt" role="group" aria-label="Darstellung der Veranstaltungen"><button type="button" data-evv="cards">▦ Kacheln</button><button type="button" data-evv="list">☰ Liste</button></div>
-        <label class="sortbox" for="evSort"><span class="sr">Sortieren</span><select id="evSort" title="Sortieren"><option value="date">nach Datum</option><option value="km">nach Fahrzeit</option><option value="price">nach Preis</option><option value="name">nach Name</option></select></label></div>
+        
         <div class="evchips" id="evChips"></div>
         <p class="evhint" id="dateHint"></p>
         <div class="evlist" id="dateList"></div>
