@@ -811,7 +811,7 @@ function hDoneHist(){const from=addD(T0,-29),me=hMe(),L=[];
     L.push({d,ti:c?c.ti:"(gelöschte Aufgabe)",ic:c?(c.ic||(HCAT[c.cat]||["","📌"])[1]):"📌",r,priv:isPrivKey(k)})});
   hProjects().forEach(p=>(p.steps||[]).forEach(st=>{if(st.dn&&st.dn.d>=from&&st.dn.d<=T0)L.push({d:st.dn.d,ti:p.ti+": "+st.t,ic:p.ic||"🛠️",r:st.dn})}));
   return L.sort((a,b)=>b.d.localeCompare(a.d)||(+b.r.at||0)-(+a.r.at||0))}
-function hDoneHtml(){const H=hDoneHist(),from=addD(T0,-29);if(!H.length)return `<p class="pvsub">In den letzten 30 Tagen wurde noch nichts abgehakt.</p>`;
+function hDoneHtml(){const H=hDoneHist(),from=addD(T0,-29);if(!H.length)return `<p class="pvsub">In den letzten 30 Tagen wurde noch nichts abgehakt.</p><h5 class="hdsub">Letzte Monate</h5>${hMonthHtml()}`;
   const D=hDoneAll().filter(x=>x.d>=from&&x.d<=T0),P=hPeople();
   const sum=P.map(p=>{const m=D.filter(x=>x.by===p.id);return {p,n:m.length,min:m.reduce((s,x)=>s+hMinOf(x),0),pts:m.reduce((s,x)=>s+(+x.pts||0),0)}}).filter(x=>x.n);
   const tab=`<div class="hdtw"><table class="hdt"><thead><tr><th>Person</th><th>Aufgaben</th><th>Zeit</th><th>Punkte</th></tr></thead><tbody>${sum.map(x=>`<tr><td>${x.p.e} ${esc(x.p.n)}</td><td>${x.n}</td><td>${fmH(x.min)}</td><td>${x.pts}</td></tr>`).join("")}</tbody></table></div>`;
@@ -820,7 +820,8 @@ function hDoneHtml(){const H=hDoneHist(),from=addD(T0,-29);if(!H.length)return `
   const chips=`<div class="hdnp" role="group" aria-label="Person">${[["all","Alle"]].concat(sum.map(x=>[x.p.id,x.p.e+" "+x.p.n])).map(([k,l])=>`<button type="button" data-hdnp="${esc(k)}" aria-pressed="${HDNP===k}">${esc(l)}</button>`).join("")}</div>`;
   let last="",out="";H.filter(flt).forEach(x=>{if(x.d!==last){last=x.d;out+=`<h5 class="hdday">${x.d===T0?"Heute":x.d===addD(T0,-1)?"Gestern":esc(fmtDate(x.d))}</h5>`}
     out+=`<div class="hdrow${x.priv?" priv":""}"><span>${x.ic}</span><b>${esc(x.ti)}</b><small>${who(x.r)}${x.priv?" 🔒":` · ${+x.r.pts||0} P.`}${x.r.min?` · ${fmH(+x.r.min)}`:""}</small></div>`});
-  return `${tab}${chips}<div class="hdlist">${out||`<p class="pvsub">Keine Einträge für diese Person.</p>`}</div>`}
+  return `<h5 class="hdsub">Letzte 30 Tage</h5>${tab}<h5 class="hdsub">Letzte Monate</h5>${hMonthHtml()}<details class="hdlistd" data-hdlo${LS.get("hwk-hdlo",false)?" open":""}><summary>Erledigte Aufgaben einzeln (30 Tage)</summary>${chips}<div class="hdlist">${out||`<p class="pvsub">Keine Einträge für diese Person.</p>`}</div></details>`}
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("[data-hdlo]"))LS.set("hwk-hdlo",e.target.open)},true);
 
 /* Verpasste Aufgaben nachtragen */
 let HMSD=14;
@@ -904,8 +905,7 @@ function renderHome(){const v=$("homeView");if(!v)return;hEnsureMe();HCACHE=null
   v.innerHTML=`${head}${vTripAt(T0)?`<p class="hvacn">🏝️ <b>Urlaub:</b> Zuhause-Aufgaben pausieren und werden nicht überfällig. Kinder- und Urlaubsaufgaben laufen weiter.</p>`:vPlanning(vActive())?`<p class="hvacn">🏝️ <b>Planung:</b> Hier siehst du nur Urlaubs- und Kinderaufgaben. Die Alltagsaufgaben laufen im Hintergrund weiter (auch die Erinnerungen) – „Zurück nach Hause“ zeigt sie wieder.</p>`:""}<div class="hsrchw">${hSrchHtml()}</div>${hAbkHtml()}${hReview()}${Q?"":hFairLine()}
     <section class="pvsec hnow">${ringRow}${now}</section>${Q?hFairMini():""}
     ${Q&&!nProjAll?"":`<section class="pvsec">${sec("proj","🛠️ Projekte & Vorhaben"+(nProj?` <span class="pvn">${nProj}</span>`:""),hProjHtml(),true)}</section>`}
-    <section class="pvsec">${sec("done","✅ Erledigt – letzte 30 Tage"+(()=>{const n=hDoneHist().length;return n?` <span class="pvn">${n}</span>`:""})(),`<button type="button" class="pmini hmopenb" data-hmopen>↩️ Verpasste Aufgaben nachtragen${(()=>{const n=hMissed().length;return n?` (${n})`:""})()}</button>`+hDoneHtml(),false)}</section>
-    <section class="pvsec">${sec("months","📊 Erledigt – letzte Monate",hMonthHtml(),false)}</section>
+    <section class="pvsec">${sec("done","✅ Erledigt",`<button type="button" class="pmini hmopenb" data-hmopen>↩️ Verpasste Aufgaben nachtragen${(()=>{const n=hMissed().length;return n?` (${n})`:""})()}</button>`+hDoneHtml(),false)}</section>
     <section class="pvsec">${sec("pts","🏆 Punkte & Belohnungen"+(openR?` <span class="pvn" title="eingelöst, noch nicht genossen">${openR}</span>`:""),hPtsHtml(),true)}</section>
     <button type="button" class="hfab" data-hcatopen aria-label="Aufgaben & Katalog öffnen" title="Aufgaben & Katalog">➕<small>${ch.length?ch.length:""}</small></button>`;
   if(sf){const n=$("hsQ");if(n){n.focus();try{n.setSelectionRange(sp,sp)}catch(_){}}}
