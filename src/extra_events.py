@@ -1,4 +1,4 @@
-# Ergänzte Termine an Zielen aus den Listen (Stand 28.11.2026)
+# Ergänzte Termine an Zielen aus den Listen (Stand 04.12.2026)
 # ADD[Ort] = [(Datum, Beginn, Ende, Titel, Hinweis, URL)]; REPL = Orte, deren alte Termine ersetzt werden
 L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
 SZ = "SpielZeit mit Eltern (0–5 J.)"
@@ -54,7 +54,7 @@ ADD = {
  ("2026-12-07","14:00","17:00","Offene Schnupper-Werkstatt im TüftelLab (11–99 J.)","5 €, Anmeldung",L+"offene-schnupper-werkstatt-im-tueftellab-hamburg-11-99-jahre-2026-12-07"),
  ("2026-12-10","15:30","17:30","LED-Leuchtkarten basteln – Tüfteln und Forschen (8–12 J.)","kostenlos, Anmeldung, Warteliste",L+"led-leuchtkarten-basteln-2026-12-10"),
  ("2026-12-12","10:30","13:00","Programmieren mit Ozobots (5–10 J.)","20 €, Anmeldung",L+"spielerischer-einstieg-ins-programmieren-fuer-kinder-mit-2026-12-12"),
- ("2026-12-12","13:30","16:00","Einstieg in die Spieleentwicklung (10–15 J.)","Anmeldung",L+"einstieg-in-die-spieleentwicklung-workshop-fuer-jugendliche-2026-12-12"),
+ ("2026-12-12","13:30","16:00","Einstieg in die Spieleentwicklung (10–15 J.)","20 €, Anmeldung",L+"einstieg-in-die-spieleentwicklung-workshop-fuer-jugendliche-2026-12-12"),
  ("2026-12-18","09:30","11:30","Basteln mit Josefin (3 J. bis Schuleintritt)","kostenlos, Anmeldung",L+"basteln-mit-josefin-2026-12-18"),
  ("2026-12-18","15:00","18:00","Community Kino für Kinder & Familien","kostenlos, Anmeldung",L+"community-kino-2026-12-18"),
  ("2026-12-18","17:30","20:30","Play. Connect. Grow – Basketball & Empowerment für Mädchen (ca. 12–18 J.)","kostenlos, Anmeldung",L+"play-connect-grow-basketball-empowerment-fuer-maedchen-2026-12-18"),
@@ -78,7 +78,7 @@ ADD = {
  (d,t,e,"Der gestiefelte Kater (3–99 J.)","Tickets 9 €, Reservierung 040 29812139","https://www.kindaling.de/kindertheater-shows/der-gestiefelte-kater-hoftheater-ottensen/hamburg-altona")
  for d,t,e in [("2026-10-24","13:30","14:30"),("2026-10-24","15:30","16:30"),("2026-10-25","13:30","14:30"),("2026-10-25","15:30","16:30"),
                ("2026-10-30","16:00","17:00"),("2026-10-31","13:30","14:30"),("2026-10-31","15:30","16:30"),("2026-11-01","13:30","14:30"),("2026-11-01","15:30","16:30")]] + [
- (d,"16:00","17:00","Unser Weihnachtsmärchen „Frau Holle“ (3–99 J.)","Tickets 9 €, Reservierung 040 29812139; Sa/So und 21.12.–3.1. täglich weitere Vorstellungen (Zeiten auf der Website)","https://www.kindaling.de/kindertheater-shows/unser-weihnachtsmaerchen-frau-holle/hamburg-altona")
+ (d,"16:00","17:00","Unser Weihnachtsmärchen „Frau Holle“ (3–99 J.)","Tickets 9 €, Reservierung 040 29812139","https://www.kindaling.de/kindertheater-shows/unser-weihnachtsmaerchen-frau-holle/hamburg-altona")
  for d in ["2026-12-04","2026-12-11","2026-12-18"]],
 "Allee Theater – Theater für Kinder": [
  (d,t,e,"Die Entführung aus dem Serail (Kinderoper, ab 5 J.)","Tickets Kinder 19,90 €, Erw. bis 34,90 €","https://www.kindaling.de/kindertheater-shows/die-entfuehrung-aus-dem-serail-allee-theater-theater-fuer-kinder/hamburg-altona")
@@ -102,7 +102,7 @@ ADD = {
  ("2026-10-25","10:00","20:00","Herbstfest mit Illumination und Kinderaktionen","Erw. 10 €, Kinder bis 16 frei","https://www.kindaling.de/feste/herbstfest-mit-illumination/ellerhoop")],
 }
 
-# Ziele für Erwachsene (erwachsene.py) – Termine laut hamburg-tourism.de / hamburg-travel.com, Stand 28.11.2026
+# Ziele für Erwachsene (erwachsene.py) – Termine laut hamburg-tourism.de / hamburg-travel.com, Stand 04.12.2026
 _HT = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
 _VO = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/"
 _TK = "Tickets online"
@@ -157,7 +157,7 @@ ADD["Reeperbahn Comedy Club"] = [
  ("2026-10-30","20:00","","Reeperbahn Comedy Club","Stand-up-Comedy; "+_TK,"https://www.hamburg-travel.com/see-explore/events/events-calendar/reeperbahn-comedy-club/"),
 ]
 
-# Neue Termine an Erwachsenen-Zielen, Stand 28.11.2026 (hamburg-tourism.de, elbphilharmonie.de, songkick, prinz.de)
+# Neue Termine an Erwachsenen-Zielen, Stand 04.12.2026 (hamburg-tourism.de, elbphilharmonie.de, songkick, prinz.de)
 _K = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
 _EP = "https://www.elbphilharmonie.de/de/programm/"
 _SK = "https://www.songkick.com/de/venues/47525-mojo-club"
@@ -266,10 +266,10 @@ for _k, _v in ADD_NEW.items(): ADD.setdefault(_k, []).extend(_v)
 # Schmetterball: jeden Mittwoch (laut Partyportalen; aktuelle Infos auf Instagram)
 import datetime as _dtm
 _d=_dtm.date(2026,10,28); ADD["Schmetterball Techno Tischtennis"]=[]
-while _d<=_dtm.date(2027,1,27):
+while _d<=_dtm.date(2027,2,3):
     ADD["Schmetterball Techno Tischtennis"].append((_d.isoformat(),"19:00","24:00","Schmetterball – Techno-Tischtennis","Abendkasse; ob es stattfindet, vorher auf Instagram prüfen","https://www.instagram.com/schmetter.ball/")); _d+=_dtm.timedelta(7)
 
-# Heimspiele (Stand 28.11.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
+# Heimspiele (Stand 04.12.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
 _O="noch nicht genau terminiert – Anstoß vorher prüfen"
 ADD["Volksparkstadion"] = [
  ("2026-11-06","20:30","","HSV – Borussia Mönchengladbach","Bundesliga, 9. Spieltag; Tickets bei hsv.de","https://www.hsv.de/"),
@@ -315,7 +315,7 @@ ADD["Amplifire Festival"] = [("2027-08-06","","","Amplifire Festival 2027 (Tag 1
 ADD["Habitat Festival"] = [("2027-07-31","","","Habitat Festival 2027 (Tag 1)","House & Techno Open Air; Line-up noch offen; Tickets online","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
  ("2027-08-01","","","Habitat Festival 2027 (Tag 2)","Tickets online","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027")]
 
-# Erwachsenen-Angebote an Familien-Zielen (in der App nur unter „Erwachsene“ bzw. „Alle“) – LIFE HAMBURG, Stand 28.11.2026
+# Erwachsenen-Angebote an Familien-Zielen (in der App nur unter „Erwachsene“ bzw. „Alle“) – LIFE HAMBURG, Stand 04.12.2026
 ADULT_EV = set()
 def adult(place, items):
     ADD.setdefault(place, []).extend(items)
@@ -367,7 +367,7 @@ adult("LIFE HAMBURG Campus", [
  ('2026-11-30','18:00','19:15','Geschichtenrunde: Ehrliche Momente','kostenlos, ohne Anmeldung',_LV+'f747-s004-t5630'),
  ('2026-12-01','14:00','16:00','Knit for Fun: Stricken in geselliger Runde','kostenlos, ohne Anmeldung',_LV+'knit-for-fun-stricken-in-geselliger-runde-2026-12-01'),
  ('2026-12-03','15:00','17:00','IT & Technik RepairCafé','kostenlos, ohne Anmeldung',_LV+'it-technik-repaircaf-2026-12-03'),
- ('2026-12-04','15:00','17:00','Wildes Pesto unterm Weihnachtsbaum – Kochworkshop mit Wildkräutern','Anmeldung',_LV+'wildes-pesto-unterm-weihnachtsbaum-ein-kochworkshop-mit-2026-12-04'),
+ ('2026-12-04','15:00','17:00','Wildes Pesto unterm Weihnachtsbaum – Kochworkshop mit Wildkräutern','25 €, Anmeldung (fast ausgebucht)',_LV+'wildes-pesto-unterm-weihnachtsbaum-ein-kochworkshop-mit-2026-12-04'),
  ('2026-12-05','11:00','13:00','LIFE tanzt. Community Dance Workshop (ab 16 J.)','kostenlos, Anmeldung',_LV+'life-tanzt-community-dance-workshop-2026-12-05'),
  ('2026-12-05','13:30','16:00','ZeichnenZeichnenZeichnen Teil 2','10,70 €, Anmeldung',_LV+'zeichnenzeichnenzeichnen-teil-2-2026-12-05'),
  ('2026-12-05','14:00','14:45','LIFE HAMBURG entdecken – Führung durch 1. & 2. OG','kostenlos, Anmeldung',_LV+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2026-12-05'),
@@ -402,3 +402,247 @@ adult("LIFE HAMBURG Campus", [
  ('2027-01-28','17:00','18:00','Nachhaltiges Bauen erleben – Führung über den Campus','kostenlos, Anmeldung',_LV+'nachhaltiges-bauen-erleben-fuehrung-ueber-den-campus-life-2027-01-28'),
  ('2027-01-28','17:30','19:30','LIFE singt. Community Singing','5 €, Anmeldung',_LV+'f523-s008-t786'),
 ])
+
+# ===== Aktualisierung 04.12.2026 =====
+# Familie: hamburg-tourism.de (Hoftheater Ottensen), mvp.de (Planetarium-Termine siehe build_data.py)
+# Familien-Termine Update, Stand 04.12.2026
+# Quellen: mvp.de (Planetarium), hamburg-tourism.de, kindaling.de-Detailseiten, freizeitmonster.de
+# Nicht erreichbar (Abruf nicht freigegeben): planetarium-hamburg.de, kinderbuchhaus.de, galli-hamburg.de,
+#   hamburgerpuppentheater.de, museumsdorf-volksdorf.de, hamburg.de/laternenumzug, kindaling.de/veranstaltungen?page=1..5
+
+_FH = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/unser-weihnachtsmaerchen-frau-holle/"
+_HO = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/hoftheater-ottensen/"
+_FH_T = "Unser Weihnachtsmärchen „Frau Holle“ (3–99 J.)"
+_FH_H = "Tickets 9 €, Reservierung 040 29812139"
+def _e(t):
+    h, m = t.split(":"); return "%02d:%s" % (int(h) + 1, m)
+_FH_D = [(d, ["11:00", "13:30", "15:30"]) for d in ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13", "2026-12-19", "2026-12-20", "2026-12-26"]] + \
+        [(d, ["13:30", "15:30"]) for d in ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30",
+                                            "2027-01-02", "2027-01-03", "2027-01-09", "2027-01-10"]] + \
+        [("2027-01-08", ["16:00"])]
+
+FAM_ADD = {
+    "Kindertheater Wackelzahn":
+        [(d, t, _e(t), _FH_T, _FH_H, _FH) for d, ts in sorted(_FH_D) for t in ts] + [
+        ("2027-01-15", "16:00", "17:00", "Vom Fischer und seiner Frau (5–99 J.)", "Tickets 9 €, Reservierung 040 29812139", _HO),
+        ("2027-01-29", "16:00", "17:00", "Das hässliche Entlein", "Tickets 9 €, Reservierung 040 29812139", _HO),
+    ],
+}
+
+for _k,_v in FAM_ADD.items(): ADD.setdefault(_k,[]).extend(_v)
+
+# Erwachsene: hamburg-tourism.de, elbphilharmonie.de, eventim, songkick, mvp.de (Stand 04.12.2026)
+# Neue Erwachsenen-Termine, Stand 04.12.2026 (hamburg-tourism.de, elbphilharmonie.de, eventim, songkick, jambase, mvp.de)
+_K = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
+_V = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/"
+_T = "Tickets online"
+_EV_LH = "https://www.eventim.de/city/hamburg-7/venue/laeiszhalle-hamburg-3129/"
+_EP15 = "https://www.elbphilharmonie.de/en/whats-on/15-12-2026/OR"
+_EP02 = "https://www.elbphilharmonie.de/en/whats-on/02-01-2027/OR/"
+_EP11 = "https://www.elbphilharmonie.de/en/whats-on/11-01-2027/"
+_EP18 = "https://www.elbphilharmonie.de/en/whats-on/18-01-2027/"
+_EP28 = "https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR"
+_SKF = "https://www.songkick.com/concerts/"
+_STUB = "https://www.jambase.com/venue/ms-stubnitz"
+_SN = _K + "schnack-stand-up-comedy-im-birdland-jazzclub/"
+
+ERW_ADD = {
+"Kampnagel": [
+ ("2026-12-04","19:00","","HipHop Academy Hamburg: Gala 2026 „This Is Where We Belong“","Tanz/HipHop-Show; "+_T,_K+"gala-2026-this-is-where-we-belong/"),
+ ("2026-12-09","20:00","","Philippe Cyr / Safia Nolin / Théâtre Prospero: Surveillée et Punie","Theater (Musiktheater); "+_T,_K+"philippe-cyr-safia-nolin-theatre-prospero/"),
+ ("2026-12-16","19:30","","Viva la Vida – A Tribute to Frida Kahlo","Bühnenshow; "+_T,_K+"viva-la-vida-a-tribute-to-frida-kahlo-1/"),
+ ("2026-12-29","19:30","","STOMP","Percussion-Show; "+_T,_K+"stomp-4/"),
+ ("2027-01-28","20:00","","Christos Papadopoulos: My Fierce Ignorant Step","Tanz; "+_T,_K+"christos-papadopoulos-my-fierce-ignorant-step/"),
+],
+"Centralkomitee": [
+ ("2027-01-29","20:00","","Hauptrunde 24. Hamburger Comedy Pokal","Comedy; "+_T,_K+"hauptrunde-24-hamburger-comedy-pokal-4/"),
+],
+"Pulverfass Cabaret": [
+ ("2026-12-05","19:00","","Santa's Pink Secret – die Pulverfass-Weihnachtsshow","Show; "+_T,_K+"santas-pink-secret-die-pulverfass-weihnachtsshow/"),
+ ("2027-01-29","19:00","","Reeperbahn Nights – die echte Kiez-Revue","Travestie-Show; "+_T,_K+"reeperbahn-nights-1/"),
+],
+"Mojo Club": [
+ ("2026-12-07","20:00","","Viko63 (viko & penglord) – Aquarium on Tour 2026","Konzert Hip-Hop; "+_T,_K+"viko-penglord-aquarium-on-tour-2026/"),
+ ("2026-12-08","","","Dillon – 15 Jahre „This Silence Kills“","Konzert Elektro-Pop; "+_T,_SKF+"43534939-dillon-at-mojo-club"),
+ ("2027-01-23","","","Anaïs","Konzert; "+_T,_SKF+"42869587-anais-at-mojo-club"),
+ ("2027-01-24","20:00","","Get Well Soon – Séance Tour 2027","Konzert Indie; "+_T,_K+"get-well-soon-seance-tour-2027/"),
+ ("2027-01-30","19:00","","Dagny – Europe 2027","Konzert Pop; "+_T,_K+"dagny-europe-2027/"),
+],
+"Laeiszhalle": [
+ ("2026-12-04","20:00","","Neue Philharmonie Hamburg: Vivaldi & Piazzolla – Die Jahreszeiten","Klassik; "+_T,_EV_LH),
+ ("2026-12-05","16:00","","Frank Schöbel zur Weihnachtszeit (Kleiner Saal)","Schlager; "+_T,"https://www.elbphilharmonie.de/en/whats-on/02-12-2026/"),
+ ("2026-12-06","20:00","","Festliches Adventskonzert – HansePhilharmonie / Mike Steurenthaler","Klassik; "+_T,_EV_LH),
+ ("2026-12-07","20:00","","Tom Gaebel & His Orchestra – A Swinging Christmas (Großer Saal)","Swing; "+_T,"https://songkick.com/concerts/42887409-tom-gaebel-at-grosser-saal-laeiszhalle"),
+ ("2026-12-10","20:00","","Dr. Pop – Hitverdächtig","Musik-Comedy; "+_T,_EV_LH),
+ ("2026-12-10","20:00","","Die große Weihnachtsgala der Klassik – Tschechische Kammerphilharmonie Prag","Klassik; "+_T,_EV_LH),
+ ("2026-12-14","20:00","","Timur – HoHoMo – Weihnachten mit Timur (Großer Saal)","Comedy; "+_T,_K+"timur-1/"),
+ ("2026-12-17","20:00","","Gregorian – The Magical Christmas Tour 2026 (Großer Saal)","Konzert; "+_T,_K+"gregorian-the-magical-christmas-tour-2026/"),
+ ("2026-12-27","20:00","","Tschechische Kammerphilharmonie Prag / Martin Kos / Petr Chromčák (Großer Saal)","Klassik; "+_T,_EP15),
+ ("2026-12-31","16:00","","Silvester: Symphoniker Hamburg / Alexander Briger (Großer Saal)","Klassik; "+_T,_EP15),
+ ("2027-01-01","19:00","","Neujahr: Symphoniker Hamburg / Alexander Briger (Großer Saal)","Klassik; "+_T,_EP15),
+ ("2027-01-05","16:00","","The Magical Music of Harry Potter (Großer Saal)","Filmmusik; "+_T,_EP02),
+ ("2027-01-07","20:00","","Musiktheater Prag: Neujahrsgala „Ein Abend in Wien“ (Großer Saal)","Klassik/Operette; "+_T,_EP02),
+ ("2027-01-17","19:00","","Symphoniker Hamburg / Julia Lezhneva / Bernard Labadie (Großer Saal)","Klassik; "+_T,_EP02),
+ ("2027-01-19","20:00","","Loriot – Szenen einer Ehe (Großer Saal)","Theater/Lesung; "+_T,_EP18),
+],
+"Elbphilharmonie Hamburg": [
+ ("2026-12-04","20:00","","Colin Currie Group / Bryce Dessner: Steve Reich zum 90. (Großer Saal)","Neue Musik; "+_T,_K+"colin-currie-group-bryce-dessner/"),
+ ("2026-12-05","20:00","","Hong Kong Philharmonic Orchestra / Martin Helmchen / Tarmo Peltokoski (Großer Saal)","Klassik; "+_T,_V+"elbphilharmonie-grosser-saal/"),
+ ("2026-12-06","20:00","","Händel: Der Messias (Großer Saal)","Klassik/Oratorium; "+_T,_K+"haendel-messiah-1/"),
+ ("2026-12-07","20:00","","London Philharmonic Orchestra / Alice Sara Ott / Edward Gardner (Großer Saal)","Klassik; "+_T,_K+"london-philharmonic-orchestra-alice-sara-ott-edward-gardner/"),
+ ("2026-12-08","20:00","","Les Siècles / Sol Gabetta / Antonello Manacorda (Großer Saal)","Klassik; "+_T,_K+"les-siecles-sol-gabetta-antonello-manacorda/"),
+ ("2026-12-09","20:00","","Bach: Weihnachtsoratorium „Jauchzet, frohlocket!“ (Großer Saal)","Klassik; "+_T,_K+"bach-weihnachtsoratorium-4/"),
+ ("2026-12-10","20:00","","NDR Elbphilharmonie Orchester / Kirill Gerstein / Sakari Oramo (Großer Saal)","Klassik; "+_T,_V+"elbphilharmonie-grosser-saal/"),
+ ("2026-12-11","19:30","","Ensemble Modern / Ryoji Ikeda (Kleiner Saal)","Neue Musik/Elektronik; "+_T,_K+"ensemble-modern-ryoji-ikeda/"),
+ ("2026-12-13","11:00","","Venice Baroque Orchestra – Vivaldi: Die vier Jahreszeiten","Klassik; "+_T,"https://www.eventim.de/en/city/hamburg-7/venue/elbphilharmonie-hamburg-22175/"),
+ ("2026-12-15","20:00","","Kings Return / Craig Terry / Joyce DiDonato (Großer Saal)","Weihnachtskonzert; "+_T,_K+"kings-return-craig-terry-joyce-didonato/"),
+ ("2026-12-18","21:00","","Gregory Porter & Orchestra – The Spirit of Christmas Tour 2026 (Großer Saal)","Jazz; Tickets derzeit nicht verfügbar","https://www.elbphilharmonie.de/en/whats-on/gregory-porter-orchestra/27688"),
+ ("2026-12-23","","","Ein Wintermärchen – Belgrade Chamber Orchestra / Martynas Levickis / Serena Sáenz / Katharina Thalbach","Klassik/Lesung; "+_T,"https://www.deutschegrammophon.com/de/kuenstler-innen/danielhope/live-termine/23-12-2026-elbphilharmonie-hamburg-1161965"),
+ ("2027-01-07","20:00","","Academy of St Martin in the Fields / Joshua Bell (Großer Saal)","Klassik; "+_T,_EP02),
+ ("2027-01-13","19:30","","Ensemble Resonanz / Charly Hübner / Hêja Netirk / Kalle Kalima (Kleiner Saal)","Musik/Lesung; "+_T,_EP11),
+ ("2027-01-28","20:00","","Asmik Grigorian / Lithuanian National Symphony Orchestra (Großer Saal)","Klassik; "+_T,_EP28),
+],
+"Barclays Arena": [
+ ("2026-12-09","20:00","","NIMO – Home Sweet Home Arena Tour 2026","Konzert Hip-Hop; laut Songkick verschoben – vorher prüfen",_K+"nimo-home-sweet-home-arena-tour-2026/"),
+ ("2027-01-27","19:00","","Five Finger Death Punch + Lamb of God + Bleed From Within","Konzert Metal; "+_T,_K+"five-finger-death-punch/"),
+ ("2027-01-28","19:30","","André Rieu – Tour 2027","Klassik/Walzer; "+_T,_K+"andre-rieu-tour-2027/"),
+ ("2027-01-29","19:15","","Unheilig","Konzert; "+_T,_K+"unheilig-1/"),
+],
+"Nochtspeicher": [
+ ("2027-01-08","19:00","","VON WELT – Adrenalin Tour 2027","Konzert; "+_T,_K+"von-welt-adrenalin-tour-2027/"),
+ ("2027-01-15","20:00","","B.B. & The Blues Shacks","Konzert Blues; "+_T,_K+"bb-the-blues-shacks-2/"),
+ ("2027-01-22","20:00","","Tim Peters – Herzrasen Tour 2027","Konzert; "+_T,_K+"tim-peters-herzrasen-tour-2027/"),
+],
+"FABRIK Hamburg": [
+ ("2026-12-08","19:30","","VOILÀ presents MOONBLOOM: Where Music Meets Magic","Konzert Pop; "+_T,_K+"voila-presents-moonbloom-where-music-meets-magic/"),
+ ("2026-12-15","20:00","","Tingvall Trio – Hamburg Special 2026","Jazz; "+_T,_K+"tingvall-trio-hamburg-special-26/"),
+ ("2026-12-17","20:00","","Erdmöbel – Weihnachtstour 2026","Konzert Pop; "+_T,_K+"erdmoebel-weihnachtstour-2026-1/"),
+ ("2026-12-19","20:00","","Inga Rumpf","Konzert Rock/Blues; ausverkauft",_K+"inga-rumpf/"),
+ ("2026-12-28","","","Corvus Corax – In Ecclesia 2026","Konzert Mittelalter-Rock; "+_T,_SKF+"43050152-corvus-corax-at-fabrik"),
+ ("2026-12-30","","","Jaya the Cat","Konzert Reggae/Punk; "+_T,_SKF+"43043120-jaya-the-cat-at-fabrik"),
+ ("2027-01-02","","","Erobique","Konzert Elektro/Disco; "+_T,_SKF+"43322998-erobique-at-fabrik"),
+ ("2027-01-16","","","The Busters","Konzert Ska; "+_T,_SKF+"43304012-busters-at-fabrik"),
+ ("2027-01-30","","","Jan Plewka","Konzert; "+_T,_SKF+"43282097-jan-plewka-at-fabrik"),
+],
+"Halle 424": [
+ ("2026-12-16","18:00","","WEIHNACHT – das Feierabendkonzert! (Klassik im Oberhafen)","Kammermusik mit Glühwein & Stollen; "+_T,_K+"weihnacht-das-feierabendkonzert/"),
+],
+"Kulturwerk am See": [
+ ("2026-12-31","21:00","","Silvesterparty","Party; "+_T,_K+"logbuch-2023-1/"),
+ ("2027-01-12","19:30","","Cognito: Sandro Hirsch, Tobias Krieger und Eriko Takezawa (Trompeten und Klavier)","Klassik; "+_T,_K+"cognito-maria-shmeleva-und-tigran-mirzoian-schlagzeug/"),
+ ("2027-01-30","","","Mississippi MacDonald","Konzert Blues; "+_T,"https://songkick.com/concerts/43081159-mississippi-macdonald-at-kulturwerk-am-see"),
+],
+"Körber-Stiftung": [
+ ("2027-01-10","17:00","","Neujahrskonzert 2027 – Internationale Solisten, Music-rocks! Chor, Europäische Kammerphilharmonie","Klassik im KörberHaus Bergedorf; "+_T,_K+"neujahrskonzert-2027-1/"),
+ ("2027-01-19","19:30","","Dat Bergedorf Doppel-Pack","Theater/Bühne im KörberHaus Bergedorf; "+_T,_K+"bergedorf-doppelpack/"),
+],
+"Reeperbahn Comedy Club": [],
+"SCHNACK Stand-Up Comedy Club": [(d,"20:00","","SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub","Stand-up-Comedy; "+_T,_SN)
+ for d in ["2026-12-08","2026-12-15","2026-12-22","2026-12-29","2027-01-05","2027-01-12","2027-01-19","2027-01-25","2027-01-26"]],
+"MS Stubnitz": [
+ ("2026-12-04","","","Hæresis, Tristis & Dystyches","Konzert Metal; "+_T,_SKF+"43376494-haeresis-at-ms-stubnitz"),
+ ("2026-12-06","","","Desinteresse","Konzert Punk; "+_T,_STUB),
+ ("2026-12-08","","","Kontravoid + Spike Hellis","Konzert Darkwave/Elektro; "+_T,_STUB),
+ ("2026-12-10","19:30","","Fritzi Ernst, Zweilaster, DJ Hundefriedhof","Konzert Indie-Pop; "+_T,_K+"fritzi-ernst-zweilaster-dj-hundefriedhof/"),
+ ("2026-12-11","","","Teardrinker","Konzert; "+_T,_STUB),
+ ("2026-12-15","","","Fejká","Konzert Elektro; "+_T,_STUB),
+ ("2026-12-16","19:30","","Beaks","Konzert; "+_T,"https://www.mvp.de/hamburg/veranstaltungen/beaks-at-ms-stubnitz-hamburg-u-s-elbbruecken/"),
+ ("2026-12-17","19:30","","The Düsseldorf Düsterboys","Konzert Indie; Tickets derzeit nicht verfügbar","https://www.mvp.de/hamburg/veranstaltungen/the-duesseldorf-duesterboys-ms-stubnitz-hamburg-u-s-elbbruecken/"),
+ ("2026-12-18","","","STOCKMANN","Konzert; "+_T,_SKF+"43376502-stockmann-at-ms-stubnitz"),
+ ("2026-12-19","","","STOCKMANN","Konzert; "+_T,_SKF+"43376503-stockmann-at-ms-stubnitz"),
+],
+}
+
+ERW_REPLACE = [
+ ("Mojo Club", "2026-12-07", "Viko63"),
+ ("FABRIK Hamburg", "2026-12-15", "Tingvall Trio – Hamburg Special 2026"),
+ ("FABRIK Hamburg", "2026-12-17", "Erdmöbel – Weihnachtstour 2026"),
+]
+for _k,_v in ERW_ADD.items(): ADD.setdefault(_k,[]).extend(_v)
+for _p,_d,_ti in ERW_REPLACE:
+    ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and x[3]==_ti and not x[1])]
+
+# Heimspiele & Festivals (komplette Listen, Stand 04.12.2026)
+# Heimspiele & Festivals – Stand 04.12.2026
+# Quellen: anstosszeiten.de (HSV, St. Pauli), hessenschau.de (HSV-Frauen, HC Hamburg, Hamburg Towers),
+# hamburg-tourism.de (Hallen HC Hamburg), zdfheute.de (DFB-Pokal-Achtelfinale 1./2.12.: weder HSV noch St. Pauli dabei),
+# hamburg.de (Amplifire 2027, SPEKTRUM)
+_O = "noch nicht genau terminiert – Anstoß vorher prüfen"
+
+SPORT_SET = {
+"Volksparkstadion": [
+ ("2026-11-06","20:30","","HSV – Borussia Mönchengladbach","Bundesliga, 9. Spieltag; Tickets bei hsv.de","https://www.hsv.de/"),
+ ("2026-11-28","15:30","","HSV – FC Bayern München","Bundesliga, 11. Spieltag; Tickets bei hsv.de","https://www.hsv.de/"),
+ ("2026-12-06","15:30","17:00","HSV-Weihnachtssingen im Volksparkstadion","Mit Rolf Zuckowski & Chor, Dick Brave, Michael Schulte, NDR-Band u. a.; ca. 90 Min.; Tickets 10–25 €, unter 18 J. 50 % Rabatt; Glühwein, Punsch, Dino Hermann","https://www.ticket-onlineshop.com/ols/hsv-heimspiele/de/Weihnachten/channel/shop/index"),
+ ("2026-12-11","20:30","","HSV – FC Schalke 04","Bundesliga, 13. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-10","17:30","","HSV – Bayer 04 Leverkusen","Bundesliga, 15. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-16","15:30","","HSV – FC Augsburg","Bundesliga, 17. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-01-23","18:30","","HSV – Borussia Dortmund","Bundesliga, 18. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2026-10-31","13:00","","HSV-Frauen – 1. FC Union Berlin","DFB-Pokal Achtelfinale; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2026-11-13","18:30","","HSV-Frauen – 1. FSV Mainz 05","Frauen-Bundesliga, 10. Spieltag; Spielort laut HSV-Spielplan prüfen","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2026-12-20","16:00","","HSV-Frauen – FC Bayern München","Frauen-Bundesliga, 13. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2027-01-24","16:00","","HSV-Frauen – VfB Stuttgart","Frauen-Bundesliga, 15. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+],
+"Millerntor-Stadion": [
+ ("2026-11-01","13:30","","FC St. Pauli – 1. FC Nürnberg","2. Bundesliga, 10. Spieltag","https://www.fcstpauli.com/news/spielplan-2627"),
+ ("2026-11-21","20:30","","FC St. Pauli – VfL Bochum","2. Bundesliga, 12. Spieltag","https://www.fcstpauli.com/news/spielplan-2627"),
+ ("2026-12-06","13:30","","FC St. Pauli – 1. FC Heidenheim","2. Bundesliga, 14. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2026-12-19","13:00","","FC St. Pauli – Hertha BSC","2. Bundesliga, 16. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-01-09","15:30","","FC St. Pauli – FC Luzern","Testspiel; Tickets bei fcstpauli.com","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-01-30","","","FC St. Pauli – Holstein Kiel","2. Bundesliga, 19. Spieltag (29.1.–1.2.); "+_O,"https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+],
+"Handball Club Hamburg": [
+ ("2026-10-30","20:00","","Handball Club Hamburg – Rhein-Neckar Löwen","HBL-Heimspiel in der Sporthalle Hamburg (Krochmannstraße 55); Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2026-11-22","17:00","","Handball Club Hamburg – SC Magdeburg","HBL-Heimspiel in der Barclays Arena; Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2026-12-06","15:00","","Handball Club Hamburg – ThSV Eisenach","HBL-Heimspiel in der Sporthalle Hamburg (Krochmannstraße 55); Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2026-12-19","20:00","","Handball Club Hamburg – VfL Gummersbach","HBL-Heimspiel in der Barclays Arena; Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2026-12-22","19:00","","Handball Club Hamburg – TSV Hannover-Burgdorf","HBL-Heimspiel in der Barclays Arena; Tickets online","https://hamburg-handball.de/spielplan/"),
+ ("2027-02-20","19:00","","Handball Club Hamburg – Füchse Berlin","HBL-Heimspiel in der Barclays Arena; Tickets online (im Januar WM-Pause)","https://hamburg-handball.de/spielplan/"),
+],
+"Hamburg Towers": [
+ ("2026-11-01","16:30","","Hamburg Towers – Mitteldeutscher BC","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2026-11-14","20:00","","Hamburg Towers – Würzburg Baskets","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2026-11-22","16:30","","Hamburg Towers – Phoenix Hagen","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2026-12-18","20:00","","Hamburg Towers – MHP Riesen Ludwigsburg","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2026-12-27","15:00","","Hamburg Towers – ALBA BERLIN","Basketball-Bundesliga in der Barclays Arena; Tickets online","https://www.hamburgtowers.de/news/das-wird-gross-spielplan-26-27-vorlaeufig-terminiert/"),
+ ("2027-01-02","18:30","","Hamburg Towers – Bamberg Baskets","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2027-01-18","20:00","","Hamburg Towers – ratiopharm ulm","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2027-01-31","15:00","","Hamburg Towers – Basketball Löwen Braunschweig","Basketball-Bundesliga, 19. Spieltag, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+],
+"Amplifire Festival": [
+ ("2027-08-06","","","Amplifire Festival 2027 (Tag 1)","Rock, Punk, Post-Hardcore auf dem MS-Artville-Gelände, Alte Schleuse 23 (Wilhelmsburg); bestätigt u. a. Millencolin, Brutus, Escapado, Petrol Girls, Kind Kaputt, Hana Lili, Palebloom, jule, Luther (Stand 4.12.); Tickets bei amplifirefestival.de","https://www.hamburg.de/kultur/festival/amplifire-festival-1135410"),
+ ("2027-08-07","","","Amplifire Festival 2027 (Tag 2)","Tickets bei amplifirefestival.de","https://www.hamburg.de/kultur/festival/amplifire-festival-1135410"),
+],
+"Habitat Festival": [
+ ("2027-07-31","","","Habitat Festival 2027 (Tag 1)","House & Techno Open Air; Line-up noch offen (Stand 4.12.); Tickets bei tickets.habitat-festival.de","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
+ ("2027-08-01","","","Habitat Festival 2027 (Tag 2)","Tickets bei tickets.habitat-festival.de","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
+],
+# SPEKTRUM (Rap/Beats, Wilhelmsburg): zuletzt 02.08.2025, 2026 keine Ausgabe, Termin 2027 noch nicht angekündigt (hamburg.de, spektrum.ms)
+"SPEKTRUM Festival": [],
+}
+
+for _k,_v in SPORT_SET.items(): ADD[_k]=_v
+if not ADD['SPEKTRUM Festival']: del ADD['SPEKTRUM Festival']
+
+# LIFE HAMBURG – neue Familien-Termine (Programmseite 1, Stand 04.12.2026)
+# LIFE HAMBURG Campus – neue Termine 04.12.2026–31.01.2027 (Recherche 04.12.2026)
+# Quellen: life.hamburg/programm (Seite 1, via Suchergebnis), Detailseite VorleseZeit 07.12., luma.com/LIFEHAMBURG?k=c
+_L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
+_V = "vorlesezeit-weihnachtsgeschichten-fuer-kinder-von-3-bis-9-"
+LIFE_FAM = [
+ ("2026-12-07","16:15","17:15","VorleseZeit – Weihnachtsgeschichten (3–9 J.)","kostenlos, ohne Anmeldung (nur mit erwachsener Begleitperson)",_L+_V+"2026-12-07"),
+ ("2026-12-10","16:15","17:15","VorleseZeit – Weihnachtsgeschichten (3–9 J.)","kostenlos, ohne Anmeldung (nur mit erwachsener Begleitperson)",_L+_V+"2026-12-10"),
+ # 14.12.: auf Detailseite 07.12. als weiterer Termin genannt; Uhrzeit wie Reihe angenommen, URL nach Muster gebildet
+ ("2026-12-14","16:15","17:15","VorleseZeit – Weihnachtsgeschichten (3–9 J.)","kostenlos, ohne Anmeldung (nur mit erwachsener Begleitperson)",_L+_V+"2026-12-14"),
+]
+LIFE_ERW = []
+ADD['LIFE HAMBURG Campus'].extend(LIFE_FAM)
+adult('LIFE HAMBURG Campus', LIFE_ERW)
+
+# Doppelte Einträge (gleicher Tag, Beginn, Titel) entfernen
+for _k in ADD:
+    _s=set(); _o=[]
+    for _x in ADD[_k]:
+        if (_x[0],_x[1],_x[3]) in _s: continue
+        _s.add((_x[0],_x[1],_x[3])); _o.append(_x)
+    ADD[_k]=_o

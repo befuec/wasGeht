@@ -1,4 +1,4 @@
-# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 28.11.2026
+# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 04.12.2026
 # Felder: dt, to (letzter Tag bei mehrtägigen Terminen), t, te, ti, v (Ort), a (Adresse), lat, lng, age, pr, u (Link), q (Quelle)
 TIV = dict(v="Schmidts Tivoli", a="Spielbudenplatz 27-28, 20359 Hamburg", lat=53.5497, lng=9.9632)
 def tiv(ti, age, pr, u, dates):
@@ -45,7 +45,7 @@ X += [dict(PUP, dt=d, t=tm, ti=ti, age=age, pr="Tickets, Preis siehe Website", u
  ("2026-12-12","15:00","Puppentheater „Pettersson kriegt Weihnachtsbesuch“","4–10 J."),("2026-12-13","11:00","Puppentheater „Pettersson kriegt Weihnachtsbesuch“","4–10 J."),("2026-12-13","15:00","Puppentheater „Pettersson kriegt Weihnachtsbesuch“","4–10 J."),
  ("2026-12-19","15:00","Puppentheater „Schneewittchen“ (Theater Albersmann)","4–10 J."),("2026-12-20","11:00","Puppentheater „Schneewittchen“ (Theater Albersmann)","4–10 J."),("2026-12-20","15:00","Puppentheater „Schneewittchen“ (Theater Albersmann)","4–10 J."),
  ("2027-01-24","15:30","Puppentheater „Häuschen of Endless Fear“","ab 6 J.")]]
-# Weitere Familien-Termine (kindaling.de, Stand 28.11.2026)
+# Weitere Familien-Termine (kindaling.de, Stand 04.12.2026)
 X += [
  dict(dt="2026-11-26", to="2026-12-23", t="10:00", ti="Hamburger Märchenschiffe: Mitmachtheater & Kekse backen", v="Märchenschiffe am Jungfernstieg", a="Jungfernstieg, 20354 Hamburg", lat=53.5531, lng=9.9925, age="ab 4 J.", pr="Theater frei, Backkarte 4,50 € (Tickets)", u="https://www.kindaling.de/kindertheater-shows/hamburger-maerchenschiffe-kekse-backen-und-mitmachtheater/hamburg-neustadt", q="kindaling.de"),
  dict(dt="2026-11-13", to="2027-01-10", t="16:30", te="21:30", ti="Christmas Garden Hamburg (Lichterpfad; Familientage 2., 9., 16.12. und 6.1.)", v="Loki-Schmidt-Garten", a="Ohnhorststraße 22, 22609 Hamburg", lat=53.5605, lng=9.8620, age="4–99 J.", pr="Tickets online; 24./31.12. und 1.1. geschlossen", u="https://www.kindaling.de/weihnachtsmaerkte/christmas-garden-hamburg/hamburg-klein-flottbek", q="kindaling.de"),
@@ -77,3 +77,68 @@ X += [
  dict(dt="2026-11-28", to="2026-12-13", t="", ti="Adventszauber auf dem Erdbeerhof Glantz (Adventswochenenden)", v="Erdbeerhof Glantz Delingsdorf", a="Hamburger Straße 2b, 22941 Delingsdorf", lat=53.7850, lng=10.2450, age="alle", pr="Eintritt frei", u="https://www.festivalsindeutschland.de/festival/adventszauber-erdbeerhof-glantz", q=FM),
  dict(dt="2026-11-19", to="2026-12-30", t="", ti="Weihnachtsbummel Eppendorf: Kinderkarussell, Nikolaus", v="Marie-Jonas-Platz", a="Marie-Jonas-Platz, 20249 Hamburg", lat=53.5895, lng=9.9840, age="alle", pr="Eintritt frei", u="https://freizeitmonster.de/aktivitaeten/veranstaltungen/weihnachtsbummel-eppendorf-2026-446949", q=FM),
 ]
+# Neue Familien-Termine (hamburg-tourism.de, kindaling.de, freizeitmonster.de), Stand 04.12.2026
+# gleiche v/a/lat/lng wie extern.py
+_PUP = dict(v="Hamburger Puppentheater", a="Bramfelder Straße 92, 22305 Hamburg", lat=53.5874, lng=10.0479, q="hamburg-tourism.de",
+            u="https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/hamburger-puppentheater/")
+_TPN = dict(age="ab 4 J.", pr="Tickets (Theater Pur – Junges Theater Norderstedt)", q="hamburg-tourism.de")
+_SZS = dict(v="Schulzentrum Süd Norderstedt", a="Poppenbütteler Straße 230, 22851 Norderstedt", lat=53.6770, lng=10.0300)
+_KWS = dict(v="Kulturwerk am See", a="Am Kulturwerk 1, 22844 Norderstedt", lat=53.7060, lng=9.9890)
+_HT = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
+_KT = "Weihnachtsmärchen „Der kleine Tag“ (Singspiel, Theater Pur)"
+_KWF = dict(v="Komödie Winterhuder Fährhaus", a="Hudtwalckerstraße 13, 22299 Hamburg", lat=53.5862, lng=10.0094, age="Familie (ab ca. 4 J.)",
+            pr="Tickets ab 10 €", u=_HT + "der-froschkoenig-kuessen-verboten/", q="hamburg-tourism.de")
+_FK = "Weihnachtsmärchen „Der Froschkönig – Küssen verboten!“"
+_GW = "Galli Familientheater „Die Weihnachtsgeschichte“"
+
+X_NEW = [
+    # Hamburger Puppentheater
+    *[dict(dt=d, t="10:00", ti="Puppentheater „Weihnachtsfest mitohne Gans“", age="4–16 J.", pr="Tickets, Preis siehe Website", **_PUP)
+      for d in ["2026-12-08", "2026-12-09", "2026-12-10"]],
+    dict(dt="2026-12-11", t="15:00", ti="Puppentheater „Weihnachtsmärchen mit Tanz und Gesang“", age="Kinder", pr="Tickets, Preis siehe Website", **_PUP),
+    # Theater Pur Norderstedt
+    dict(dt="2026-12-12", t="16:00", ti=_KT, u=_HT + "weihnachtsmaerchen-der-kleine-tag/", **_TPN, **_SZS),
+    dict(dt="2026-12-13", t="16:00", ti=_KT, u=_HT + "weihnachtsmaerchen-der-kleine-tag-1/", **_TPN, **_SZS),
+    dict(dt="2026-12-19", t="13:00", ti=_KT, u=_HT + "weihnachtsmaerchen-der-kleine-tag-2/", **_TPN, **_SZS),
+    # Komödie Winterhuder Fährhaus
+    *[dict(dt=d, t=t, ti=_FK, **_KWF) for d, t in [
+        ("2026-12-04", "10:30"), ("2026-12-04", "16:00"), ("2026-12-05", "13:00"), ("2026-12-05", "16:00"), ("2026-12-06", "11:00"), ("2026-12-06", "14:30"),
+        ("2026-12-08", "10:30"), ("2026-12-09", "10:30"), ("2026-12-10", "10:30"), ("2026-12-11", "10:30"), ("2026-12-11", "16:00"),
+        ("2026-12-12", "13:00"), ("2026-12-12", "16:00"), ("2026-12-13", "11:00"), ("2026-12-13", "14:30"), ("2026-12-15", "10:30"), ("2026-12-16", "10:30"),
+        ("2026-12-18", "16:00"), ("2026-12-19", "13:00"), ("2026-12-19", "16:00"), ("2026-12-20", "11:00"), ("2026-12-20", "14:30"),
+        ("2026-12-22", "14:30"), ("2026-12-23", "15:00"), ("2026-12-25", "13:00"), ("2026-12-25", "16:00"), ("2026-12-26", "13:00"), ("2026-12-26", "16:00"),
+        ("2026-12-27", "13:00"), ("2026-12-27", "16:00"), ("2026-12-29", "15:00"), ("2026-12-30", "15:00")]],
+    # Galli Weihnachtsgeschichte an anderen Spielorten
+    dict(dt="2026-12-19", t="13:00", te="14:00", ti=_GW, v="Theater Wedel", a="Rosengarten 9, 22880 Wedel", lat=53.5810, lng=9.7050, age="ab 3 J.",
+         pr="Tickets Kinder 9 €, Erw. 12 €", u="https://www.kindaling.de/kindertheater-shows/familientheater-die-weihnachtsgeschichte-theater-wedel/wedel", q="kindaling.de"),
+    dict(dt="2026-12-19", t="16:00", te="17:00", ti=_GW, v="Theater Wedel", a="Rosengarten 9, 22880 Wedel", lat=53.5810, lng=9.7050, age="ab 3 J.",
+         pr="Tickets Kinder 9 €, Erw. 12 €", u="https://www.kindaling.de/kindertheater-shows/familientheater-die-weihnachtsgeschichte-theater-wedel/wedel", q="kindaling.de"),
+    dict(dt="2026-12-22", t="15:00", te="16:00", ti=_GW, v="St. Nicolaus Alsterdorf", a="Dorothea-Kasten-Straße 5, 22297 Hamburg", lat=53.6120, lng=10.0080, age="ab 3 J.",
+         pr="Tickets Kinder 8 €, Erw. 10 €", u="https://www.kindaling.de/kindertheater-shows/galli-familientheater-die-weihnachtsgeschichte-st-nicolaus-alsterdorf/hamburg-alsterdorf", q="kindaling.de"),
+    dict(dt="2026-12-23", t="15:00", te="16:00", ti=_GW, v="Christuskirche Eimsbüttel", a="Bei der Christuskirche 2, 20259 Hamburg", lat=53.5745, lng=9.9585, age="ab 3 J.",
+         pr="Tickets Kinder 8 €, Erw. 10 €", u="https://www.kindaling.de/kindertheater-shows/galli-familientheater-die-weihnachtsgeschichte-christuskirche-eimsbuettel/hamburg-eimsbuettel", q="kindaling.de"),
+    # Kinderkonzerte / Lesungen (kindaling)
+    dict(dt="2026-12-05", t="16:15", te="17:00", ti="Kinderphilharmonie: Weihnachtsklänge aus aller Welt (Konzert für 3–7 J.)", v="Tonali Seminarraum",
+         a="Kleiner Kielort 8, 20144 Hamburg", lat=53.5670, lng=9.9700, age="3–7 J.", pr="Tickets ab 8,50 € (pro Person)",
+         u="https://www.kindaling.de/kinderkonzerte/weihnachtsklaenge-aus-aller-welt-mit-evgenia-und-daria/hamburg-eimsbuettel", q="kindaling.de"),
+    dict(dt="2026-12-08", t="16:00", te="17:00", ti="Hier kommt Weihnachten – Kinder-Mitmach- und Mitsingkonzert", v="Hebebühne Altona",
+         a="Barnerstraße 30, 22765 Hamburg", lat=53.5560, lng=9.9330, age="alle", pr="Tickets 19 €, unter 3 J. 5 €",
+         u="https://www.kindaling.de/kinderkonzerte/hier-kommt-weihnachten-kinder-mitmach-und-mitsingkonzert-hebebuehne/hamburg-altona", q="kindaling.de"),
+    *[dict(dt=d, t="", ti="Hängemattenlesung im Advent (Laderaum unbeheizt, Decke mitbringen)", v="Cap San Diego", a="Überseebrücke, 20459 Hamburg",
+           lat=53.5442, lng=9.9822, age="ab 6 J.", pr="Tickets 17 € p. P.",
+           u="https://www.kindaling.de/lesungen/haengemattenlesung-im-advent/hamburg-neustadt", q="kindaling.de")
+      for d in ["2026-12-06", "2026-12-12", "2026-12-13"]],
+    # Altonaer Museum (Haus des Kinderbuchhauses)
+    dict(dt="2026-12-05", to="2026-12-06", t="11:00", ti="Winterliches Wochenende: Basteln, Musik, Lesungen", v="Altonaer Museum", a="Museumstraße 23, 22765 Hamburg",
+         lat=53.5487, lng=9.9385, age="alle", pr="Museumseintritt (Kinder frei)", u=_HT + "winterliches-wochenende/", q="hamburg-tourism.de"),
+    dict(dt="2026-12-06", t="15:00", ti="Sonntagsmärchen – Märchenforum Hamburg erzählt", v="Altonaer Museum", a="Museumstraße 23, 22765 Hamburg",
+         lat=53.5487, lng=9.9385, age="ab 4 J.", pr="siehe Website", u=_HT + "sonntagsmaerchen/", q="hamburg-tourism.de"),
+    # Weihnachtsmärkte
+    dict(dt="2026-12-04", to="2026-12-06", t="", ti="Weihnachten in Quickborn: Bühnenprogramm, Weihnachtsmann (Fr ab 15, Sa ab 14, So ab 13 Uhr)",
+         v="Forumsplatz Quickborn", a="Bahnhofstraße 100, 25451 Quickborn", lat=53.7290, lng=9.9060, age="alle", pr="Eintritt frei",
+         u=_HT + "gluehduft-lichterzauber-und-musik-weihnachten-in-quickborn/", q="hamburg-tourism.de"),
+    dict(dt="2026-12-11", to="2026-12-13", t="", ti="Weihnachtsmarkt der Kunsthandwerker mit nostalgischem Karussell", v="Friedrichsgaber Weg 290 Norderstedt",
+         a="Friedrichsgaber Weg 290, 22846 Norderstedt", lat=53.7180, lng=9.9780, age="alle", pr="Eintritt frei",
+         u="https://freizeitmonster.de/aktivitaeten/veranstaltungen/weihnachtsmarkt-der-kunsthandwerker-norderstedt-2026-446734", q="freizeitmonster.de"),
+]
+X += X_NEW
