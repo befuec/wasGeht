@@ -626,48 +626,6 @@ let HCACHE=null;
 function hFam(){if(HCACHE&&HCACHE.t>Date.now()-1500)return HCACHE.v;const cfg=hGcfg(),all=hDoneAll().filter(hPtOk),rw=hRst()?wkStart(isoD(new Date(hRst()))):"";let earned=all.reduce((s,x)=>s+(+x.pts||0),0),bonus=0;const first=all.map(x=>x.d).sort()[0];
   if(first){let w=wkStart(first>addD(T0,-182)?first:addD(T0,-182));if(rw&&w<rw)w=rw;while(w<=T0){const CHL=hChList();cfg.ch.forEach(id=>{const ch=CHL.find(c=>c[0]===id);if(!ch)return;const [n,t]=hChEval(id,w);if(t>0&&n>=t&&(addD(w,6)<T0||w===wkStart(T0)))bonus+=ch[3]});w=addD(w,7)}}
   const spent=hReds().filter(r=>r.fam&&hPtOk(r)).reduce((s,r)=>s+(+r.cost||0),0);const v={earned,bonus,spent,bal:earned+bonus-spent};HCACHE={t:Date.now(),v};return v}
-/* Abzeichen */
-/* Abzeichen: getrennt für Erwachsene (a) und Kinder (k), b = für alle. ty: cnt · cat · task · pts · streak · days · tk · vol · ontime · proj · mental · var */
-const HBDG=[["a_first","🎉","Erster Haken","a","cnt",1],["a_10","🔟","10 erledigt","a","cnt",10],["a_100","💯","100 erledigt","a","cnt",100],["a_tk","🛟","Retter (3× übernommen)","a","tk",3],
- ["a_streak","🔥","4 Wochen am Stück","a","streak",4],["a_mental","🧠","Kopf-Arbeiter (10× Organisation)","a","mental",10],["a_garten","🌳","Gärtner (10× Garten)","a","cat",10,"garten"],
- ["a_putz","🧽","Putzteufel (20× Haushalt)","a","cat",20,"haushalt"],["a_ontime","⏰","Pünktlich (20× rechtzeitig)","a","ontime",20],["a_proj","🛠️","Projekt-Macher (5 Schritte)","a","proj",5],
- ["a_vol","🙋","Freiwillig (5 offene Aufgaben)","a","vol",5],["a_kinder","👶","Familien-Manager (10× Kinder & Alltag)","a","cat",10,"kinder"],
- ["k_first","🌟","Erster Stern","k","cnt",1],["k_5","🐣","Kleiner Helfer (5 Aufgaben)","k","cnt",5],["k_20","🦸","Super-Helfer (20 Aufgaben)","k","cnt",20],["k_50","🏆","Helden-Pokal (50 Aufgaben)","k","cnt",50],
- ["k_100","👑","König/in der Helfer (100 Aufgaben)","k","cnt",100],["k_days","📅","7 Tage geholfen","k","days",7],["k_streak","🔥","3 Wochen am Stück dabei","k","streak",3],
- ["k_pts","⭐","100 Sterne gesammelt","k","pts",100],["k_pts5","💎","Schatz-Sammler (500 Sterne)","k","pts",500],["k_vol","🙋","Freiwillig geholfen (3×)","k","vol",3],
- ["k_var","🌈","Alles-Könner (5 verschiedene Aufgaben)","k","var",5],["k_ontime","🚀","Blitz-Helfer (10× pünktlich)","k","ontime",10]];
-const HBTY=[["cnt","Aufgaben erledigt (Anzahl)"],["cat","Aufgaben in einem Bereich"],["task","Bestimmte Aufgabe erledigt"],["pts","Punkte gesammelt"],["days","An verschiedenen Tagen geholfen"],["streak","Wochen am Stück aktiv"],["var","Verschiedene Aufgaben erledigt"],["tk","Aufgaben übernommen"],["vol","Offene Aufgaben freiwillig gemacht"],["ontime","Pünktlich erledigt"],["proj","Projektschritte geschafft"],["mental","Kopf-Arbeit erledigt"]];
-const hBcfg=()=>{const r=SETS.hbdg||{},a=v=>Array.isArray(v)?v:[];return {del:a(r.del),ov:r.ov&&typeof r.ov==="object"?r.ov:{},custom:a(r.custom)}};
-function hBdgAll(){const c=hBcfg();return HBDG.filter(b=>!c.del.includes(b[0])).map(b=>{const v=c.ov[b[0]]||{};return {id:b[0],ic:v.ic||b[1],ti:v.ti||b[2],t:v.t||b[3],ty:v.ty||b[4],n:+v.n||b[5],cat:v.cat??(b[6]||""),task:v.task||""}}).concat(c.custom)}
-function hBdgVal(b,D,pid){switch(b.ty){case "cat":return D.filter(x=>x.cat===b.cat).length;case "task":return D.filter(x=>x.cid===b.task).length;case "pts":return D.reduce((s,x)=>s+(+x.pts||0),0);
-  case "days":return new Set(D.filter(x=>!x.sum).map(x=>x.d)).size;case "streak":return hStreak(pid);case "var":return new Set(D.filter(x=>!x.sum).map(x=>x.cid)).size;case "tk":return D.filter(x=>x.tk).length;
-  case "vol":return D.filter(x=>x.vol).length;case "ontime":return D.filter(x=>!x.sum&&!x.late).length;case "proj":return D.filter(x=>x.proj).length;case "mental":return D.filter(x=>MENTAL.has(x.cat)).length;default:return D.reduce((s,x)=>s+(x.n||1),0)}}
-function hBadges(pid){const D=hDoneAll().filter(x=>x.by===pid),p=hPer(pid),g=p&&p.kid?"k":"a";
-  return hBdgAll().filter(b=>b.t===g||b.t==="b").map(b=>{const v=hBdgVal(b,D,pid);return [b.ic,b.ti,v>=b.n,Math.min(v,b.n),b.n,b.id]})}
-function hBdgMgr(){const A=hBdgAll(),c=hBcfg(),row=b=>`<div class="hmr"><span style="flex:1;min-width:0">${b.ic} ${esc(b.ti)}${b.t==="b"?" · alle":""}</span><button type="button" class="hed" data-hbdged="${esc(b.id)}" aria-label="Bearbeiten" title="Bearbeiten">✏️</button><button type="button" class="hed" data-hbdgdel="${esc(b.id)}" aria-label="Löschen" title="Löschen">🗑️</button></div>`;
-  return `<details class="hown" data-hmgr="bm"${HMGR.bm?" open":""}><summary>⚙️ Abzeichen bearbeiten, löschen, hinzufügen</summary><div class="hmgr"><h5>🧑 Für Erwachsene</h5>${A.filter(b=>b.t!=="k").map(row).join("")}<h5>🧒 Für Kinder</h5>${A.filter(b=>b.t!=="a").map(row).join("")}
-    ${c.del.length?`<p class="hrest">${c.del.length} gelöscht · <button type="button" data-hbdgrest>wiederherstellen</button></p>`:""}<button type="button" class="pmini" data-hbdged="">➕ Eigenes Abzeichen</button></div></details>`}
-function hBdgEdit(id){const b=id?hBdgAll().find(x=>x.id===id):null,v=b||{ic:"",ti:"",t:(hPer(HPSEL||hMe())||{}).kid?"k":"a",ty:"cnt",n:10,cat:"",task:""},d=$("hdlg");HED={bdg:1,id:id||""};
-  d.innerHTML=`<form method="dialog" class="hform"><div class="dlghead"><h3>Abzeichen ${b?"bearbeiten":"anlegen"}</h3><button type="button" class="mbx" data-hclose aria-label="Schließen">✕</button></div>
-    <div class="hf2"><label>Titel<input type="text" id="hmT" maxlength="50" value="${esc(v.ti)}" placeholder="z. B. Zahnputz-Profi"></label><label>Icon<input type="text" id="hmI" maxlength="4" value="${esc(v.ic)}" placeholder="🏅"></label></div>
-    <label>Für wen?<select id="hbF"><option value="a"${v.t==="a"?" selected":""}>🧑 Erwachsene</option><option value="k"${v.t==="k"?" selected":""}>🧒 Kinder</option><option value="b"${v.t==="b"?" selected":""}>Alle</option></select></label>
-    <div class="hchf hbdf" data-ty="${esc(v.ty)}"><label>Bekommt man für …<select id="hbTy">${HBTY.map(o=>`<option value="${o[0]}"${v.ty===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
-      <label class="hcf-n" style="display:grid">Anzahl<input type="number" id="hbN" min="1" max="9999" value="${+v.n||1}"></label>
-      <label class="hcf-cat">Bereich<select id="hbK">${HCATS.map(c=>`<option value="${c[0]}"${v.cat===c[0]?" selected":""}>${c[1]} ${esc(c[2])}</option>`).join("")}</select></label>
-      <label class="hcf-task">Aufgabe<select id="hbA">${hChores().sort((a,b)=>a.ti.localeCompare(b.ti,"de")).map(c=>`<option value="${esc(c.cid)}"${v.task===c.cid?" selected":""}>${c.ic||""} ${esc(c.ti)}</option>`).join("")||`<option value="">– erst Aufgaben im Katalog wählen –</option>`}</select></label>
-      <p class="hsub">Zählt alles, was die Person jemals erledigt hat (bei „Wochen am Stück“: die aktuelle Serie).</p></div>
-    <div class="hfbtn">${b?`<button type="button" class="pmini hdel" data-hbdgdel="${esc(id)}">🗑️ Löschen</button>`:""}<button type="button" class="pbtn" data-hclose>Abbrechen</button><button type="button" class="pbtn hsave" data-hbdgsave>💾 Speichern</button></div></form>`;
-  d.showModal?d.showModal():d.setAttribute("open","");setTimeout(()=>$("hmT").focus(),30)}
-function hBdgSave(){const id=HED&&HED.id,ti=$("hmT").value.trim();if(!ti){$("hmT").focus();return}const ty=$("hbTy").value,x={ic:$("hmI").value.trim()||"🏅",ti,t:$("hbF").value,ty,n:Math.max(1,Math.round(+$("hbN").value||1)),cat:ty==="cat"?$("hbK").value:"",task:ty==="task"?$("hbA").value:""};
-  if(ty==="task"&&!x.task){toast("Bitte erst eine Aufgabe auswählen");return}const c=hBcfg();
-  if(!id)c.custom=c.custom.concat(Object.assign({id:"ub"+Date.now().toString(36)},x));else if(c.custom.some(y=>y.id===id))c.custom=c.custom.map(y=>y.id===id?Object.assign({},y,x):y);else c.ov=Object.assign({},c.ov,{[id]:x});
-  hset("hbdg",c);$("hdlg").close();HED=null;toast("💾 Abzeichen gespeichert");renderHomeAll()}
-document.addEventListener("change",e=>{if(e.target.id!=="hbTy")return;const f=e.target.closest(".hbdf");if(f)f.dataset.ty=e.target.value});
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
-  const ed=t.closest("[data-hbdged]");if(ed){e.preventDefault();hBdgEdit(ed.dataset.hbdged);return}
-  if(t.closest("[data-hbdgsave]")){e.preventDefault();hBdgSave();return}
-  const dl=t.closest("[data-hbdgdel]");if(dl){e.preventDefault();const id=dl.dataset.hbdgdel,c=hBcfg(),old=JSON.parse(JSON.stringify(SETS.hbdg||null));if(c.custom.some(y=>y.id===id))c.custom=c.custom.filter(y=>y.id!==id);else c.del=c.del.concat(id);hset("hbdg",c);const dg=$("hdlg");if(dg&&dg.open&&HED&&HED.bdg){dg.close();HED=null}renderHomeAll();undoToast("🗑️ Abzeichen gelöscht",()=>{hset("hbdg",old);renderHomeAll()});return}
-  if(t.closest("[data-hbdgrest]")){const c=hBcfg();c.del=[];hset("hbdg",c);toast("↩️ Wiederhergestellt");renderHomeAll()}});
 /* Folgeaufgaben (huckepack): beim Abhaken entsteht automatisch die nächste Aufgabe */
 const HVU0={d:1,w:7,m:30};
 const hNxL=v=>(Array.isArray(v)?v:v?[v]:[]).filter(x=>x&&x.ti);
@@ -910,13 +868,13 @@ function renderHome(){const v=$("homeView");if(!v)return;hEnsureMe();HCACHE=null
     <button type="button" class="hfab" data-hcatopen aria-label="Aufgaben & Katalog öffnen" title="Aufgaben & Katalog">➕<small>${ch.length?ch.length:""}</small></button>`;
   if(sf){const n=$("hsQ");if(n){n.focus();try{n.setSelectionRange(sp,sp)}catch(_){}}}
   const cd=$("hcatdlg");if(cd&&cd.open)renderCatSheet()}
-/* Punkte, Level, Belohnungen, Familienziele, Abzeichen */
+/* Punkte, Level, Belohnungen, Familienziele */
 function hPtsHtml(){const me=hMe(),P=hPeople(),meP=hPer(me),sel=hPer(HPSEL)?HPSEL:me,sp=hPer(sel),bal=hBal(me),fam=hFam(),cfg=hGcfg();
   const avs=`<div class="hpavs">${P.map(p=>{const e=hEarned(p.id),L=hLev(e),pr=L.n?Math.round((e-L.L[0])/(L.n[0]-L.L[0])*100):100;return `<button type="button" class="hpav2${p.id===sel?" on":""}" data-hpsel="${p.id}" style="--pc:${p.c};--pg:${pr}%" title="${esc(p.n)}: ${L.L[2]}"><span class="hpring"><span>${p.e}</span></span><b>${hBal(p.id)}</b><small>${esc(p.n)}</small></button>`}).join("")}</div>`;
   const e=hEarned(sel),L=hLev(e),st=hStreak(sel),w7=hEarned(sel,addD(T0,-6),T0),rd=hReds().filter(r=>r.by===sel&&!r.fam&&hPtOk(r)).reduce((a,r)=>a+(+r.cost||0),0);
   const pinfo=`<p class="hpinfo"><span>Punktestand gesamt</span><span><b>${sp.e} ${esc(sp.n)}:</b> ${e} verdient${rd?` − ${rd} eingelöst = ${e-rd}`:""} · <b>+${w7}</b> in 7 Tagen</span></p>`;
   const det=`<div class="hpdet"><b>${sp.e} ${esc(sp.n)}</b> · ${L.L[1]} ${L.L[2]}${st?` · 🔥 ${st} ${st===1?"Woche":"Wochen"}`:""} · ${L.n?`noch ${L.n[0]-e} bis ${L.n[1]} ${L.n[2]}`:"höchstes Level"}
-    <details class="hown" data-hmgr="b"${HMGR.b?" open":""}><summary>🏅 Abzeichen ${sp.kid?"🧒":"🧑"} (${hBadges(sel).filter(b=>b[2]).length} von ${hBadges(sel).length})</summary><div class="hbdg">${hBadges(sel).map(b=>`<span class="${b[2]?"on":""}" title="${esc(b[1])}${b[2]?"":` – ${b[3]} / ${b[4]}`}"><i>${b[0]}</i>${esc(b[1])}${b[2]||b[4]<=1?"":`<small>${b[3]}/${b[4]}</small>`}</span>`).join("")}</div>${hBdgMgr()}</details></div>`;
+</div>`;
   const sbal=hBal(sel),isKid=sp&&sp.kid,RW=hRewards(isKid?"k":"a").sort((a,b)=>a[3]-b[3]),nx=RW.find(r=>r[3]>sbal),can=RW.filter(r=>r[3]<=sbal);
   const next=`<div class="hnext"><div class="hnxt">${nx?`🎁 Nächste Belohnung für ${sp?esc(sp.n):"dich"}: <b>${nx[1]} ${esc(nx[2])}</b> – noch ${nx[3]-sbal}`:RW.length?"🎁 Alle Belohnungen erreichbar!":"🎁 Keine Belohnungen ausgewählt"}</div>${nx?`<div class="hprog"><i style="width:${Math.min(100,sbal/nx[3]*100)}%"></i></div>`:""}${can.length?`<p class="hsub">🎉 ${sel===me?"Du kannst":esc(sp.n)+" kann"} ${can.length===1?"eine Belohnung":can.length+" Belohnungen"} einlösen – unten bei den Belohnungen.</p>`:""}</div>`;
   const openR=hReds().filter(r=>!r.done).sort((a,b)=>a.at-b.at);
@@ -936,7 +894,7 @@ function hPtsHtml(){const me=hMe(),P=hPeople(),meP=hPer(me),sel=hPer(HPSEL)?HPSE
       <h5>Wochen-Challenges</h5>${hChList().map(c=>mrow("ch",c[0],`${c[1]} ${esc(c[2])} · +${c[3]}`,cfg.ch.includes(c[0]),"data-hchon")).join("")}
       ${cfg.cdel.length?`<p class="hrest">${cfg.cdel.length} gelöscht · <button type="button" data-hrestore="ch">wiederherstellen</button></p>`:""}
       <button type="button" class="pmini" data-hmini="ch" data-id="">➕ Eigene Challenge</button></div></details>`;
-  if(hQuiet())return `${avs}${pinfo}${next}${redOpen}<details class="hown hpmore" data-hmgr="more"${HMGR.more?" open":""}><summary>Mehr: Level, Abzeichen, Belohnungen, Familie & Challenges</summary>${det}${shop}<h4 class="hday">👨‍👩‍👧 Familie & Challenges dieser Woche</h4>${goal}${chal}${gmgr}</details>`;
+  if(hQuiet())return `${avs}${pinfo}${next}${redOpen}<details class="hown hpmore" data-hmgr="more"${HMGR.more?" open":""}><summary>Mehr: Level, Belohnungen, Familie & Challenges</summary>${det}${shop}<h4 class="hday">👨‍👩‍👧 Familie & Challenges dieser Woche</h4>${goal}${chal}${gmgr}</details>`;
   return `${avs}${pinfo}${det}${next}${redOpen}${shop}<h4 class="hday">👨‍👩‍👧 Familie & Challenges dieser Woche</h4>${goal}${chal}${gmgr}`}
 /* Katalog als eigenes Blatt */
 function hCatHtml(){const ch=hChores(),TP=hTpls(),tids=new Set(TP.map(x=>x.id)),cc0=hCcfg(),inst=id=>ch.filter(c=>c.tpl===id),extra=ch.filter(c=>!c.tpl||!tids.has(c.tpl));
@@ -1152,7 +1110,7 @@ function renderHomeSet(){const fp=$("famPeople"),el=$("homeSet");const P=hPeople
    <div class="dquick freed" id="hbDays">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-hbd="${i}" aria-pressed="${B.days.includes(i)}">${["So","Mo","Di","Mi","Do","Fr","Sa"][i]}</button>`).join("")}</div>
    <div class="hbt"><label>von <input type="time" id="hbFrom" value="${esc(B.from)}"></label><label>bis <input type="time" id="hbTo" value="${esc(B.to)}"></label></div>`;
   const pr=$("hPtsReset");if(pr){const r=hRst(),sum=P.map(p=>`${p.e} ${esc(p.n)}: <b>${hEarned(p.id)}</b>`).join(" · ");
-    pr.innerHTML=`<p class="famnote">Setzt Punkte, Level, Kontostände und Familienpunkte für alle auf 0 – z. B. zum Monats- oder Jahresstart. Erledigte Aufgaben, Fälligkeiten und Abzeichen bleiben erhalten.</p>
+    pr.innerHTML=`<p class="famnote">Setzt Punkte, Level, Kontostände und Familienpunkte für alle auf 0 – z. B. zum Monats- oder Jahresstart. Erledigte Aufgaben und Fälligkeiten bleiben erhalten.</p>
      <p class="famnote">Aktuell: ${sum||"–"} · Familie: <b>${hFam().bal}</b>${r?`<br>Zuletzt auf 0 gesetzt am ${esc(new Date(r).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}))}`:""}</p>
      <div class="bkrow"><button type="button" class="pmini" id="hPrGo">🔄 Alle Punkte auf 0 setzen</button>${r?`<button type="button" class="pmini" id="hPrUndo">↩️ Zurücksetzen aufheben</button>`:""}</div><p class="famnote" id="hPrMsg" aria-live="polite"></p>`}}
 document.addEventListener("click",e=>{const t=e.target;
