@@ -1,4 +1,4 @@
-# Ergänzte Termine an Zielen aus den Listen (Stand 04.12.2026)
+# Ergänzte Termine an Zielen aus den Listen (Stand 11.12.2026)
 # ADD[Ort] = [(Datum, Beginn, Ende, Titel, Hinweis, URL)]; REPL = Orte, deren alte Termine ersetzt werden
 L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
 SZ = "SpielZeit mit Eltern (0–5 J.)"
@@ -266,7 +266,7 @@ for _k, _v in ADD_NEW.items(): ADD.setdefault(_k, []).extend(_v)
 # Schmetterball: jeden Mittwoch (laut Partyportalen; aktuelle Infos auf Instagram)
 import datetime as _dtm
 _d=_dtm.date(2026,10,28); ADD["Schmetterball Techno Tischtennis"]=[]
-while _d<=_dtm.date(2027,2,3):
+while _d<=_dtm.date(2027,2,10):
     ADD["Schmetterball Techno Tischtennis"].append((_d.isoformat(),"19:00","24:00","Schmetterball – Techno-Tischtennis","Abendkasse; ob es stattfindet, vorher auf Instagram prüfen","https://www.instagram.com/schmetter.ball/")); _d+=_dtm.timedelta(7)
 
 # Heimspiele (Stand 04.12.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
@@ -563,7 +563,7 @@ for _p,_d,_ti in ERW_REPLACE:
     ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and x[3]==_ti and not x[1])]
 
 # Heimspiele & Festivals (komplette Listen, Stand 04.12.2026)
-# Heimspiele & Festivals – Stand 04.12.2026
+# Heimspiele & Festivals – Stand 11.12.2026 (anstosszeiten.de, hessenschau.de, festivalhopper.de, technoairlines.com)
 # Quellen: anstosszeiten.de (HSV, St. Pauli), hessenschau.de (HSV-Frauen, HC Hamburg, Hamburg Towers),
 # hamburg-tourism.de (Hallen HC Hamburg), zdfheute.de (DFB-Pokal-Achtelfinale 1./2.12.: weder HSV noch St. Pauli dabei),
 # hamburg.de (Amplifire 2027, SPEKTRUM)
@@ -578,6 +578,10 @@ SPORT_SET = {
  ("2027-01-10","17:30","","HSV – Bayer 04 Leverkusen","Bundesliga, 15. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
  ("2027-01-16","15:30","","HSV – FC Augsburg","Bundesliga, 17. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
  ("2027-01-23","18:30","","HSV – Borussia Dortmund","Bundesliga, 18. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
+ ("2027-02-06","","","HSV – RB Leipzig","Bundesliga, 20. Spieltag (5.–7.2.); "+_O+"; Tickets bei hsv.de","https://anstosszeiten.de/bundesliga/hamburger-sv/"),
+ ("2027-02-20","","","HSV – TSG Hoffenheim","Bundesliga, 22. Spieltag (19.–21.2.); "+_O+"; Tickets bei hsv.de","https://anstosszeiten.de/bundesliga/hamburger-sv/"),
+ ("2027-02-07","18:00","","HSV-Frauen – SV Werder Bremen","Frauen-Bundesliga, 17. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2027-02-21","18:00","","HSV-Frauen – VfL Wolfsburg","Frauen-Bundesliga, 19. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-10-31","13:00","","HSV-Frauen – 1. FC Union Berlin","DFB-Pokal Achtelfinale; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-11-13","18:30","","HSV-Frauen – 1. FSV Mainz 05","Frauen-Bundesliga, 10. Spieltag; Spielort laut HSV-Spielplan prüfen","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-12-20","16:00","","HSV-Frauen – FC Bayern München","Frauen-Bundesliga, 13. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
@@ -590,6 +594,8 @@ SPORT_SET = {
  ("2026-12-19","13:00","","FC St. Pauli – Hertha BSC","2. Bundesliga, 16. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
  ("2027-01-09","15:30","","FC St. Pauli – FC Luzern","Testspiel; Tickets bei fcstpauli.com","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
  ("2027-01-30","","","FC St. Pauli – Holstein Kiel","2. Bundesliga, 19. Spieltag (29.1.–1.2.); "+_O,"https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-02-13","","","FC St. Pauli – DSC Arminia Bielefeld","2. Bundesliga, 21. Spieltag (12.–14.2.); "+_O,"https://anstosszeiten.de/2-bundesliga/st-pauli/"),
+ ("2027-02-27","","","FC St. Pauli – FC Energie Cottbus","2. Bundesliga, 23. Spieltag (26.–28.2.); "+_O,"https://anstosszeiten.de/2-bundesliga/st-pauli/"),
 ],
 "Handball Club Hamburg": [
  ("2026-10-30","20:00","","Handball Club Hamburg – Rhein-Neckar Löwen","HBL-Heimspiel in der Sporthalle Hamburg (Krochmannstraße 55); Tickets online","https://hamburg-handball.de/spielplan/"),
@@ -608,13 +614,15 @@ SPORT_SET = {
  ("2027-01-02","18:30","","Hamburg Towers – Bamberg Baskets","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
  ("2027-01-18","20:00","","Hamburg Towers – ratiopharm ulm","Basketball-Bundesliga, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
  ("2027-01-31","15:00","","Hamburg Towers – Basketball Löwen Braunschweig","Basketball-Bundesliga, 19. Spieltag, Inselpark Arena; Tickets online","https://www.hamburgtowers.de/saison/"),
+ ("2027-02-14","16:30","","Hamburg Towers – SC Rasta Vechta","Basketball-Bundesliga, 21. Spieltag, Inselpark Arena; Tickets online","https://www.hessenschau.de/sport/ergebnisse-tabellen/basketball-1bl100~team_id-7134.html"),
+ ("2027-02-17","20:00","","Hamburg Towers – EWE Baskets Oldenburg","Basketball-Bundesliga, 22. Spieltag, Inselpark Arena; Tickets online","https://www.hessenschau.de/sport/ergebnisse-tabellen/basketball-1bl100~team_id-7134.html"),
 ],
 "Amplifire Festival": [
- ("2027-08-06","","","Amplifire Festival 2027 (Tag 1)","Rock, Punk, Post-Hardcore auf dem MS-Artville-Gelände, Alte Schleuse 23 (Wilhelmsburg); bestätigt u. a. Millencolin, Brutus, Escapado, Petrol Girls, Kind Kaputt, Hana Lili, Palebloom, jule, Luther (Stand 4.12.); Tickets bei amplifirefestival.de","https://www.hamburg.de/kultur/festival/amplifire-festival-1135410"),
+ ("2027-08-06","","","Amplifire Festival 2027 (Tag 1)","Rock, Punk, Post-Hardcore auf dem MS-Artville-Gelände, Alte Schleuse 23 (Wilhelmsburg); bestätigt u. a. The Hives, Millencolin, Cancer Bats, Brutus, Agent Fresco, Escapado, Petrol Girls, Kind Kaputt, BAITS, Hana Lili, Knife Games, Knives, Palebloom, Jule, Luther (Stand 11.12.); Patron Pass 99 €; Tickets bei amplifirefestival.de","https://www.hamburg.de/kultur/festival/amplifire-festival-1135410"),
  ("2027-08-07","","","Amplifire Festival 2027 (Tag 2)","Tickets bei amplifirefestival.de","https://www.hamburg.de/kultur/festival/amplifire-festival-1135410"),
 ],
 "Habitat Festival": [
- ("2027-07-31","","","Habitat Festival 2027 (Tag 1)","House & Techno Open Air; Line-up noch offen (Stand 4.12.); Tickets bei tickets.habitat-festival.de","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
+ ("2027-07-31","","","Habitat Festival 2027 (Tag 1)","House & Techno Open Air; Line-up noch offen (Stand 11.12.); Tickets bei tickets.habitat-festival.de","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
  ("2027-08-01","","","Habitat Festival 2027 (Tag 2)","Tickets bei tickets.habitat-festival.de","https://www.technoairlines.com/festival/habitat-festival-hamburg-germany-2027"),
 ],
 # SPEKTRUM (Rap/Beats, Wilhelmsburg): zuletzt 02.08.2025, 2026 keine Ausgabe, Termin 2027 noch nicht angekündigt (hamburg.de, spektrum.ms)
@@ -638,6 +646,60 @@ LIFE_FAM = [
 LIFE_ERW = []
 ADD['LIFE HAMBURG Campus'].extend(LIFE_FAM)
 adult('LIFE HAMBURG Campus', LIFE_ERW)
+
+# ===== Aktualisierung 11.12.2026 =====
+# Quellen: hamburg-tourism.de (Veranstaltungsort-Seiten Kampnagel K6, Centralkomitee, Pulverfass, Mojo Jazz Café, Laeiszhalle Studio E,
+#   Elbphilharmonie, Barclays Arena, FABRIK, Kulturwerk am See, KörberForum, KörberHaus, Halle 424, Nochtspeicher, Reeperbahn Comedy Club),
+#   mvp.de (Reeperbahn Comedy Club), songkick (MS Stubnitz), life.hamburg/programm (nur Seite 1 = 11.–18.12. abrufbar)
+_K = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
+_T = "Tickets online"
+_SKF = "https://www.songkick.com/concerts/"
+ERW_1112 = {
+"Kampnagel": [
+ ("2027-01-15","19:00","","Zeit zu reden: Deutschland und seine Erinnerungskultur","Gespräch/Bühne; "+_T,_K+"zeit-zu-reden-deutschland-und-seine-erinnerungskultur/"),
+ ("2027-02-05","19:30","","100 Jahre Metropolis – live vertont von Kreidler","Stummfilm mit Live-Musik; "+_T,_K+"100-jahre-metropolis-live-vertont-von-kreidler/"),
+],
+"Centralkomitee": [
+ ("2026-12-15","20:00","","Stand Up Komitee","Stand-up-Comedy; "+_T,_K+"stand-up-komitee-1-1/"),
+ ("2027-02-07","20:00","","hidden shakespeare und die Gorillas","Impro-Theater; "+_T,_K+"hidden-shakespeare-und-die-gorillas-1/"),
+],
+"Pulverfass Cabaret": [
+ ("2026-12-12","19:00","","Santa's Pink Secret – die Pulverfass-Weihnachtsshow","Show; "+_T,_K+"santas-pink-secret-die-pulverfass-weihnachtsshow/"),
+],
+"FABRIK Hamburg": [
+ ("2026-12-20","11:30","","Addi Münsters Old Merry Tale Jazzband","Jazz-Frühschoppen; "+_T,_K+"addi-muensters-old-merry-tale-jazzband-1/"),
+ ("2026-12-27","19:00","","Beatles Revival Band","Konzert; "+_T,_K+"beatles-revival-band/"),
+ ("2026-12-30","20:00","","Jaya the Cat","Konzert Reggae/Punk; "+_T,_K+"jaya-the-cat-2/"),
+],
+"Kulturwerk am See": [
+ ("2027-01-15","19:30","","Tim F. Simon: Die 5. Dimension","Bühnenshow; "+_T,_K+"junge-messe-1/"),
+],
+"Körber-Stiftung": [
+ ("2026-12-16","17:00","","Mitten im Wandel – Frauen in der Lebensmitte","Gesprächsrunde im KörberHaus Bergedorf; Anmeldung/Tickets siehe Website",_K+"mitten-im-wandel-frauen-in-der-lebensmitte/"),
+ ("2027-01-22","18:00","","Glückwärts ins neue Jahr","Veranstaltung im KörberHaus Bergedorf; Anmeldung/Tickets siehe Website",_K+"glueckwaerts-ins-neue-jahr/"),
+ ("2027-01-28","19:00","","Unter Männern – Raum für ehrlichen Austausch","Gesprächsrunde im KörberHaus Bergedorf; Anmeldung/Tickets siehe Website",_K+"unter-maennern-raum-fuer-ehrlichen-austausch/"),
+ ("2027-01-29","16:00","","Sinti und Roma in Deutschland","Bildungsangebot im KörberHaus Bergedorf; Anmeldung siehe Website",_K+"sinti-und-roma-in-deutschland-3/"),
+],
+"Nochtspeicher": [
+ ("2027-01-23","19:30","","Yael Naim – UK & Europe Tour","Konzert; "+_T,_K+"yael-naim-uk-europe-tour/"),
+ ("2027-01-26","20:00","","Hamburg ist Slamburg – Offener Poetry Slam","Poetry Slam; "+_T,_K+"hamburg-ist-slamburg-offener-poetry-slam-34/"),
+ ("2027-01-29","20:30","","Jared James Nichols – Europe Tour 2027","Konzert Blues-Rock; "+_T,_K+"jared-james-nichols-europe-tour-2027/"),
+ ("2027-01-30","20:00","","Noah Gundersen","Konzert Singer-Songwriter; "+_T,_K+"noah-gundersen/"),
+],
+"Reeperbahn Comedy Club": [
+ ("2026-12-19","17:00","","Reeperbahn Comedy Club","Stand-up-Comedy; "+_T+"; wegen Umbau im St. Pauli Comedy Club (Hein-Hoyer-Str. 76)","https://www.mvp.de/hamburg/veranstaltungen/reeperbahn-comedy-club-hamburg/"),
+],
+"MS Stubnitz": [
+ ("2027-01-30","","","Attic Ocean, The First Eloi, Catch The Breeze","Konzert; "+_T,_SKF+"43503324-attic-ocean-at-ms-stubnitz"),
+ ("2027-02-07","","","Yegor Zabelov","Konzert (Akkordeon); "+_T,_SKF+"43382416-yegor-zabelov-at-ms-stubnitz"),
+],
+}
+for _k,_v in ERW_1112.items(): ADD.setdefault(_k,[]).extend(_v)
+# Jaya the Cat: Eintrag ohne Uhrzeit durch genauen Termin ersetzt
+ADD["FABRIK Hamburg"]=[x for x in ADD["FABRIK Hamburg"] if not (x[0]=="2026-12-30" and x[3]=="Jaya the Cat" and not x[1])]
+
+# LIFE HAMBURG – Stand 11.12.2026 (Programmseite 1, 11.–18.12.; Seiten 2–12 nicht abrufbar)
+ADD['LIFE HAMBURG Campus'].append(("2026-12-17","16:15","17:15","BastelZeit – Weihnachtskarten basteln und malen (3–9 J.)","kostenlos, ohne Anmeldung (mit erwachsener Begleitperson)",_L+"bastelzeit-weihnachtskarten-basteln-und-malen-fuer-kinder-2026-12-17"))
 
 # Doppelte Einträge (gleicher Tag, Beginn, Titel) entfernen
 for _k in ADD:

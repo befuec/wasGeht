@@ -1,4 +1,4 @@
-# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 04.12.2026
+# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 11.12.2026
 # Felder: dt, to (letzter Tag bei mehrtägigen Terminen), t, te, ti, v (Ort), a (Adresse), lat, lng, age, pr, u (Link), q (Quelle)
 TIV = dict(v="Schmidts Tivoli", a="Spielbudenplatz 27-28, 20359 Hamburg", lat=53.5497, lng=9.9632)
 def tiv(ti, age, pr, u, dates):
@@ -142,3 +142,20 @@ X_NEW = [
          u="https://freizeitmonster.de/aktivitaeten/veranstaltungen/weihnachtsmarkt-der-kunsthandwerker-norderstedt-2026-446734", q="freizeitmonster.de"),
 ]
 X += X_NEW
+
+# Neue Familien-Termine, Stand 11.12.2026 (hamburg-tourism.de: Kulturwerk am See; kindaling.de)
+X += [
+    dict(dt="2026-12-12", t="15:00", ti="Peterchens Mondfahrt – Weihnachtsmusical", age="Familie (ab ca. 4 J.)", pr="Tickets, Preis siehe Website",
+         u=_HT + "peterchens-mondfahrt-weihnachtsmusical-1/", q="hamburg-tourism.de", **_KWS),
+    *[dict(dt=d, t=t, ti=_KT, age="ab 4 J.", pr="Tickets (Theater Pur)", u=u, q="hamburg-tourism.de", **_KWS)
+      for d, t, u in [("2026-12-19", "16:00", _HT + "weihnachtsmaerchen-der-gestiefelte-kater-2/"),
+                      ("2026-12-20", "13:00", _HT + "all-inclusive-6/"), ("2026-12-20", "16:00", _HT + "pippi-langstrumpf-12/")]],
+    *[dict(dt=d, t="15:00", ti="Familientheater „Die Schöne und das Biest“", age="Familie (ab ca. 5 J.)", pr="Tickets, Preis siehe Website", u=u, q="hamburg-tourism.de", **_KWS)
+      for d, u in [("2027-01-09", _HT + "weihnachtsmaerchen-pippi-im-taka-tuka-land-2/"), ("2027-01-10", _HT + "weihnachtsmaerchen-pippi-im-taka-tuka-land-1/")]],
+    dict(dt="2026-12-26", t="", ti="Weihnachtsmärchen „Zwerg Nase“ (Uhrzeit siehe Website)", v="Ohnsorg-Theater", a="Heidi-Kabel-Platz 1, 20099 Hamburg",
+         lat=53.5528, lng=10.0072, age="ab 4 J.", pr="Tickets ab 22 €",
+         u="https://www.kindaling.de/kindertheater-shows/weihnachtsmaerchen-zwerg-nase/hamburg-altstadt", q="kindaling.de"),
+    dict(dt="2027-01-13", t="", ti="Kapla-Nachmittag: Bauen mit Kaplasteinen (Uhrzeit siehe Website)", v="Bücherhalle Barmbek", a="Wohldorfer Straße 30, 22081 Hamburg",
+         lat=53.5800, lng=10.0420, age="ab 4 J.", pr="kostenlos",
+         u="https://www.kindaling.de/kreatives/kapla-nachmittag-bauen-mit-kaplasteinen/hamburg-barmbek-nord", q="kindaling.de"),
+]
