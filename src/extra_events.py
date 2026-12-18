@@ -1,4 +1,4 @@
-# Ergänzte Termine an Zielen aus den Listen (Stand 11.12.2026)
+# Ergänzte Termine an Zielen aus den Listen (Stand 18.12.2026)
 # ADD[Ort] = [(Datum, Beginn, Ende, Titel, Hinweis, URL)]; REPL = Orte, deren alte Termine ersetzt werden
 L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
 SZ = "SpielZeit mit Eltern (0–5 J.)"
@@ -266,7 +266,7 @@ for _k, _v in ADD_NEW.items(): ADD.setdefault(_k, []).extend(_v)
 # Schmetterball: jeden Mittwoch (laut Partyportalen; aktuelle Infos auf Instagram)
 import datetime as _dtm
 _d=_dtm.date(2026,10,28); ADD["Schmetterball Techno Tischtennis"]=[]
-while _d<=_dtm.date(2027,2,10):
+while _d<=_dtm.date(2027,2,17):
     ADD["Schmetterball Techno Tischtennis"].append((_d.isoformat(),"19:00","24:00","Schmetterball – Techno-Tischtennis","Abendkasse; ob es stattfindet, vorher auf Instagram prüfen","https://www.instagram.com/schmetter.ball/")); _d+=_dtm.timedelta(7)
 
 # Heimspiele (Stand 04.12.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
@@ -563,7 +563,7 @@ for _p,_d,_ti in ERW_REPLACE:
     ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and x[3]==_ti and not x[1])]
 
 # Heimspiele & Festivals (komplette Listen, Stand 04.12.2026)
-# Heimspiele & Festivals – Stand 11.12.2026 (anstosszeiten.de, hessenschau.de, festivalhopper.de, technoairlines.com)
+# Heimspiele & Festivals – Stand 18.12.2026 (anstosszeiten.de-Spielseiten, bundesliga.com, DFB-Datencenter, sportschau.de, hessenschau.de, festivalhopper.de, technoairlines.com)
 # Quellen: anstosszeiten.de (HSV, St. Pauli), hessenschau.de (HSV-Frauen, HC Hamburg, Hamburg Towers),
 # hamburg-tourism.de (Hallen HC Hamburg), zdfheute.de (DFB-Pokal-Achtelfinale 1./2.12.: weder HSV noch St. Pauli dabei),
 # hamburg.de (Amplifire 2027, SPEKTRUM)
@@ -580,8 +580,8 @@ SPORT_SET = {
  ("2027-01-23","18:30","","HSV – Borussia Dortmund","Bundesliga, 18. Spieltag; Tickets bei hsv.de","https://www.fussball-spielplan.de/spielplan-hsv-hamburg/"),
  ("2027-02-06","","","HSV – RB Leipzig","Bundesliga, 20. Spieltag (5.–7.2.); "+_O+"; Tickets bei hsv.de","https://anstosszeiten.de/bundesliga/hamburger-sv/"),
  ("2027-02-20","","","HSV – TSG Hoffenheim","Bundesliga, 22. Spieltag (19.–21.2.); "+_O+"; Tickets bei hsv.de","https://anstosszeiten.de/bundesliga/hamburger-sv/"),
- ("2027-02-07","18:00","","HSV-Frauen – SV Werder Bremen","Frauen-Bundesliga, 17. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
- ("2027-02-21","18:00","","HSV-Frauen – VfL Wolfsburg","Frauen-Bundesliga, 19. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2027-02-06","","","HSV-Frauen – SV Werder Bremen","Frauen-Bundesliga, 17. Spieltag (5.–8.2.); "+_O+"; Spielort noch offen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
+ ("2027-02-20","","","HSV-Frauen – VfL Wolfsburg","Frauen-Bundesliga, 19. Spieltag (19.–22.2.); "+_O+"; Spielort noch offen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-10-31","13:00","","HSV-Frauen – 1. FC Union Berlin","DFB-Pokal Achtelfinale; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-11-13","18:30","","HSV-Frauen – 1. FSV Mainz 05","Frauen-Bundesliga, 10. Spieltag; Spielort laut HSV-Spielplan prüfen","https://www.hsv.de/teams/frauen/spielplan"),
  ("2026-12-20","16:00","","HSV-Frauen – FC Bayern München","Frauen-Bundesliga, 13. Spieltag, im Volksparkstadion; Tickets bei hsv.de","https://www.hsv.de/teams/frauen/spielplan"),
@@ -593,7 +593,7 @@ SPORT_SET = {
  ("2026-12-06","13:30","","FC St. Pauli – 1. FC Heidenheim","2. Bundesliga, 14. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
  ("2026-12-19","13:00","","FC St. Pauli – Hertha BSC","2. Bundesliga, 16. Spieltag; ausverkauft","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
  ("2027-01-09","15:30","","FC St. Pauli – FC Luzern","Testspiel; Tickets bei fcstpauli.com","https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
- ("2027-01-30","","","FC St. Pauli – Holstein Kiel","2. Bundesliga, 19. Spieltag (29.1.–1.2.); "+_O,"https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
+ ("2027-01-30","","","FC St. Pauli – Holstein Kiel","2. Bundesliga, 19. Spieltag (29.–31.1.); "+_O,"https://www.fcstpauli.com/fussball/teams/profis?tab=spielplan"),
  ("2027-02-13","","","FC St. Pauli – DSC Arminia Bielefeld","2. Bundesliga, 21. Spieltag (12.–14.2.); "+_O,"https://anstosszeiten.de/2-bundesliga/st-pauli/"),
  ("2027-02-27","","","FC St. Pauli – FC Energie Cottbus","2. Bundesliga, 23. Spieltag (26.–28.2.); "+_O,"https://anstosszeiten.de/2-bundesliga/st-pauli/"),
 ],
@@ -700,6 +700,190 @@ ADD["FABRIK Hamburg"]=[x for x in ADD["FABRIK Hamburg"] if not (x[0]=="2026-12-3
 
 # LIFE HAMBURG – Stand 11.12.2026 (Programmseite 1, 11.–18.12.; Seiten 2–12 nicht abrufbar)
 ADD['LIFE HAMBURG Campus'].append(("2026-12-17","16:15","17:15","BastelZeit – Weihnachtskarten basteln und malen (3–9 J.)","kostenlos, ohne Anmeldung (mit erwachsener Begleitperson)",_L+"bastelzeit-weihnachtskarten-basteln-und-malen-fuer-kinder-2026-12-17"))
+
+# ===== Aktualisierung 18.12.2026 =====
+# Familie: mvp.de, kindaling.de-Detailseiten (Allee Theater, Wackelzahn); nicht abrufbar: life.hamburg, planetarium-hamburg.de,
+#   kinderbuchhaus.de, museumsdorf-volksdorf.de, kindaling.de/veranstaltungen, freizeitmonster.de
+FAM_1812 = {
+'Allee Theater – Theater für Kinder': [
+ ('2027-01-17', '11:00', '12:00', 'Das tapfere Schneiderlein (ab 3 J.)', 'Kinder 15,90 €, Erw. bis 20,90 €; Tickets online', 'https://www.kindaling.de/kindertheater-shows/das-tapfere-schneiderlein-allee-theater-theater-fuer-kinder/hamburg-altona'),
+ ('2027-01-17', '14:00', '14:50', 'Der Froschkönig (ab 3 J.)', 'Preis s. Website; Tickets online, Kartentelefon oder Tageskasse', 'https://www.kindaling.de/kindertheater-shows/der-froschkoenig-allee-theater-theater-fuer-kinder/hamburg-altona'),
+ ('2027-02-06', '14:30', '', 'Die kleine Zauberflöte (Kinderoper)', 'ab 29,19 € (mvp.de); Tickets online', 'https://www.mvp.de/hamburg/veranstaltungen/die-kleine-zauberfloete-hamburg/'),
+ ('2027-02-07', '14:00', '', 'Die kleine Zauberflöte (Kinderoper)', 'ab 29,19 € (mvp.de); Tickets online', 'https://www.mvp.de/hamburg/veranstaltungen/die-kleine-zauberfloete-hamburg/'),
+ ('2027-02-13', '14:30', '', 'Die kleine Zauberflöte (Kinderoper)', 'ab 24,39 € (mvp.de); Tickets online', 'https://www.mvp.de/hamburg/veranstaltungen/die-kleine-zauberfloete-hamburg/'),
+ ('2027-02-14', '14:00', '15:00', 'Das tapfere Schneiderlein (ab 3 J.)', 'Kinder 15,90 €, Erw. bis 20,90 €; Tickets online', 'https://www.kindaling.de/kindertheater-shows/das-tapfere-schneiderlein-allee-theater-theater-fuer-kinder/hamburg-altona'),
+],
+'Kindertheater Wackelzahn': [
+ ('2027-01-16', '13:30', '14:30', 'Vom Fischer und seiner Frau (5–99 J.)', '9 €; Reservierung per Telefon 040 29812139 / info@kindertheater-wackelzahn.de', 'https://www.kindaling.de/kindertheater-shows/vom-fischer-und-seiner-frau-5-99-j/hamburg-altona'),
+ ('2027-01-17', '13:30', '14:30', 'Vom Fischer und seiner Frau (5–99 J.)', '9 €; Reservierung per Telefon 040 29812139 / info@kindertheater-wackelzahn.de', 'https://www.kindaling.de/kindertheater-shows/vom-fischer-und-seiner-frau-5-99-j/hamburg-altona'),
+ ('2027-01-22', '16:00', '17:00', 'Vom Fischer und seiner Frau (5–99 J.)', '9 €; Reservierung per Telefon 040 29812139 / info@kindertheater-wackelzahn.de', 'https://www.kindaling.de/kindertheater-shows/vom-fischer-und-seiner-frau-5-99-j/hamburg-altona'),
+ ('2027-01-23', '13:30', '14:30', 'Vom Fischer und seiner Frau (5–99 J.)', '9 €; Reservierung per Telefon 040 29812139 / info@kindertheater-wackelzahn.de', 'https://www.kindaling.de/kindertheater-shows/vom-fischer-und-seiner-frau-5-99-j/hamburg-altona'),
+ ('2027-01-24', '13:30', '14:30', 'Vom Fischer und seiner Frau (5–99 J.)', '9 €; Reservierung per Telefon 040 29812139 / info@kindertheater-wackelzahn.de', 'https://www.kindaling.de/kindertheater-shows/vom-fischer-und-seiner-frau-5-99-j/hamburg-altona'),
+ ('2027-01-30', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-01-30', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-01-31', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-01-31', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-05', '16:00', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-06', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-06', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-07', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-07', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-12', '16:00', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-13', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-13', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-14', '13:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+ ('2027-02-14', '15:30', '', 'Das hässliche Entlein', 'ab 11,21 € (mvp.de); Tickets online / Reservierung', 'https://www.mvp.de/hamburg/veranstaltungen/das-haessliche-entlein-hoftheater-ottensen/'),
+],
+}
+for _k,_v in FAM_1812.items(): ADD.setdefault(_k,[]).extend(_v)
+
+# Erwachsene: hamburg-tourism.de (Kampnagel K6, Centralkomitee, Pulverfass, Laeiszhalle, Elbphilharmonie Großer/Kleiner Saal, Barclays Arena,
+#   Halle 424, Kulturwerk am See, MS Stubnitz), elbphilharmonie.de, regioactive.de (Mojo Club, FABRIK), songkick; Stand 18.12.2026
+ERW_1812 = {
+'Kampnagel': [
+ ('2026-12-18', '19:30', '', 'Viva la Vida – A Tribute to Frida Kahlo', 'Theater/Musik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/viva-la-vida-a-tribute-to-frida-kahlo-1/'),
+ ('2027-01-16', '15:30', '', 'GODDY: Hoodfield Vol. 6', 'HipHop/Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/goddy-hoodfield-vol-6/'),
+ ('2027-02-13', '20:00', '', 'Queereeoké', 'Karaoke/Show; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/queereeoke-2/'),
+],
+'Centralkomitee': [
+ ('2026-12-22', '20:00', '', 'Stand Up Komitee', 'Stand-up Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/stand-up-komitee-1-1/'),
+ ('2027-01-20', '20:00', '', 'Dem Pöbel zur Freude', 'Comedy/Kabarett; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/dem-poebel-zur-freude-1/'),
+],
+'Pulverfass Cabaret': [
+ ('2026-12-19', '19:00', '', "Santa's Pink Secret – Die Pulverfass Weihnachtsshow", 'Travestie-Show; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/santas-pink-secret-die-pulverfass-weihnachtsshow/'),
+],
+'Mojo Club': [
+ ('2026-12-25', '21:00', '', 'Soul Allnighter', 'Party/Soul; Tickets online', 'https://www.regioactive.de/party/soul-allnighter-hamburg-mojo-club-2026-12-25-SGsnP7FGfs'),
+ ('2027-01-16', '22:00', '', 'The Disco Boys', 'DJ/Party; Tickets online', 'https://www.regioactive.de/party/the-disco-boys-hamburg-mojo-club-2027-01-16-1QPFvqz2y3'),
+ ('2027-01-23', '19:00', '', 'Anaïs – Wünsch dir was – Extrawünsche Tour 2027', 'Pop-Konzert; Tickets online', 'https://www.regioactive.de/konzert/anais-wuensch-dir-was-extrawuensche-tour-2027-hamburg-mojo-club-2027-01-23-MKhwb6SBFg'),
+ ('2027-02-04', '20:00', '', 'Carolina Deslandes', 'Pop-Konzert; Tickets online', 'https://www.regioactive.de/konzert/carolina-deslandes-hamburg-mojo-club-2027-02-04-m5MdGX5PzJ'),
+ ('2027-02-09', '20:00', '', 'Ecco2k – Echo', 'Pop-Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ecco2k/'),
+],
+'Laeiszhalle': [
+ ('2026-12-18', '20:00', '', 'Ensemble Resonanz (Großer Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ensemble-resonanz-1/'),
+ ('2026-12-19', '16:00', '', 'Sarah Strohm / Angus Webster (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/sarah-strohm-angus-webster/'),
+ ('2026-12-19', '19:30', '', 'Hamburger Knabenchor (Großer Saal)', 'Chor/Weihnachtskonzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/hamburger-knabenchor/'),
+ ('2026-12-20', '17:00', '', 'Sabine Grofmeier / Los Muchachos Paraguayos – Fiesta de Navidad (Kleiner Saal)', 'Weltmusik/Weihnachten; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/sabine-grofmeier-los-muchachos-paraguayos-1/'),
+ ('2026-12-20', '20:00', '', 'Ferdinand von Schirach (Großer Saal)', 'Lesung/Bühne; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ferdinand-von-schirach-4/'),
+ ('2026-12-21', '20:00', '', 'Max and Friends – Glamorous Swinging & Soulful Christmas (Großer Saal)', 'Swing/Weihnachtskonzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/max-and-friends-2/'),
+ ('2026-12-23', '19:30', '', 'Don Kosaken Chor Serge Jaroff (Großer Saal)', 'Chor; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/JA/KON/SHOW/KM'),
+ ('2026-12-26', '15:00', '', 'Drei Haselnüsse für Aschenbrödel – Film mit Live-Musik (Großer Saal)', 'Filmkonzert; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/JA/KON/SHOW/KM'),
+ ('2026-12-26', '18:30', '', 'Drei Haselnüsse für Aschenbrödel – Film mit Live-Musik (Großer Saal)', 'Filmkonzert; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/JA/KON/SHOW/KM'),
+ ('2026-12-29', '20:00', '', 'Tschechische Symphoniker Prag / Jana Otáhalová / Martin Pešík (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/17-12-2026/OR'),
+ ('2026-12-31', '18:00', '', 'Neue Philharmonie Hamburg – Silvester (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/17-12-2026/OR'),
+ ('2027-01-02', '15:00', '', 'The Harlem Gospel Singers (Großer Saal)', 'Gospel; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/JA/KON/SHOW/KM'),
+ ('2027-01-02', '19:30', '', 'The Harlem Gospel Singers (Großer Saal)', 'Gospel; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/JA/KON/SHOW/KM'),
+ ('2027-01-16', '16:00', '', 'Astatine Trio: Schumann / Beethoven (Kleiner Saal)', 'Kammermusik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/13-01-2027/'),
+ ('2027-01-19', '20:00', '', 'Shuteen Erdenebaatar Quartet (Kleiner Saal)', 'Jazz; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/18-01-2027/'),
+ ('2027-01-21', '20:00', '', 'Balthasar-Neumann-Orchester: Bach (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-23', '19:30', '', 'The Animesy Orchester – Anime-Musik (Großer Saal)', 'Filmmusik/Konzert; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-29', '20:00', '', 'Harvestehuder Sinfonieorchester / Felix Koltun (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-01', '20:00', '', 'Heiner Lauterbach (Großer Saal)', 'Lesung/Bühne; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/04-01-2027/PRS'),
+ ('2027-02-04', '19:30', '', 'Symphoniker Hamburg / Jing Zhao / Nuno Coelho (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-06', '11:00', '', 'Orchester der Universität zu Lübeck: Mussorgsky / Arutjunjan (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-06', '20:00', '', 'Junge Symphoniker Hamburg: Weber / Bruch / Tschaikowsky (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-07', '19:00', '', 'Dr. Matthias Riedl – Gamechanger Food (Großer Saal)', 'Vortrag; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-08', '20:00', '', '40 Fingers (Großer Saal)', 'Gitarrenkonzert; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-09', '20:00', '', 'Die große Verdi-Gala (Großer Saal)', 'Oper/Gala; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-10', '19:30', '', 'Symphonieorchester der HfMT Hamburg / Daekyu Han (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-12', '19:30', '', 'Eric Lu – Klavierabend (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/10-02-2027/KLAV'),
+ ('2027-02-13', '20:00', '', 'Weiber 2.0 (Großer Saal)', 'Comedy/Bühne; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+ ('2027-02-14', '19:00', '', 'Symphoniker Hamburg / Sara Davis Buechner / Sylvain Cambreling (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/06-02-2027/LHGS'),
+],
+'Elbphilharmonie Hamburg': [
+ ('2026-12-18', '19:30', '', 'Dirk Maassen mit Maria Anastasia & Ensemble (Kleiner Saal)', 'Neoklassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/dirk-maassen-3/'),
+ ('2026-12-19', '20:00', '', "Berlioz: L'enfance du Christ / Robin Ticciati (Großer Saal)", 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/der-grosse-saal/'),
+ ('2026-12-20', '11:00', '', '4. Philharmonisches Konzert: Philharmonisches Staatsorchester / Christian Tetzlaff / Omer Meir Wellber (Großer Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/4-philharmonisches-konzert-13/'),
+ ('2026-12-20', '13:00', '', 'Stella Motina / Lucie Spedicato (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/stella-motina-lucie-spedicato/'),
+ ('2026-12-20', '19:30', '', 'Xuanhan Xu (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/xuanhan-xu/'),
+ ('2026-12-21', '19:30', '', 'Paulius Andersson – Klavierabend (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/paulius-andersson-klavierabend/'),
+ ('2026-12-23', '16:00', '', 'Ein Wintermärchen – Belgrade Chamber Orchestra / Martynas Levickis / Serena Sáenz / Katharina Thalbach (Großer Saal)', 'Klassik/Weihnachten; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ein-wintermaerchen-10/'),
+ ('2026-12-23', '20:00', '', 'Ein Wintermärchen – Belgrade Chamber Orchestra / Martynas Levickis / Serena Sáenz / Katharina Thalbach (Großer Saal)', 'Klassik/Weihnachten; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ein-wintermaerchen-12/'),
+ ('2026-12-23', '19:30', '', 'Sukyeon Kim – Klavierabend (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/sukyeon-kim-klavierabend-2/'),
+ ('2026-12-25', '16:00', '', 'Ein Wintermärchen (Großer Saal)', 'Klassik/Weihnachten; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ein-wintermaerchen-35/'),
+ ('2026-12-25', '20:00', '', 'Ein Wintermärchen (Großer Saal)', 'Klassik/Weihnachten; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/ein-wintermaerchen-13/'),
+ ('2026-12-27', '19:30', '', 'Hyelim Kim – Klavierabend (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/hyelim-kim-klavierabend-2/'),
+ ('2026-12-31', '10:15', '', 'Stefan Bonev – Klavierabend (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/stefan-bonev-klavierabend/'),
+ ('2027-01-01', '19:30', '', 'Oliver Kern – Klavierabend (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/oliver-kern-klavierabend/'),
+ ('2027-01-14', '19:30', '', 'Alexej Gerassimez, Percussion (Kleiner Saal)', 'Klassik/Percussion; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/13-01-2027/'),
+ ('2027-01-14', '20:00', '', 'Henze: Gogo no Eiko – MDR-Sinfonieorchester / Alejo Pérez (Großer Saal)', 'Oper konzertant; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/13-01-2027/'),
+ ('2027-01-18', '19:30', '', 'Ava Bahari, Violine – Rising Stars (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/18-01-2027/'),
+ ('2027-01-19', '19:30', '', 'Camila Mandillo, Sopran – Rising Stars (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/18-01-2027/'),
+ ('2027-01-19', '20:00', '', 'Mischa, Lily & Sascha Maisky – Kammermusikfest Beethoven! (Großer Saal)', 'Kammermusik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/18-01-2027/'),
+ ('2027-01-20', '19:30', '', 'Javus Quartett – Rising Stars (Kleiner Saal)', 'Kammermusik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-20', '20:00', '', 'Die Deutsche Kammerphilharmonie Bremen / Vilde Frang / Tarmo Peltokoski (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-21', '19:30', '', 'Petar Pejčić, Violoncello – Rising Stars (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-21', '20:00', '', 'NDR Elbphilharmonie Orchester / Pablo Ferrández / Manfred Honeck (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-22', '19:30', '', 'Elionor Martinez, Sopran – Rising Stars (Kleiner Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-23', '19:30', '', 'Amelio Trio – Rising Stars (Kleiner Saal)', 'Kammermusik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-23', '20:00', '', 'Elbphilharmonie Publikumsorchester (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/20-01-2027/'),
+ ('2027-01-26', '20:00', '', 'Mahler Chamber Orchestra / Augustin Hadelich (Großer Saal)', 'Klassik; Tickets online (nur noch wenige)', 'https://www.elbphilharmonie.de/en/whats-on/TICKETS/EPGS/EIV/SYMP'),
+ ('2027-01-27', '20:00', '', 'Iveta Apkalna, Orgel (Großer Saal)', 'Orgel; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/TICKETS/EPGS/EIV/SYMP'),
+ ('2027-01-29', '20:00', '', 'NDR Elbphilharmonie Orchester / Vivi Vassileva / Alan Gilbert (Großer Saal)', 'Klassik; Tickets online (nur noch wenige)', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-01-30', '20:00', '', 'hr-Sinfonieorchester / Raschèr Saxophone Quartet / Matthias Pintscher (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-01-31', '11:00', '', 'Philharmonisches Staatsorchester / Wu Wei / Omer Meir Wellber (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-01-31', '20:00', '', 'NDR Radiophilharmonie / Hildegard Lernt Fliegen / Mariano Chiacchiarini (Großer Saal)', 'Klassik/Crossover; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-01', '20:00', '', 'Philharmonisches Staatsorchester / Wu Wei / Omer Meir Wellber (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-02', '19:30', '', 'Ensemble Resonanz / Sophie Lücke / Goran Stevanovich / Enno Poppe (Kleiner Saal)', 'Neue Musik; ausverkauft', 'https://www.elbphilharmonie.de/en/whats-on/07-01-2027/ER'),
+ ('2027-02-02', '20:00', '', 'Le Concert Olympique / Kit Armstrong / Jan Caeyers (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-03', '19:30', '', 'Ensemble Resonanz / Sophie Lücke / Goran Stevanovich / Enno Poppe (Kleiner Saal)', 'Neue Musik; ausverkauft', 'https://www.elbphilharmonie.de/en/whats-on/07-01-2027/ER'),
+ ('2027-02-03', '20:00', '', 'Beethoven: Missa solemnis / Jordi Savall (Großer Saal)', 'Klassik; Tickets online (nur noch wenige)', 'https://www.elbphilharmonie.de/en/whats-on/TICKETS/EPGS/EIV/SYMP'),
+ ('2027-02-04', '20:00', '', 'Kontrabassist:innen der NDR Ensembles / Zimoun / Thomas Cornelius / Alan Gilbert (Großer Saal)', 'Klassik/Neue Musik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-05', '20:00', '', 'WDR Sinfonieorchester / Valerie Fritz / Elena Schwarz (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/28-01-2027/OR'),
+ ('2027-02-10', '20:00', '', 'Lucas & Arthur Jussen – Klavierabend (Großer Saal)', 'Klassik; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/10-02-2027/KLAV'),
+ ('2027-02-13', '19:30', '', 'Metaklapa (Kleiner Saal)', 'Weltmusik/Chor; Tickets online', 'https://www.elbphilharmonie.de/en/whats-on/04-01-2027/PRS'),
+],
+'Barclays Arena': [
+ ('2027-01-10', '18:00', '', 'Özcan Cosar', 'Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/oezcan-cosar-2/'),
+ ('2027-01-16', '14:00', '', 'Cavalluna', 'Pferdeshow; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/cavalluna-4/'),
+ ('2027-01-23', '20:00', '', 'Paul Panzer – Schöne neue Welt – welcome to hell', 'Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/paul-panzer-schoene-neue-welt-welcome-to-hell-2/'),
+],
+'Nochtspeicher': [
+ ('2027-01-30', '20:30', '', 'MYNOLIA', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/mynolia-1/'),
+],
+'FABRIK Hamburg': [
+ ('2026-12-31', '21:00', '', 'Ü30/40 Silvesterparty', 'Party; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/fabrik/'),
+ ('2027-01-02', '20:00', '', 'Erobique', 'Konzert/Party; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/erobique/'),
+ ('2027-01-10', '19:00', '', 'Wishbone Ash – Road Warriors Tour', 'Rock-Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/wishbone-ash-road-warriors-tour-1/'),
+ ('2027-01-15', '20:00', '', '11 Freunde Live', 'Fußball-Talk/Bühne; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/11-freunde-live/'),
+ ('2027-01-16', '20:00', '', 'The Busters – FETTE FIERZICH', 'Ska-Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/the-busters-fette-fierzich/'),
+],
+'Halle 424': [
+ ('2026-12-19', '20:00', '', 'Triosence – Stories of Life', 'Jazz; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/triosence-stories-of-life-2/'),
+ ('2027-01-15', '20:00', '', 'Evi Filippou & Robert Lucaciu Duo', 'Jazz; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/evi-filippou-robert-lucaciu-duo/'),
+ ('2027-01-27', '18:00', '', 'Feierabendkonzert – Klassik im Oberhafen', 'Klassik; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/feierabendkonzert-klassik-im-oberhafen-4/'),
+ ('2027-01-28', '20:00', '', 'Biondini – Godard – Niggli', 'Jazz; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/biondini-godard-niggli/'),
+ ('2027-02-05', '20:00', '', "Manfred Krug: Abgehauen – Ludwig Blochberger & Goin' Out West Quintet", 'Jazz/Lesung; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/manfred-krug-abgehauen-ludwig-blochberger-goin-out-west-quintet/'),
+ ('2027-02-13', '19:30', '', 'JGOH Meets In Corde Chordis', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/jgoh-meets-in-chorde-cordis/'),
+],
+'Kulturwerk am See': [
+ ('2027-01-20', '19:30', '', 'Die Comedian Harmonists', 'Musiktheater; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/rockin-burlesque-2/'),
+ ('2027-01-21', '19:30', '', 'Andreas Rebers: Rein geschäftlich: Bilanz', 'Kabarett; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/das-kulturwerk-zeigt-furien-fischkoeppe-frohsinn-was-fuer-ein-firlefanz/'),
+],
+'Körber-Stiftung': [
+],
+'Reeperbahn Comedy Club': [
+],
+'SCHNACK Stand-Up Comedy Club': [
+ ('2027-02-01', '20:00', '', 'SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub', 'Stand-up Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/schnack-stand-up-comedy-im-birdland-jazzclub/'),
+ ('2027-02-02', '20:00', '', 'SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub', 'Stand-up Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/schnack-stand-up-comedy-im-birdland-jazzclub/'),
+ ('2027-02-08', '20:00', '', 'SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub', 'Stand-up Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/schnack-stand-up-comedy-im-birdland-jazzclub/'),
+ ('2027-02-09', '20:00', '', 'SCHNACK Stand-Up Comedy im BIRDLAND Jazzclub', 'Stand-up Comedy; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/schnack-stand-up-comedy-im-birdland-jazzclub/'),
+],
+'MS Stubnitz': [
+ ('2026-12-18', '20:30', '', 'STOCKMANN', 'HipHop-Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/stockmann/'),
+ ('2026-12-31', '22:00', '', 'TIMEshift by living dead', 'Silvester-Party; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/timeshift-by-living-dead/'),
+ ('2027-02-04', '20:30', '', 'Why The Eye (be), Dope Purple (tw)', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/ms-stubnitz/'),
+ ('2027-02-05', '19:30', '', 'Voodoo Beach', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/voodoo-beach/'),
+ ('2027-02-07', '20:30', '', 'Yegor Zabelov', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/yegor-zabelov-by-1/'),
+ ('2027-02-08', '20:30', '', 'One Step Closer (us), Turn of Phrase (uk), glower', 'Hardcore-Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/ms-stubnitz/'),
+ ('2027-02-11', '20:30', '', 'Saint Just (us), monoslug', 'Konzert; Tickets online', 'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/ms-stubnitz/'),
+],
+}
+for _k,_v in ERW_1812.items(): ADD.setdefault(_k,[]).extend(_v)
+# Einträge ohne Uhrzeit, die jetzt mit genauer Uhrzeit vorliegen
+for _p,_d,_ti in [('Elbphilharmonie Hamburg', '2026-12-23', 'Ein Wintermärchen – Belgrade Chamber Orchestra / Martynas Levickis / Serena Sáenz / Katharina Thalbach'), ('Mojo Club', '2027-01-23', 'Anaïs'), ('FABRIK Hamburg', '2027-01-02', 'Erobique'), ('FABRIK Hamburg', '2027-01-16', 'The Busters'), ('MS Stubnitz', '2026-12-18', 'STOCKMANN'), ('MS Stubnitz', '2027-02-07', 'Yegor Zabelov')]:
+    ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and x[3]==_ti and not x[1])]
 
 # Doppelte Einträge (gleicher Tag, Beginn, Titel) entfernen
 for _k in ADD:
