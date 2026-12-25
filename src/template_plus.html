@@ -2197,6 +2197,7 @@ function match(p){
 function evRows(p){
   const lim={d2:plus(1),d7:plus(6),d30:plus(29)}[S.evf];
   let list=lim?p.up.filter(e=>e.dt<=lim):p.up;
+  if(typeof evAudOk==="function") list=list.filter(e=>evAudOk(p,e));
   if(S.evf==="anm") list=list.filter(e=>e.an);
   {const s=new Set(); list=list.filter(e=>{if(!e.sid)return true;if(s.has(e.sid))return false;s.add(e.sid);return true});}
   const total=list.length; list=list.slice(0,3);

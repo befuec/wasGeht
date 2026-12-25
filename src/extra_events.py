@@ -1,4 +1,4 @@
-# Ergänzte Termine an Zielen aus den Listen (Stand 18.12.2026)
+# Ergänzte Termine an Zielen aus den Listen (Stand 25.12.2026)
 # ADD[Ort] = [(Datum, Beginn, Ende, Titel, Hinweis, URL)]; REPL = Orte, deren alte Termine ersetzt werden
 L = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
 SZ = "SpielZeit mit Eltern (0–5 J.)"
@@ -266,7 +266,7 @@ for _k, _v in ADD_NEW.items(): ADD.setdefault(_k, []).extend(_v)
 # Schmetterball: jeden Mittwoch (laut Partyportalen; aktuelle Infos auf Instagram)
 import datetime as _dtm
 _d=_dtm.date(2026,10,28); ADD["Schmetterball Techno Tischtennis"]=[]
-while _d<=_dtm.date(2027,2,17):
+while _d<=_dtm.date(2027,2,24):
     ADD["Schmetterball Techno Tischtennis"].append((_d.isoformat(),"19:00","24:00","Schmetterball – Techno-Tischtennis","Abendkasse; ob es stattfindet, vorher auf Instagram prüfen","https://www.instagram.com/schmetter.ball/")); _d+=_dtm.timedelta(7)
 
 # Heimspiele (Stand 04.12.2026): HSV, HSV-Frauen, Handball Club Hamburg (früher HSV Handball), FC St. Pauli, Hamburg Towers
@@ -884,6 +884,124 @@ for _k,_v in ERW_1812.items(): ADD.setdefault(_k,[]).extend(_v)
 # Einträge ohne Uhrzeit, die jetzt mit genauer Uhrzeit vorliegen
 for _p,_d,_ti in [('Elbphilharmonie Hamburg', '2026-12-23', 'Ein Wintermärchen – Belgrade Chamber Orchestra / Martynas Levickis / Serena Sáenz / Katharina Thalbach'), ('Mojo Club', '2027-01-23', 'Anaïs'), ('FABRIK Hamburg', '2027-01-02', 'Erobique'), ('FABRIK Hamburg', '2027-01-16', 'The Busters'), ('MS Stubnitz', '2026-12-18', 'STOCKMANN'), ('MS Stubnitz', '2027-02-07', 'Yegor Zabelov')]:
     ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and x[3]==_ti and not x[1])]
+
+# ===== Aktualisierung 25.12.2026 =====
+# Quellen: hamburg-tourism.de (Veranstaltungsort-Seiten Kampnagel/K6, Centralkomitee, Pulverfass, Mojo Jazz Café, Laeiszhalle/Studio E,
+#   Elbphilharmonie Großer/Kleiner Saal, Barclays Arena, MS Stubnitz; Planetarium-Detailseiten), anstosszeiten.de (HSV, St. Pauli),
+#   bundesliga.com, hessenschau.de (HSV-Frauen, HC Hamburg, Hamburg Towers), life.hamburg/programm (Seiten 1–7; Seite 8–12 nicht abrufbar)
+#   Nicht abrufbar: planetarium-hamburg.de, kinderbuchhaus.de, museumsdorf-volksdorf.de, kindaling.de-Übersichtsseiten 1–3, hsv.de,
+#   hamburg-handball.de, fcstpauli.com, hamburgtowers.de
+_HT2 = "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/"
+_TO = "Tickets online"
+def _new(place, items, erw=False):
+    _ex = [(x[0], x[1], x[3][:10].casefold()) for x in ADD.get(place, [])]
+    _ok = [x for x in items if (x[0], x[1], x[3][:10].casefold()) not in _ex]
+    if erw: adult(place, _ok)
+    else: ADD.setdefault(place, []).extend(_ok)
+ERW_2512 = {
+'Kampnagel': [
+ ('2026-12-26','15:30','','Viva la Vida – A Tribute to Frida Kahlo','Theater/Musik; '+_TO,_HT2+'viva-la-vida-a-tribute-to-frida-kahlo-1/'),
+ ('2027-01-04','16:00','','Crip Art Now!','Performance/Kunst; '+_TO,_HT2+'crip-art-now-4/'),
+ ('2027-02-19','19:30','','Queer Poetry Slam','Poetry Slam; '+_TO,_HT2+'queer-poetry-slam-3/'),
+],
+'Centralkomitee': [
+ ('2027-01-05','20:00','','Stand Up Komitee','Stand-up Comedy; '+_TO,_HT2+'stand-up-komitee-1-1/'),
+ ('2027-02-18','20:00','','Dominik Eulberg: Prachtliebe & Wunderfakten','Show/Vortrag; '+_TO,_HT2+'dominik-eulberg-prachtliebe-wunderfakten/'),
+],
+'Pulverfass Cabaret': [
+ ('2026-12-25','19:00','',"Santa's Pink Secret – Die Pulverfass Weihnachtsshow",'Travestie-Show; '+_TO,_HT2+'santas-pink-secret-die-pulverfass-weihnachtsshow/'),
+],
+'Laeiszhalle': [
+ ('2026-12-25','11:00','','Neue Philharmonie Hamburg','Klassik; '+_TO,_HT2+'neue-philharmonie-hamburg-2/'),
+ ('2026-12-25','17:00','','Keanu Rubio – Klavierabend','Klassik; '+_TO,_HT2+'keanu-rubio-klavierabend/'),
+ ('2026-12-26','18:00','','Neue Philharmonie Hamburg','Klassik; '+_TO,_HT2+'neue-philharmonie-hamburg-9/'),
+ ('2026-12-27','14:00','','Kai-Uwe Küchler: Hurtigruten – Norwegen mit dem Postschiff','Live-Multivision; '+_TO,_HT2+'kai-uwe-kuechler-hurtigruten/'),
+ ('2026-12-27','18:00','','Kai-Uwe Küchler: Cornwall und der Süden Englands','Live-Multivision; '+_TO,_HT2+'kai-uwe-kuechler-cornwall-und-der-sueden-englands/'),
+ ('2027-02-11','18:00','','Iris Kramer Quartett (Studio E)','Jazz; '+_TO,_HT2+'iris-kramer-quartett-1/'),
+],
+'Elbphilharmonie Hamburg': [
+ ('2026-12-26','12:00','','Ein Wintermärchen (Großer Saal)','Klassik; '+_TO,_HT2+'ein-wintermaerchen-38/'),
+ ('2026-12-26','16:00','','Ein Wintermärchen (Großer Saal)','Klassik; '+_TO,_HT2+'ein-wintermaerchen-15/'),
+ ('2026-12-26','20:00','','Ein Wintermärchen (Großer Saal)','Klassik; '+_TO,_HT2+'ein-wintermaerchen-34/'),
+ ('2026-12-27','12:00','','Ein Wintermärchen (Großer Saal)','Klassik; '+_TO,_HT2+'ein-wintermaerchen-37/'),
+ ('2027-01-02','19:30','','Alejandro Carrillo Gamboa (Kleiner Saal)','Weltmusik; '+_TO,_HT2+'alejandro-carrillo-gamboa-3/'),
+ ('2027-01-03','11:30','','Frielinghaus Ensemble (Kleiner Saal)','Klassik; '+_TO,_HT2+'frielinghaus-ensemble-40/'),
+ ('2027-01-03','17:00','','Lux Nova Duo / Ensemble 404 / Fabian Panisello (Kleiner Saal)','Klassik; '+_TO,_HT2+'lux-nova-duo-ensemble-404-fabian-panisello/'),
+ ('2027-01-10','11:00','','Neujahrskonzert der Stiftung Flügel-Fundus (Kleiner Saal)','Klassik; '+_TO,_HT2+'neujahrskonzert-der-stiftung-fluegel-fundus-2/'),
+ ('2027-01-10','19:30','','Trio Lirico (Kleiner Saal)','Klassik; '+_TO,_HT2+'trio-lirico-2/'),
+],
+'Barclays Arena': [
+ ('2027-01-09','13:00','','Night of Freestyle 2027','Motorsport-Show; '+_TO,_HT2+'night-of-freestyle-2027/'),
+ ('2027-01-24','19:00','','Ralf Schmitz – Schmitzmän','Comedy; '+_TO,_HT2+'ralf-schmitz-schmitzmaen-3/'),
+],
+'MS Stubnitz': [
+ ('2027-01-30','19:30','','Sonic Hibernation (Attic Ocean, The First Eloi, Catch The Breeze)','Konzert; '+_TO,_HT2+'sonic-hibernation/'),
+ ('2027-02-06','22:00','','Roots of Darkness – Alien Chaos & Gigi live','Psytrance-Party; '+_TO,_HT2+'roots-of-darkness-alien-chaos-gigi-live-psychedelic-trance-event/'),
+ ('2027-02-12','20:30','','Lust For Youth (dk), Theo Vandenhoff (ca)','Konzert; '+_TO,'https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungsorte/ms-stubnitz/'),
+ ('2027-02-13','20:30','','Look Mum No Computer','Konzert; '+_TO,_HT2+'look-mum-no-computer-4/'),
+],
+}
+for _k,_v in ERW_2512.items(): _new(_k,_v)
+ADD['MS Stubnitz']=[x for x in ADD['MS Stubnitz'] if not (x[0]=='2027-01-30' and not x[1])]
+
+# Heimspiele: genaue Anstoßzeiten (Stand 25.12.2026); Einträge ohne Uhrzeit ersetzt
+_AZ = "https://anstosszeiten.de/"
+for _p,_d,_pre in [('Volksparkstadion','2027-02-06','HSV – RB'),('Volksparkstadion','2027-02-20','HSV – TSG'),
+                   ('Volksparkstadion','2027-02-06','HSV-Frauen – SV W'),('Volksparkstadion','2027-02-20','HSV-Frauen – VfL'),
+                   ('Millerntor-Stadion','2027-01-30','FC St. Pauli – Holstein'),('Millerntor-Stadion','2027-02-13','FC St. Pauli – DSC')]:
+    ADD[_p]=[x for x in ADD[_p] if not (x[0]==_d and not x[1] and x[3].startswith(_pre))]
+ADD['Volksparkstadion'] += [
+ ('2027-02-06','18:30','','HSV – RB Leipzig','Bundesliga, 20. Spieltag; Tickets bei hsv.de',_AZ+'bundesliga/spiel/hamburger-sv-rb-leipzig/'),
+ ('2027-02-21','17:30','','HSV – TSG Hoffenheim','Bundesliga, 22. Spieltag (Sonntag); Tickets bei hsv.de',_AZ+'bundesliga/spiel/hamburger-sv-tsg-hoffenheim/'),
+ ('2027-02-07','16:00','','HSV-Frauen – SV Werder Bremen','Frauen-Bundesliga, 17. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de','https://www.hessenschau.de/sport/ergebnisse-tabellen/fussball-182~team_id-490.html'),
+ ('2027-02-20','12:00','','HSV-Frauen – VfL Wolfsburg','Frauen-Bundesliga, 19. Spieltag; Spielort laut HSV-Spielplan prüfen; Tickets bei hsv.de','https://www.hessenschau.de/sport/ergebnisse-tabellen/fussball-182~team_id-490.html'),
+]
+ADD['Millerntor-Stadion'] += [
+ ('2027-01-30','20:30','','FC St. Pauli – Holstein Kiel','2. Bundesliga, 19. Spieltag (Nordderby); Tickets bei fcstpauli.com',_AZ+'2-bundesliga/spiel/st-pauli-holstein-kiel/'),
+ ('2027-02-13','20:30','','FC St. Pauli – DSC Arminia Bielefeld','2. Bundesliga, 21. Spieltag; Tickets bei fcstpauli.com',_AZ+'2-bundesliga/spiel/st-pauli-arminia-bielefeld/'),
+]
+ADD['Handball Club Hamburg'].append(('2027-03-04','18:00','','Handball Club Hamburg – HBW Balingen-Weilstetten','HBL-Heimspiel, 22. Spieltag; Halle laut hamburg-handball.de prüfen; Tickets online','https://www.hessenschau.de/sport/ergebnisse-tabellen/handball-1bl100~team_id-10362.html'))
+ADD['Hamburg Towers'].append(('2027-03-07','15:00','','Hamburg Towers – Telekom Baskets Bonn','Basketball-Bundesliga, 24. Spieltag; Halle laut hamburgtowers.de prüfen; Tickets online','https://www.hessenschau.de/sport/ergebnisse-tabellen/basketball-1bl100~team_id-7134.html'))
+
+# LIFE HAMBURG – Stand 25.12.2026 (Programmseiten 1–7)
+_LV2 = "https://www.life.hamburg/veranstaltungen/life-hamburg-"
+_new('LIFE HAMBURG Campus', [
+ ('2027-01-04','15:15','16:00','Kurs: Kindertanz – Tänzerische Früherziehung (3–4 J.)','Kurs, 120 €; Anmeldung',_LV2+'kurs-kindertanz-taenzerische-frueherziehung-3-4-jahre-2027-01-04'),
+ ('2027-01-04','16:15','17:00','Kurs: Kreativer Kindertanz (4–5 J.)','Kurs, 120 €; Anmeldung',_LV2+'kurs-kreativer-kindertanz-4-5-jahre-2027-01-04'),
+ ('2027-01-05','16:15','17:45','Mal- und LeseZeit (3–9 J.)','kostenlos, ohne Anmeldung (mit erwachsener Begleitperson)',_LV2+'mal-und-lesezeit-fuer-kinder-von-3-bis-9-jahren-2027-01-05'),
+ ('2027-01-07','16:15','17:45','Mal- und LeseZeit (3–9 J.)','kostenlos, ohne Anmeldung (mit erwachsener Begleitperson)',_LV2+'mal-und-lesezeit-fuer-kinder-von-3-bis-9-jahren-2027-01-07'),
+]+[sz2(d) for d in ['2027-02-09','2027-02-11','2027-02-16','2027-02-18','2027-02-23','2027-02-25']])
+_A2 = "Anmeldung"
+_new('LIFE HAMBURG Campus', [
+ ('2027-01-04','15:00','17:00','IT & Technik RepairCafé','kostenlos, ohne Anmeldung',_LV2+'it-technik-repaircaf-2027-01-04'),
+ ('2027-01-07','19:30','21:00','Salsa für alle Generationen – Lebensfreude in Bewegung','Kurs, 100 €; '+_A2,_LV2+'salsa-fuer-alle-generationen-lebensfreude-in-bewegung-2027-01-07'),
+ ('2027-01-09','11:00','13:00','LIFE tanzt. Community Dance Workshop (ab 16 J.)','kostenlos; '+_A2,_LV2+'life-tanzt-community-dance-workshop-2027-01-09'),
+ ('2027-01-09','14:00','14:45','LIFE HAMBURG entdecken – Führung durch das 1. & 2. OG','kostenlos; '+_A2,_LV2+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2027-01-09'),
+ ('2027-01-11','18:30','20:00','Geschichtenrunde – Ehrliche Momente zwischen Erzählen und Zuhören','kostenlos, ohne Anmeldung',_LV2+'geschichtenrunde-ehrliche-momente-beim-erzaehlen-zuhoeren-2027-01-11'),
+ ('2027-01-15','18:00','21:00','Mein Ressourcenkoffer – gut für mich sorgen','kostenlos; '+_A2+', Warteliste',_LV2+'mein-ressourcenkoffer-gut-fuer-mich-sorgen-2027-01-15'),
+ ('2027-01-19','18:30','20:20','Bildschirmzeit im Griff – Workshopreihe für Erwachsene (3 Termine)','kostenlos; '+_A2,_LV2+'bildschirmzeit-im-griff-dreiteilige-workshopreihe-fuer-2027-01-19'),
+ ('2027-01-20','18:00','20:00','Anderes Burnout Café','kostenlos, ohne Anmeldung',_LV2+'anderes-burnout-caf-hamburg-bramfeld-2027-01-20'),
+ ('2027-02-06','14:00','16:00','yes and english Improv Gym','7,50 €; '+_A2,_LV2+'yes-and-english-improv-gym-2027-02-06'),
+ ('2027-02-08','18:30','20:00','Geschichtenrunde – Ehrliche Momente zwischen Erzählen und Zuhören','kostenlos, ohne Anmeldung',_LV2+'geschichtenrunde-ehrliche-momente-beim-erzaehlen-zuhoeren-2027-02-08'),
+ ('2027-02-09','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €; '+_A2,_LV2+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-02-09'),
+ ('2027-02-09','18:00','21:00','Korean Streetfood – Kimbap, Tteokbokki & Kimchi','Kochkurs, 69 €; '+_A2,_LV2+'korean-streetfood-kimbap-tteokbokki-kimchi-2027-02-09'),
+ ('2027-02-11','11:30','12:00','RECHARGE – Deine Mittagspause für Körper und Geist','kostenlos; '+_A2+' (auch 12:30)',_LV2+'recharge-deine-mittagspause-fuer-koerper-und-geist-2027-02-11'),
+ ('2027-02-11','13:30','14:30','Breathwork – mit der Kraft des Atems zu mehr Gelassenheit','10 €; '+_A2,_LV2+'breathwork-mit-der-kraft-des-atems-zu-mehr-gelassenheit-im-2027-02-11'),
+ ('2027-02-11','17:30','19:30','LIFE singt. Community Singing','5 €; '+_A2,_LV2+'f523-s009-t789'),
+ ('2027-02-12','18:00','20:00','Farm to Table Kimchi Workshop','45 €; '+_A2,_LV2+'farm-to-table-kimchi-workshop-2027-02-12'),
+ ('2027-02-13','10:00','13:00','Gartengruppe – Gemeinsam gärtnern auf dem Campus','kostenlos; '+_A2,_LV2+'gartengruppe-gemeinsam-gaertnern-auf-dem-campus-2027-02-13'),
+ ('2027-02-13','11:00','13:00','LIFE tanzt. Community Dance Workshop (ab 16 J.)','kostenlos; '+_A2,_LV2+'life-tanzt-community-dance-workshop-2027-02-13'),
+ ('2027-02-13','13:00','15:00','Brennnessel – Norddeutsches Superfood (Workshop)','25 €; '+_A2,_LV2+'brennnessel-norddeutsches-superfood-ist-doch-klar-2027-02-13'),
+ ('2027-02-13','14:00','14:45','LIFE HAMBURG entdecken – Führung durch das 1. & 2. OG','kostenlos; '+_A2,_LV2+'life-hamburg-entdecken-exklusive-fuehrung-durch-das-01-02-og-2027-02-13'),
+ ('2027-02-15','18:30','20:00','Frauenrunde: „Hey Ladies, lasst uns reden!“','kostenlos, ohne Anmeldung',_LV2+'frauenrunde-hey-ladies-lasst-uns-reden-2027-02-15'),
+ ('2027-02-16','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €; '+_A2,_LV2+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-02-16'),
+ ('2027-02-17','18:00','20:00','Anderes Burnout Café','kostenlos, ohne Anmeldung',_LV2+'anderes-burnout-caf-hamburg-bramfeld-2027-02-17'),
+ ('2027-02-18','17:00','18:30','Bramfelder Treff: Schnacken, Zuhören, Neues erfahren','kostenlos, ohne Anmeldung',_LV2+'bramfelder-treff-schnacken-zuhoeren-neues-erfahren-2027-02-18'),
+ ('2027-02-18','17:30','19:30','LIFE singt. Community Singing','5 €; '+_A2,_LV2+'f523-s010-t792'),
+ ('2027-02-20','13:00','15:00','Saatgut in der Tasche, Beet im Kopf – Gartenworkshop',_A2,_LV2+'saatgut-in-der-tasche-beet-im-kopf-so-wird-s-ein-plan-2026-10-10'),
+ ('2027-02-23','12:00','13:00','Bewegte Mittagspause: Muskeln – Faszien – Mobilisation','10 €; '+_A2,_LV2+'bewegte-mittagspause-muskeln-faszien-mobilisation-2027-02-23'),
+ ('2027-02-24','17:30','19:30','Auf dem Weg der Rose – Community Singing','kostenlos; '+_A2,_LV2+'auf-dem-weg-der-rose-community-singing-2027-02-24'),
+], erw=True)
 
 # Doppelte Einträge (gleicher Tag, Beginn, Titel) entfernen
 for _k in ADD:

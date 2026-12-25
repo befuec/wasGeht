@@ -313,7 +313,7 @@ for (_n,_a,_la,_ln,_c,_io,_wx,_s,_de,_h,_pt,_ptx,_cons,_st,_w) in ERW:
     STAY[_n]=_st; WEB[_n]=_w
 CLOSE.update(ERW_CLOSE)
 PM["urban apes Norderstedt"]=dict(PM["urban apes Hamburg Ost"]); PR["urban apes Norderstedt"]=("ueber15",False,"wie urban apes Ost: Erw. 16,90 €, Kinder 9,90 €, Familie 34,90 € (vor Ort prüfen)")
-# Planetarium Hamburg (neu in beiden Listen, 24.10.2026; Termine Stand 18.12.2026)
+# Planetarium Hamburg (neu in beiden Listen, 24.10.2026; Termine Stand 25.12.2026)
 _N="Planetarium Hamburg"
 P.append((_N,"Linnering 1, 22299 Hamburg",53.59734,10.00907,"museum","drinnen","egal","FSHW","Sternenshows unter der riesigen Kuppel im alten Wasserturm im Stadtpark, mit eigenen Kindershows und Aussichtsplattform",None))
 H[_N]="Di 9-19; Mi 9-18; Do-Fr 9-21; Sa 11-22:30; So 10-19"
@@ -371,6 +371,13 @@ _PLANET_1812 = {
     'Mit Juri durchs Sonnensystem': ['2027-01-08 09:30', '2027-01-26 09:30', '2027-02-05 09:30', '2027-02-10 09:30'],
 }
 for _k,_ds in _PLANET_1812.items(): _T[_k]=sorted(set(_T[_k]+_ds))
+# neue Planetarium-Termine laut hamburg-tourism.de, Stand 25.12.2026
+_PLANET_2512 = {
+    'Kleiner Stern im großen All': ['2027-02-18 11:00', '2027-02-21 12:45'],
+    'Das Geheimnis der Papierrakete': ['2027-02-17 10:45'],
+    'Polaris und das Rätsel der Polarnacht': ['2027-02-17 15:00', '2027-02-19 10:45'],
+}
+for _k,_ds in _PLANET_2512.items(): _T[_k]=sorted(set(_T[_k]+_ds))
 EV[_N]=[]
 for _k,_ds in _T.items():
     for _d in _ds:

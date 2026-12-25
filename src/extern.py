@@ -1,4 +1,4 @@
-# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 18.12.2026
+# Weitere Veranstaltungen in der Umgebung (Orte NICHT in den Google-Listen), Stand 25.12.2026
 # Felder: dt, to (letzter Tag bei mehrtägigen Terminen), t, te, ti, v (Ort), a (Adresse), lat, lng, age, pr, u (Link), q (Quelle)
 TIV = dict(v="Schmidts Tivoli", a="Spielbudenplatz 27-28, 20359 Hamburg", lat=53.5497, lng=9.9632)
 def tiv(ti, age, pr, u, dates):
